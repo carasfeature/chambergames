@@ -9,7 +9,7 @@ import {createGraphics,mobileGraphicsMode,createGraphicsToggle} from './graphics
 import {batchStaticBoxes} from './scenery-batch.js';
 import {loadCharacter} from './character.js?v=mobile-save-hotfix-20261027';
 import {setupPowers} from './powers.js?v=mobile-save-hotfix-20261027';
-import {decorateTunnel,drawChristmasPoster} from './tunnel-christmas.js?v=christmas-express-7';
+import {decorateTunnel,drawChristmasPoster} from './tunnel-christmas.js?v=christmas-snow-8';
 import {Run} from './physics.mjs?v=mobile-save-hotfix-20261027';
 import {SAND_HEIGHT,SAND_RINGS,SAND_POSITIONS,SAND_UVS,SAND_INDICES} from './sand-shape.mjs?v=mobile-save-hotfix-20261027';
 const run=new Run();

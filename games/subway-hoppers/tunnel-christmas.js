@@ -150,7 +150,7 @@ export function decorateTunnel(sections, performanceMode) {
  // One continuous snow bed per section, beneath the rails and sleepers.
  const trackSnow = new T.PlaneGeometry(11, 24);
  trackSnow.rotateX(-Math.PI / 2);
- sections.forEach((section, index) => {
+ sections.forEach(section => {
   for (const side of [-1, 1]) {
    const drift = new T.Mesh(driftGeometry, driftMaterial);
    drift.scale.x = side;
@@ -174,9 +174,8 @@ export function decorateTunnel(sections, performanceMode) {
   const snowBed = new T.Mesh(trackSnow, driftMaterial);
   snowBed.position.set(0, -.085, -12);
   section.add(snowBed);
-  if (index % 2 !== 0) return;
   const geometry = new T.BufferGeometry();
-  const positions = new Float32Array(performanceMode ? 90 : 228);
+  const positions = new Float32Array(performanceMode ? 108 : 216);
   geometry.setAttribute('position', new T.BufferAttribute(positions, 3));
   geometry.boundingSphere = new T.Sphere(new T.Vector3(0,3,-12),14);
   section.add(new T.Points(geometry, snowMaterial));
@@ -186,10 +185,10 @@ export function decorateTunnel(sections, performanceMode) {
   for (const [sectionIndex, attribute] of snow.entries()) {
    for (let i = 0; i < attribute.count; i++) {
     const phase = i * 2.399 + sectionIndex;
-    const progress = (i * .618 + time * .18) % 1;
+    const progress = (i * .618 + sectionIndex * .137 + time * (.15 + i % 4 * .025)) % 1;
     const direction = sectionIndex % 2 ? -1 : 1;
     const height = .12 + .48 * Math.sin(Math.PI * progress) + .08 * Math.sin(phase + time * 4);
-    attribute.setXYZ(i, direction * (progress * 12 - 6), height, -2 - (i * 3.71) % 20);
+    attribute.setXYZ(i, direction * (progress * 12 - 6), height, -(i * 3.71 + sectionIndex * 1.73 + time * .42) % 24);
    }
    attribute.needsUpdate = true;
   }
