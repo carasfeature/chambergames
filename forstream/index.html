@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Autumn Luck · Christina and Amber</title>
+<title>Naughty or Naughtier · Christina and Amber</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @font-face{font-family:MONSTER;src:url('../fonts/MONSTER.woff2') format('woff2');font-display:swap}
@@ -52,35 +52,63 @@ dialog::backdrop{background:#100204cc;backdrop-filter:blur(4px)}dialog h2{font-s
 #additions ul{padding-left:24px;line-height:1.6;font-size:18px}
 #additions li+li{margin-top:10px}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.wheel-wrap{max-width:720px}}
-</style><link rel="stylesheet" href="/shared/november-site.css?v=1">
-<link rel="stylesheet" href="/shared/autumn-luck.css?v=1">
-</head>
-<body data-theme="november" data-game-shell="true">
-<main id="stream-menu" class="stream-menu"><header><p class="eyebrow">CHRISTINA AND AMBER</p><h1>For Stream</h1></header><nav class="stream-links" aria-label="Stream activities"><button class="stream-link" id="open-wheel">Autumn Luck Wheel</button><a class="stream-link" hidden href="subathon-wheel/">Subathon Wheel</a><a class="stream-link" hidden href="https://chambergames.app/games/gift-wheel/">Giveaway Wheel</a></nav></main>
-<main id="wheel-page" hidden><button class="menu-back" id="back-menu">← For Stream menu</button>
-<header><p class="eyebrow">CHRISTINA AND AMBER</p><h1>Autumn Luck</h1></header>
-<section class="stage" aria-label="Autumn Luck wheel">
-<div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div>
-<svg class="wheel" viewBox="0 0 600 600" role="group" aria-label="Challenge wheel. Focus or tap a segment to read its description.">
-<circle cx="300" cy="300" r="296" fill="#242820" stroke="#be9360" stroke-width="2"/>
-<circle cx="300" cy="300" r="288" fill="none" stroke="#be9360" stroke-width="4" stroke-dasharray="2 15"/>
-<g id="rotor"></g>
-<circle cx="300" cy="300" r="50" fill="#171a17" stroke="#dfcaa5" stroke-width="2"/>
-<circle cx="300" cy="300" r="43" fill="none" stroke="#786c52"/>
-<g class="autumn-centre-leaf" aria-hidden="true">
-<path d="M300 267L306 281L314 276L312 290L328 284L324 297L334 301L312 316L316 323L302 321L300 333L297 333L298 321L283 323L287 316L266 301L276 297L272 284L288 290L286 276L294 281Z" fill="#943c31" stroke="#593426" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M300 277L300 325M300 302L289 290M300 308L279 300M300 302L311 290M300 308L321 300" fill="none" stroke="#d4a074" stroke-width="1.2" stroke-linecap="round"/>
-</g>
+</style>
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Milonga&family=Quicksand:wght@400;500;600;700&display=swap');
+:root{color-scheme:light;--paper:#24231e;--ink:#24231e;--muted:#51483e;--main-card:#FDEDD9;--main-border:#24231e;--main-border-soft:#24231e;--orange:#C72B42}
+body{font-family:Quicksand,sans-serif;background-color:#247A50;background-image:radial-gradient(#ffffff20 1.5px,transparent 1.5px),repeating-linear-gradient(135deg,transparent 0 22px,#0000000b 22px 44px);background-size:16px 16px,auto;color:var(--ink)}
+body:before{display:none}
+main{background:#FDEDD9;border:3px solid #24231e;border-radius:20px;box-shadow:7px 8px 0 #24231e;margin:24px auto;width:calc(100% - 40px)}
+header{background:linear-gradient(#fdedd9bf,#fdedd9bf),url('/images/christmas/winter-wrap.svg') center/280px;border:2px solid #24231e;border-radius:12px;padding:24px 12px}
+h1,h2,#hint strong{font-family:Milonga,serif;color:#C72B42;text-transform:none;letter-spacing:0;font-weight:400;text-shadow:none}
+h1{font-size:clamp(38px,6vw,70px)}
+.eyebrow,.small{font-family:Quicksand,sans-serif;color:#247A50;font-weight:700}
+.panel{background:#fff7e9;border:2px solid #24231e;border-radius:16px;box-shadow:5px 5px 0 #24231e}
+.panel p,dialog p,.sub,.coming-label{font-family:Quicksand,sans-serif;color:#51483e;font-weight:600}
+.spin,.coin-button,.menu-back,.stream-link{font-family:Quicksand,sans-serif;font-weight:700;border:2px solid #24231e;border-radius:10px;box-shadow:3px 4px 0 #24231e;cursor:pointer}
+.spin,.coin-button{background:#247A50;color:white}.spin:hover:not(:disabled),.coin-button:hover:not(:disabled){background:#185c3a}
+.menu-back{background:#FBB924;color:#24231e}.stream-link{background:#B892EF;color:#24231e}.stream-link:hover{background:#d1b8ff;border-color:#24231e}
+.stream-menu{max-width:780px}.wheel{filter:drop-shadow(0 7px 0 #24231e)}
+.pointer{position:absolute;z-index:2;top:-8px;left:50%;transform:translateX(-50%);width:42px;height:48px;background:repeating-linear-gradient(145deg,#C72B42 0 10px,#FDEDD9 10px 20px);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 0 #24231e)}
+.slice text{font:700 15px Quicksand,Arial,sans-serif;fill:inherit;stroke:none}.slice text[fill]{fill:revert-layer}.slice:nth-child(5n+1) text,.slice:nth-child(5n+2) text{fill:#fff9ec}.slice:nth-child(5n+3) text,.slice:nth-child(5n+4) text,.slice:nth-child(5n+5) text{fill:#24231e}
+.slice:hover path,.slice:focus path{filter:brightness(1.08);stroke:#24231e;stroke-width:3}
+dialog{background:#FDEDD9;color:#24231e;border:3px solid #24231e;border-radius:18px;box-shadow:6px 6px 0 #24231e}dialog::backdrop{background:#172d24b8}#hint{border-top:2px dashed #247A50}#hint strong{color:#247A50}
+:focus-visible{outline:3px solid #C72B42;outline-offset:4px}
+@media(max-width:700px){main{width:calc(100% - 24px);margin:12px auto;padding:14px}.pointer{width:30px;height:35px}.panel{padding:18px}.stream-menu{margin:24px auto}}
+</style>
+<style>
+#wheel-page{max-width:1180px;margin:16px auto;padding:16px 24px 22px}#wheel-page header{padding:10px 12px;position:relative}#wheel-page header:after{content:'';position:absolute;right:18px;bottom:4px;width:65px;height:85px;background:url('/images/christmas/mascot-bauble.svg') center/contain no-repeat;pointer-events:none}#wheel-page h1{font-size:clamp(32px,4vw,54px)}#wheel-page .eyebrow{margin:0 0 4px;font-size:11px}.menu-back{padding:8px 13px;margin-bottom:10px}.stage{grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:28px;margin-top:18px}.wheel-wrap{max-width:min(590px,calc(100svh - 215px));min-width:0}.pointer{background:none;clip-path:none;filter:none;top:-8px;width:40px;height:44px}.pointer svg{display:block;width:100%;height:100%}.panel{padding:14px 20px}.panel h2{font-size:27px;margin:5px 0}.panel p{margin:8px 0;font-size:14px}.spin{padding:13px;margin-top:10px}#hint{min-height:85px;margin-top:16px;padding-top:12px}.mascot-row{display:flex;justify-content:space-around;align-items:end;gap:12px}.mascot-row img{width:90px;height:100px;object-fit:contain}.is-spinning .mascot-row img{animation:mascot-hop .55s ease-in-out infinite alternate}.is-spinning .mascot-row img+img{animation-delay:.25s}@keyframes mascot-hop{to{transform:translateY(-9px) rotate(5deg)}}.is-spinning .rim-bulb{animation:bulb .55s infinite alternate;animation-delay:var(--delay)}@keyframes bulb{to{fill:#fff9cf;filter:drop-shadow(0 0 4px #ffcc45)}}#wheel-snow{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}.snow-dot{position:absolute;top:-15px;border-radius:50%;background:white;box-shadow:0 0 2px #9bb9c5;animation:snow-fall linear infinite}@keyframes snow-fall{to{transform:translate(45px,110vh)}}dialog{padding:24px}dialog h2{font-size:32px}
+@media(max-width:800px){#wheel-page{padding:12px}.stage{grid-template-columns:1fr}.wheel-wrap{max-width:min(100%,520px)}#wheel-page header:after{display:none}.mascot-row img{height:75px;width:75px}}@media(prefers-reduced-motion:reduce){#wheel-snow{display:none}.is-spinning .mascot-row img,.is-spinning .rim-bulb{animation:none}}
+</style>
+<style>
+.wheel-audio-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;min-height:36px;background:#247A50;color:white;border:2px solid #24231e;border-radius:9px;box-shadow:3px 3px 0 #24231e;font:700 13px Quicksand,sans-serif;cursor:pointer;float:right;margin-bottom:10px}.wheel-audio-toggle[aria-pressed="false"]{background:#FDEDD9;color:#24231e}.wheel-audio-toggle svg{width:18px;height:18px}.stream-menu header{clear:both}#wheel-page header{clear:both}
+</style></head>
+<body data-theme="winter" data-game-shell="true"><div id="wheel-snow" aria-hidden="true"></div>
+<main id="stream-menu" class="stream-menu"><button class="wheel-audio-toggle" type="button" aria-pressed="true" aria-label="Mute festive sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="audio-waves" d="M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12"/></svg><span>Sound on</span></button><header><p class="eyebrow">CHRISTINA AND AMBER</p><h1>For Stream</h1></header><nav class="stream-links" aria-label="Stream activities"><button class="stream-link" id="open-wheel">Naughty or Naughtier Wheel</button><a class="stream-link" hidden href="subathon-wheel/">Subathon Wheel</a><a class="stream-link" hidden href="https://chambergames.app/games/gift-wheel/">Giveaway Wheel</a></nav></main>
+<main id="wheel-page" hidden><button class="wheel-audio-toggle" type="button" aria-pressed="true" aria-label="Mute festive sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="audio-waves" d="M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12"/></svg><span>Sound on</span></button><button class="menu-back" id="back-menu">← For Stream menu</button>
+<header><p class="eyebrow">Punishment wheel</p><h1>Naughty or Naughtier</h1></header>
+<section class="stage" aria-label="Naughty or Naughtier wheel">
+<div class="wheel-wrap"><div class="pointer" aria-hidden="true"><svg viewBox="0 0 44 48"><defs><pattern id="candyStripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FDEDD9"/><rect width="7" height="14" fill="#C72B42"/></pattern></defs><path d="M3 3H41L22 44Z" fill="url(#candyStripe)" stroke="#24231e" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<svg class="wheel" viewBox="0 0 600 600" role="group" aria-label="Challenge wheel. Focusor tap a segment to read its description.">
+<circle cx="300" cy="300" r="296" fill="#FDEDD9" stroke="#24231e" stroke-width="2"/>
+<circle cx="300" cy="300" r="288" fill="none" stroke="#C72B42" stroke-width="4" stroke-dasharray="2 15"/>
+<g id="rotor"></g><g aria-hidden="true"><circle class="rim-bulb" style="--delay:0.0s" cx="588.00" cy="300.00" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.09s" cx="583.62" cy="350.01" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.18s" cx="570.63" cy="398.50" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.27s" cx="549.42" cy="444.00" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.36s" cx="520.62" cy="485.12" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.44999999999999996s" cx="485.12" cy="520.62" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.0s" cx="444.00" cy="549.42" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.09s" cx="398.50" cy="570.63" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.18s" cx="350.01" cy="583.62" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.27s" cx="300.00" cy="588.00" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.36s" cx="249.99" cy="583.62" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.44999999999999996s" cx="201.50" cy="570.63" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.0s" cx="156.00" cy="549.42" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.09s" cx="114.88" cy="520.62" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.18s" cx="79.38" cy="485.12" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.27s" cx="50.58" cy="444.00" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.36s" cx="29.37" cy="398.50" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.44999999999999996s" cx="16.38" cy="350.01" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.0s" cx="12.00" cy="300.00" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.09s" cx="16.38" cy="249.99" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.18s" cx="29.37" cy="201.50" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.27s" cx="50.58" cy="156.00" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.36s" cx="79.38" cy="114.88" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.44999999999999996s" cx="114.88" cy="79.38" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.0s" cx="156.00" cy="50.58" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.09s" cx="201.50" cy="29.37" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.18s" cx="249.99" cy="16.38" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.27s" cx="300.00" cy="12.00" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.36s" cx="350.01" cy="16.38" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.44999999999999996s" cx="398.50" cy="29.37" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.0s" cx="444.00" cy="50.58" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.09s" cx="485.12" cy="79.38" r="4.5" fill="#FBB924" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.18s" cx="520.62" cy="114.88" r="4.5" fill="#247A50" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.27s" cx="549.42" cy="156.00" r="4.5" fill="#7EC8F2" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.36s" cx="570.63" cy="201.50" r="4.5" fill="#B892EF" stroke="#24231e" stroke-width=".8"/><circle class="rim-bulb" style="--delay:0.44999999999999996s" cx="583.62" cy="249.99" r="4.5" fill="#C72B42" stroke="#24231e" stroke-width=".8"/></g>
+<circle cx="300" cy="300" r="50" fill="#FDEDD9" stroke="#24231e" stroke-width="2"/>
+<circle cx="300" cy="300" r="43" fill="none" stroke="#247A50"/>
+<g aria-hidden="true"><circle cx="300" cy="300" r="40" fill="#fff7e9" stroke="#24231e" stroke-width="2"/><path transform="rotate(0 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(60 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(120 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(180 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(240 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(300 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/></g>
 </svg></div>
-<div class="panel"><h2>Spin for Your Fate.</h2><p id="wheel-status" role="status">Luck decides if you get a nice treat or a punishment.</p><p>Good Luck.</p><button class="spin" id="spin" type="button" aria-describedby="wheel-status">SPIN THE WHEEL</button>
+<div class="panel"><div class="mascot-row" aria-hidden="true"><img src="/images/christmas/mascot-gift.svg" alt=""><img src="/images/christmas/mascot-snowman-mug.svg" alt=""></div><h2>Spin for Your Fate.</h2><p id="wheel-status" role="status">Luck decides if you get a nice treat or a punishment.</p><p>Good Luck.</p><button class="spin" id="spin" type="button" aria-describedby="wheel-status">SPIN THE WHEEL</button>
 <div id="hint" aria-live="polite"><strong id="hint-title">Explore your fate</strong><p id="hint-description">Hover over a slice, or tap it, to read the challenge.</p></div>
 </div></section>
 </main>
 <dialog id="result" aria-labelledby="result-title" aria-describedby="result-description">
 <span class="small">Your fate is decided</span><h2 id="result-title"></h2><p id="result-description"></p>
-<div class="coin-game" id="result-coin" hidden><div class="coin" aria-hidden="true">C</div><button class="coin-button" type="button">flip the coin</button><p class="coin-result" role="status" aria-live="polite"></p></div>
+<div class="coin-game" id="result-coin" hidden><div class="coin" aria-hidden="true">C</div><button class="coin-button" type="button">flip the coin</button><p class="coin-result"role="status" aria-live="polite"></p></div>
 <form method="dialog"><button class="spin" autofocus>BACK TO THE WHEEL</button></form></dialog>
 
+<script src="/shared/sound-settings.js"></script>
 <script>
 const menu=document.getElementById('stream-menu'),wheelPage=document.getElementById('wheel-page');
 function route(){const showWheel=location.hash==='#wheel';menu.hidden=showWheel;wheelPage.hidden=!showWheel;}
@@ -92,12 +120,12 @@ const challenges = [
  {name:"The Other Pays",lines:["The Other","Pays"],description:"Shopping spree on stream! A coin flip decides who gets the treat, and the other pays."},
  {name:"Slide into DMs",lines:["Slide into","DMs"],description:"Pick a celebrity and DM them a funny line."},
  {name:"Social Sabotage",lines:["Social","Sabotage"],description:"Both post from each other's social media account without the other knowing what it is. One post each."},
- {name:"Hairdresser Extravaganza",lines:["Hairdresser","Extravaganza"],description:"Chat picks colors combo that Christina And Amber have to dye their hair using 1-Day Coloring Hair Spray. Both have to do it for upcoming Stream/Just Chatting Stream."},
+ {name:"Hairdresser Extravaganza",lines:["Hairdresser","Extravaganza"],description:"Chatpicks colors combo that Christina And Amber have to dye their hair using 1-Day Coloring Hair Spray. Both have to do it for upcoming Stream/Just Chatting Stream."},
  {name:"Eyebrow Slit",lines:["Eyebrow","Slit"],description:"Christina has to get the eyebrow slit. Amber has to give her the eyebrow slit"},
  {name:"TikTok Challenge",lines:["TikTok","Challenge"],description:"You need to do a TikTok dance/trend done by our fav and your friend... link is pinned."},
- {name:"Tattoo or Piercing?",lines:["Tattoo or","Piercing?"],description:"Christina and Amber decide between themselves who gets a tattoo, piercing or tooth gem of their choice. Only one needs to do it."},
+ {name:"Tattoo or Piercing?",lines:["Tattoo or","Piercing?"],description:"Christina and Amber decide between themselves who gets a tattoo, piercing or tooth gem of their choice.Only one needs to do it."},
  {name:"Chat Picks Date Night",lines:["Chat Picks","Date Night"],description:"Chat gets a few options for a date night stream. Their pick!"},
- {name:"Ice Bucket Challenge",lines:["Ice Bucket","Challenge"],description:"Both have to get freezing water bucket with ice dumped on them. Can be done during the next 3 streams."}
+ {name:"Ice Bucket Challenge",lines:["Ice Bucket","Challenge"],description:"Both have toget freezing water bucket with ice dumped on them. Can be done during the next 3 streams."}
 ];
 const rotor=document.getElementById('rotor'), spin=document.getElementById('spin'), result=document.getElementById('result');
 const svgNS='http://www.w3.org/2000/svg', step=360/challenges.length;
@@ -107,10 +135,10 @@ function svg(tag,attrs){const el=document.createElementNS(svgNS,tag);for(const [
 function describe(i){if(busy)return;document.getElementById('hint-title').textContent=challenges[i].name;document.getElementById('hint-description').textContent=challenges[i].description;}
 challenges.forEach((item,i)=>{
  const angle=-90+i*step, p=point(angle-step/2),q=point(angle+step/2);
- const group=svg('g',{class:'slice',role:'button',tabindex:'0','aria-label':item.name+': '+item.description});
- const path=svg('path',{d:'M300 300L'+p.join(' ')+'A280 280 0 0 1 '+q.join(' ')+'Z',fill:i%2?'#263b30':'#a75832',stroke:'#d3b48a','stroke-width':1.4});
+ const group=svg('g',{class:'slice',role:'button',tabindex:'0','aria-label':item.name+':'+item.description});
+ const path=svg('path',{d:'M300 300L'+p.join(' ')+'A280 280 0 0 1 '+q.join(' ')+'Z',fill:['#C72B42','#247A50','#B892EF','#FBB924','#7EC8F2'][i%5],stroke:'#24231e','stroke-width':1.4});
  group.append(path);
- const pos=point(angle,193),anchor=svg('g',{transform:'translate('+pos.join(' ')+')'}),label=svg('text',{'text-anchor':'middle',class:'upright-label'});
+ const pos=point(angle,193),anchor=svg('g',{transform:'translate('+pos.join(' ')+')'}),label=svg('text',{'text-anchor':'middle',class:'upright-label',fill:i%5<2?'#fff9ec':'#24231e'});
  item.lines.forEach((line,j)=>{const span=svg('tspan',{x:0,y:(j-(item.lines.length-1)/2)*21+5});span.textContent=line;label.append(span);});
  anchor.append(label);group.append(anchor);group.addEventListener('pointerenter',()=>describe(i));group.addEventListener('focus',()=>describe(i));group.addEventListener('click',()=>describe(i));
  group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();describe(i);}});
@@ -138,20 +166,38 @@ function randomIndex(n){
  do{crypto.getRandomValues(data);}while(data[0]>=limit);
  return data[0]%n;
 }
+const wheelAudio=(()=>{
+ const settings=window.ChamberSound;
+ const spinning=new Audio('/sounds/wheel-spin.mp3'),reveal=new Audio('/sounds/wheel-result.mp3');
+ spinning.preload='auto';reveal.preload='auto';
+ let state=settings?settings.get():{effects:true,effectsVolume:40};
+ function stop(a){a.pause();try{a.currentTime=0}catch(e){}}
+ function stopAll(){stop(spinning);stop(reveal)}
+ const buttons=[...document.querySelectorAll('.wheel-audio-toggle')];
+ function update(s){state=s;spinning.volume=s.effectsVolume/100*.875;reveal.volume=s.effectsVolume/100;if(!s.effects||!s.effectsVolume)stopAll();buttons.forEach(b=>{b.querySelector('span').textContent='Sound settings';b.querySelector('.audio-waves').setAttribute('d',s.effects?'M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12':'M16 9l5 6m0-6-5 6')})}
+ if(settings){buttons.forEach(b=>settings.bind(b));settings.subscribe(update)}else update(state);
+ function play(a){if(!state.effects||!state.effectsVolume||location.hash!=='#wheel')return;stopAll();a.play().catch(()=>{})}
+ window.addEventListener('pagehide',stopAll);window.addEventListener('hashchange',()=>{if(location.hash!=='#wheel')stopAll()});
+ return {start:()=>play(spinning),finish:()=>stop(spinning),result:()=>play(reveal),stopAll};
+})();
+
 spin.addEventListener('click',async()=>{
- if(busy)return;busy=true;spin.disabled=true;spin.textContent='SPINNING…';rotor.classList.add('spinning');
+ if(busy)return;busy=true;spin.disabled=true;spin.textContent='SPINNING…';rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
  const selected=randomIndex(challenges.length),target=(360-selected*step)%360;
  const delta=(target-rotation%360+360)%360,finish=rotation+360*6+delta;
  const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?150:5500;
+ if(duration>150)wheelAudio.start();
  await animateWheel(rotation,finish,duration);
+ wheelAudio.finish();
  rotation=finish%360;positionWheel(rotation);
  await new Promise(resolve=>setTimeout(resolve,2000));
- busy=false;rotor.classList.remove('spinning');spin.disabled=false;spin.textContent='SPIN THE WHEEL';
+ busy=false;rotor.classList.remove('spinning');wheelPage.classList.remove('is-spinning');spin.disabled=false;spin.textContent='SPIN THE WHEEL';
  describe(selected);
  document.getElementById('result-title').textContent=challenges[selected].name;
  document.getElementById('result-description').textContent=challenges[selected].description;
  document.getElementById('result-coin').hidden=challenges[selected].name!=='The Other Pays';
  result.showModal();
+ wheelAudio.result();
 });
 document.querySelectorAll('.coin-game').forEach(widget=>{
  const coin=widget.querySelector('.coin'),button=widget.querySelector('.coin-button'),status=widget.querySelector('.coin-result');
@@ -164,6 +210,9 @@ document.querySelectorAll('.coin-game').forEach(widget=>{
   coin.classList.add('flipping');setTimeout(reveal,900);
  });
 });
-result.addEventListener('close',()=>spin.focus());
+result.addEventListener('close',()=>{wheelAudio.stopAll();spin.focus();});
 
+
+const snow=document.getElementById('wheel-snow');
+for(let i=0;i<45;i++){const dot=document.createElement('i');dot.className='snow-dot';const size=2+Math.random()*4;Object.assign(dot.style,{left:Math.random()*100+'%',width:size+'px',height:size+'px',opacity:.35+Math.random()*.5,animationDuration:7+Math.random()*10+'s',animationDelay:-Math.random()*17+'s'});snow.append(dot);}
 </script></body></html>
