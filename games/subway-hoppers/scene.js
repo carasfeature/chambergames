@@ -9,7 +9,7 @@ import {createGraphics,mobileGraphicsMode,createGraphicsToggle} from './graphics
 import {batchStaticBoxes} from './scenery-batch.js';
 import {loadCharacter} from './character.js?v=mobile-save-hotfix-20261027';
 import {setupPowers} from './powers.js?v=mobile-save-hotfix-20261027';
-import {decorateTunnel,drawNovemberMural} from './tunnel-november.js?v=november-4';
+import {decorateTunnel,drawChristmasPoster} from './tunnel-christmas.js?v=christmas-express-7';
 import {Run} from './physics.mjs?v=mobile-save-hotfix-20261027';
 import {SAND_HEIGHT,SAND_RINGS,SAND_POSITIONS,SAND_UVS,SAND_INDICES} from './sand-shape.mjs?v=mobile-save-hotfix-20261027';
 const run=new Run();
@@ -50,9 +50,9 @@ const wallmat=new T.MeshStandardMaterial({map:tiles,roughness:.94});
 const plaster=texture((c,w,h)=>{c.fillStyle='#aa9278';c.fillRect(0,0,w,h);for(let i=0;i<14000;i++){c.fillStyle=i%2?'#5c48300b':'#e0c7a210';c.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3);}c.strokeStyle='#65513d38';c.lineWidth=2;for(let y=0;y<h;y+=128){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}});
 plaster.wrapS=plaster.wrapT=T.RepeatWrapping;plaster.repeat.set(3,2);ceilingMat.bumpMap=plaster;ceilingMat.bumpScale=.025;
 function curvedRoof(){const positions=[],uv=[],indices=[],segments=64;for(let z=0;z<2;z++)for(let i=0;i<=segments;i++){const a=i/segments*Math.PI;positions.push(-6.52*Math.cos(a),7+4.4*Math.sin(a),z? -24.04:0);uv.push(i/segments,z);}for(let i=0;i<segments;i++){const a=i,b=i+segments+1;indices.push(a,b,a+1,a+1,b,b+1);}const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.computeVertexNormals();return new T.Mesh(geometry,ceilingMat);}
-function graffiti(index){let map;map=texture((c,w,h)=>drawNovemberMural(c,w,h,index,()=>{if(map)map.needsUpdate=true;}));return map;}
+function graffiti(index){let map;map=texture((c,w,h)=>drawChristmasPoster(c,w,h,index,()=>{if(map)map.needsUpdate=true;}));return map;}
 const graffitiMats=[0,1,2,3,4,5].map(i=>new T.MeshBasicMaterial({map:graffiti(i),transparent:true,depthWrite:false,side:T.DoubleSide}));
-const signtex=texture((c,w,h)=>{c.fillStyle='#15272a';c.fillRect(0,0,w,h);c.fillStyle='#e7e2d2';c.font='bold 115px Arial';c.fillText('CANAL ST',55,195);c.font='44px Arial';c.fillText('DOWNTOWN & BROOKLYN',60,280);c.fillStyle='#e18c38';c.beginPath();c.arc(875,190,75,0,Math.PI*2);c.fill();c.fillStyle='#202a2a';c.font='bold 90px Arial';c.fillText('C',842,221);});
+const signtex=texture((c,w,h)=>{c.fillStyle='#15272a';c.fillRect(0,0,w,h);c.fillStyle='#e7e2d2';c.font='bold 115px Arial';c.fillText('CANAL ST',55,195);c.font='44px Arial';c.fillText('CHRISTMAS EXPRESS',60,280);c.fillStyle='#e18c38';c.beginPath();c.arc(875,190,75,0,Math.PI*2);c.fill();c.fillStyle='#202a2a';c.font='bold 90px Arial';c.fillText('C',842,221);});
 const signmat=new T.MeshBasicMaterial({map:signtex,side:T.DoubleSide});
 const glow=new T.MeshBasicMaterial({color:'#ffe8b2'});
 const TRACK_WIDTH_SCALE=1.1,LANE_WIDTH=3.5*TRACK_WIDTH_SCALE;
@@ -79,7 +79,7 @@ for(let i=0;i<count;i++){
  if(i%2===0){const sign=new T.Mesh(new T.PlaneGeometry(3.5,1.75),signmat);sign.position.set(-6.45,4.65,-3);sign.rotation.y=Math.PI/2;g.add(sign);}
 }
 sections.forEach(batchStaticBoxes);
-const animateTunnel=decorateTunnel(sections);
+const animateTunnel=decorateTunnel(sections, graphicsMode==='performance');
 // Sand is 10% lower than before; independent of the taller tunnel.
 
 const sandTexture=texture((c,w,h)=>{
