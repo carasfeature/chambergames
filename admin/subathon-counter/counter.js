@@ -98,7 +98,6 @@ $('connect-active-subs').onclick=async()=>{
 };
 refreshActiveSubs();setInterval(refreshActiveSubs,5000);
 
-let dropSignature='';
 const estDate=value=>new Intl.DateTimeFormat('en-US',{timeZone:'Etc/GMT+5',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(value));
 function renderDrops(drops){
  const daily = $('daily-drops');
@@ -137,10 +136,7 @@ function renderDrops(drops){
   }));
   daily.dataset.signature = dailySignature;
  }
- const d=drops.rows.find(d=>!d.start);
- const signature=JSON.stringify(d);if(signature===dropSignature)return;dropSignature=signature;
- $('manual-drop').replaceChildren();
- if(d){const button=document.createElement('button');button.type='button';button.textContent=d.appliedAt?'November 20 offline drop applied':'Apply November 20 offline drop ('+d.amount+')';button.disabled=!!d.appliedAt;button.onclick=async()=>{button.disabled=true;try{await shared({action:'drop-apply',id:d.id});dropSignature='';await refreshActiveSubs();}catch{$('drop-feedback').textContent='Could not apply drop.';button.disabled=false;}};$('manual-drop').append(button);}
+
 }
 
 $('rebase-form').onsubmit=async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;try{await shared({action:'active-subs-baseline',total:Number($('confirmed-total').value),startedAt:now()});$('drop-feedback').textContent='Current total saved. Only future gains and drops will change it.';await refreshActiveSubs();}catch{$('drop-feedback').textContent='Could not save current total.';}finally{button.disabled=false;}};
