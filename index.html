@@ -34,13 +34,13 @@ a,
 button,
 .game-card,
 [role="button"] {
-  cursor: url("./images/Eye.svg") 16 16, auto !important;
+  cursor:auto;
 }
 /* HALLOWEEN EYE CURSOR */
 html,
 body,
 body * {
-  cursor: url("./images/Eye.svg") 16 16, auto !important;
+  cursor:auto;
 }
 
 
@@ -53,7 +53,7 @@ body * {
     
     -webkit-font-smoothing:antialiased;
     min-height:100vh;
-    cursor: url("./images/Eye.svg") 16 16, auto !important;
+    cursor:auto;
     overflow-x:hidden;
     position:relative;
   }
@@ -554,7 +554,7 @@ body * {
   .qual-round li{font-size:12px; color:var(--ink-soft); display:flex; gap:8px;}
   .qual-round li b{color:var(--blue); font-family:'Space Grotesk', sans-serif; font-weight:700; width:12px;}
 
-  @media (max-width:900px){F
+  @media (max-width:900px){
     .layout{grid-template-columns:1fr;}
     .round-card.final{grid-column:auto;}
   }
@@ -569,890 +569,19 @@ body * {
 }
 </style>
 
-<style id="halloween-takeover">
-  :root{
-    --bg:#08060D;
-    --card:#120D19;
-    --ink:#F3EEE7;
-    --ink-soft:#A99CAF;
-    --border:#3A2945;
-    --border-soft:#261B2E;
-    --red:#FF5A1F;
-    --red-tint:rgba(255,90,31,.15);
-    --blue:#8B3DFF;
-    --blue-tint:rgba(139,61,255,.15);
-    --h-orange:#FF6A00;
-    --h-purple:#8B3DFF;
-    --h-slime:#9ADB2E;
-  }
 
-  body{
-    background:
-      radial-gradient(circle at 50% -20%, rgba(139,61,255,.13), transparent 36%),
-      linear-gradient(180deg,#08060d 0%,#0b0711 55%,#07050a 100%);
-  }
 
-  /* Halloween ambient lighting */
-  .ambient-orb-blue{background:#8B3DFF;opacity:.24;}
-  .ambient-orb-magenta{background:#FF6A00;opacity:.18;}
-  .ambient-orb-lime{background:#9ADB2E;opacity:.13;}
 
-  .nav{
-    background:rgba(8,6,13,.88);
-    border-bottom-color:#34233f;
-    box-shadow:0 5px 24px rgba(0,0,0,.35);
-  }
-  .nav .brand{color:#eee7f5;text-shadow:2px 2px 0 #3b165c;}
-  .nav-icon-btn{box-shadow:0 0 12px rgba(139,61,255,.18);}
 
-  .ticker{
-    background:#0d0913;
-    border-bottom-color:#47265c;
-    box-shadow:0 4px 18px rgba(139,61,255,.12);
-  }
-  .ticker-track{
-    color:var(--h-slime);
-    text-shadow:0 0 8px rgba(154,219,46,.28);
-  }
 
-  /* Haunted hero */
-  .hero{
-    background:
-      radial-gradient(circle at 50% 44%,rgba(255,106,0,.08),transparent 20%),
-      linear-gradient(180deg,#08060d 0%,#100a18 62%,#0a0710 100%);
-    border-bottom-color:#3b2547;
-  }
-  .hero::before{
-    content:"";
-    position:absolute;
-    width:150px;height:150px;
-    left:50%;top:40px;
-    transform:translateX(-50%);
-    border-radius:50%;
-    background:#ffb14a;
-    box-shadow:0 0 20px rgba(255,106,0,.45),0 0 65px rgba(255,106,0,.22);
-    opacity:.72;
-    z-index:0;
-  }
-  .hero::after{
-    content:"🦇      🦇             🦇";
-    position:absolute;
-    top:82px;left:-260px;
-    z-index:1;
-    width:250px;
-    font-size:20px;
-    letter-spacing:18px;
-    filter:grayscale(1) brightness(.25);
-    animation:halloweenBats 24s linear infinite;
-    pointer-events:none;
-  }
-  @keyframes halloweenBats{
-    from{transform:translateX(0) translateY(0);}
-    45%{transform:translateX(calc(100vw + 260px)) translateY(28px);}
-    100%{transform:translateX(calc(100vw + 520px)) translateY(-12px);}
-  }
 
-  .hero-mountains-far{fill:#24152f;}
-  .hero-mountains-near{fill:#130d1b;}
-  .hero-grid{stroke:#ff6a00;opacity:.24;}
-  .hero-stars rect{fill:#c9a7ff;}
-  .hero-stars rect:nth-child(3n){fill:#ff8a2a;}
-  .eyebrow-line{color:var(--h-slime);text-shadow:0 0 9px rgba(154,219,46,.4);}
-  h1.title{
-    color:#eee9f1;
-    text-shadow:5px 5px 0 #2b1538,0 0 18px rgba(139,61,255,.16);
-  }
-  h1.title::before{color:#8B3DFF;background:transparent;}
-  h1.title::after{color:#FF6A00;background:transparent;}
-  .game-wordmark{color:#8e8197;}
-  .game-wordmark span{color:#d8cfdc;}
 
-  /* Fog bank over the bottom of the hero */
-  .hero-center::after{
-    content:"";
-    position:absolute;
-    left:-30vw;right:-30vw;
-    height:115px;
-    bottom:-145px;
-    z-index:-1;
-    background:
-      radial-gradient(ellipse at 15% 60%,rgba(150,124,170,.16),transparent 45%),
-      radial-gradient(ellipse at 50% 50%,rgba(111,82,132,.20),transparent 48%),
-      radial-gradient(ellipse at 85% 60%,rgba(150,124,170,.15),transparent 45%);
-    filter:blur(12px);
-    animation:halloweenFog 12s ease-in-out infinite alternate;
-  }
-  @keyframes halloweenFog{to{transform:translateX(45px);}}
 
-  /* Cards / menus */
-  .countdown-panel,.discord-link-panel,.words-guesser-panel,
-  .tab-menu,.games-tab-menu,.game-card,.tournament-option,.panel,
-  .login-panel,.round-card,.placeholder-panel,.snap-card,.merch-featured,
-  .fc26-podium-card,.prize-tier{
-    background:linear-gradient(145deg,#130e1a,#0e0a14);
-    border-color:#3a2945;
-  }
-  .menu-info-row > *{
-    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
-  }
-  .menu-info-row > *:hover{
-    transform:translateY(-3px);
-    border-color:#ff6a00;
-    box-shadow:4px 4px 0 #35105c,0 0 18px rgba(255,106,0,.18);
-  }
-  .words-guesser-panel{border-color:#ff6a00;}
-  .words-guesser-panel .countdown-label{color:#ff8a35;}
-  .words-guesser-panel:hover{box-shadow:4px 4px 0 #35105c,0 0 18px rgba(255,106,0,.2);}
 
-  .menu-featured{
-    position:relative;
-    overflow:hidden;
-    background:
-      linear-gradient(135deg,rgba(139,61,255,.08),transparent 35%),
-      linear-gradient(145deg,#15101d,#0e0a14);
-    border-color:#4a3158;
-  }
-  .menu-featured::after{
-    content:"";
-    position:absolute;
-    width:80px;height:80px;
-    right:-35px;top:-35px;
-    border:2px solid rgba(255,106,0,.35);
-    transform:rotate(45deg);
-  }
-  .menu-featured:hover{
-    box-shadow:6px 6px 0 #8B3DFF,0 0 22px rgba(255,106,0,.14);
-    border-color:#ff6a00;
-  }
-  .featured-badge,.game-card-badge,.merch-featured-cta{
-    background:#ff6a00;
-    color:#100912;
-  }
-  .featured-arrow,.games-coming-soon{color:#9ADB2E;}
 
-  .tab-bar,.games-tab-bar{background:#09060d;}
-  .tab-btn.active,.games-tab-btn.active{
-    background:#eee9f1;
-    border-color:#ff6a00;
-    color:#110b16;
-    box-shadow:0 0 12px rgba(255,106,0,.22);
-  }
-  .tab-link{color:#b277ff;}
-  .tab-link:hover{color:#ff7b1a;text-shadow:3px 3px 0 rgba(139,61,255,.32);}
-  .game-card:hover{box-shadow:6px 6px 0 #8B3DFF;border-color:#ff6a00;}
-  .tournament-option.unlocked{border-color:#8B3DFF;}
-  .tournament-option.unlocked:hover{box-shadow:6px 6px 0 #8B3DFF;}
-  .tournament-option.unlocked .tournament-option-status{color:#b277ff;}
 
-  .back-btn:hover{border-color:#ff6a00;}
-  .logout-link:hover{color:#ff6a00;}
-  :focus-visible{outline-color:#ff6a00;}
 
-  /* Tiny corner cobwebs on key cards, no external assets */
-  .menu-featured::before,.tab-menu::before,.games-tab-menu::before{
-    content:"";
-    position:absolute;
-    width:58px;height:58px;
-    top:0;left:0;
-    pointer-events:none;
-    opacity:.22;
-    background:
-      linear-gradient(45deg,transparent 48%,#cdbbd8 49%,#cdbbd8 51%,transparent 52%),
-      radial-gradient(circle at 0 0,transparent 0 14px,#cdbbd8 15px 16px,transparent 17px 27px,#cdbbd8 28px 29px,transparent 30px);
-  }
-  .tab-menu,.games-tab-menu{position:relative;}
 
-  /* Occasional quick haunted flicker */
-  @keyframes hauntedFlicker{
-    0%,91%,93%,95%,100%{filter:none;}
-    92%{filter:brightness(.72) contrast(1.35) hue-rotate(8deg);}
-    94%{filter:brightness(1.12) contrast(1.15);}
-  }
-  .hero{animation:hauntedFlicker 18s steps(1,end) infinite;}
-
-  @media (prefers-reduced-motion:reduce){
-    .hero,.hero::after,.hero-center::after{animation:none!important;}
-  }
-  @media (max-width:700px){
-    .hero::before{width:105px;height:105px;top:55px;}
-    .hero::after{font-size:15px;}
-  }
-</style>
-
-
-<style id="envato-style-halloween">
-:root{
-  --bg:#220205;
-  --card:#160507;
-  --ink:#fff3df;
-  --ink-soft:#d9aaa0;
-  --border:#6b111b;
-  --border-soft:#400a10;
-  --red:#ff6a16;
-  --red-tint:rgba(255,106,22,.14);
-  --blue:#ffad43;
-  --blue-tint:rgba(255,173,67,.12);
-  --radius:12px;
-}
-.scanlines,.ambient-orbs{display:none!important}
-body{
-  cursor:auto!important;
-  font-family:"Space Grotesk",sans-serif!important;
-  background:#210205!important;
-  color:#fff3df!important;
-}
-button,a{cursor:pointer}
-.nav{
-  
-  background:#100203!important;
-  border:0!important;
-  border-bottom:1px solid #5b0e16!important;
-}
-.nav .brand{font-family: "LONEWARC", sans-serif !important;color:#e8c8bc!important}
-.ticker{background:#170204!important;border-bottom:1px solid #5b0e16!important}
-.ticker-track{
-  font-family:"Space Grotesk",sans-serif!important;
-  color:#ff8a28!important;text-shadow:none!important;letter-spacing:.15em!important;
-}
-
-/* Main poster scene */
-.hero{
-  position:relative;
-  isolation:isolate;
-  min-height:720px!important;
-  padding:115px 0 190px!important;
-  overflow:hidden!important;
-  border:0!important;
-  background:
-    radial-gradient(circle at 8% 14%,#1a0203 0 2px,transparent 3px),
-    radial-gradient(circle at 17% 71%,#240304 0 3px,transparent 4px),
-    radial-gradient(circle at 29% 24%,#330506 0 2px,transparent 3px),
-    radial-gradient(circle at 42% 82%,#260304 0 2px,transparent 3px),
-    radial-gradient(circle at 58% 16%,#2b0305 0 3px,transparent 4px),
-    radial-gradient(circle at 72% 67%,#250304 0 2px,transparent 3px),
-    radial-gradient(circle at 89% 28%,#330506 0 3px,transparent 4px),
-    repeating-linear-gradient(90deg,rgba(15,0,2,.08) 0 2px,transparent 2px 39px),
-    radial-gradient(ellipse at 50% 38%,#ef4b28 0%,#d92b20 27%,#ad1520 54%,#720b15 78%,#290205 100%)!important;
-  animation:none!important;
-}
-.hero-scene{display:none!important}
-
-/* Rough painted top edge */
-.hero::before{
-  content:"";
-  position:absolute;
-  top:-1px;left:-1%;width:102%;height:120px;
-  z-index:5;pointer-events:none;
-  background:#080203!important;
-  clip-path:polygon(
-    0 0,100% 0,100% 49%,97% 44%,94% 57%,91% 42%,87% 52%,83% 39%,
-    79% 55%,75% 44%,71% 59%,67% 42%,63% 54%,59% 40%,55% 57%,51% 45%,
-    47% 60%,43% 43%,39% 55%,35% 40%,31% 58%,27% 45%,23% 54%,19% 39%,
-    15% 56%,11% 43%,7% 53%,3% 40%,0 55%
-  )!important;
-  opacity:1!important;
-}
-
-/* Black graveyard foreground */
-.hero::after{
-  content:"";
-  position:absolute;
-  left:-2%;bottom:-1px;width:104%;height:235px;
-  z-index:4!important;
-  background:#070203!important;
-  clip-path:polygon(
-    0 58%,4% 51%,7% 55%,10% 43%,11% 55%,15% 49%,18% 30%,19% 51%,
-    23% 46%,27% 36%,28% 51%,32% 47%,36% 26%,37% 50%,41% 45%,46% 50%,
-    50% 36%,51% 52%,56% 47%,61% 29%,62% 51%,67% 45%,72% 36%,73% 52%,
-    78% 47%,83% 26%,84% 50%,88% 44%,93% 34%,94% 51%,100% 44%,100% 100%,0 100%
-  )!important;
-  animation:none!important;filter:none!important;
-}
-
-/* Poster distress */
-.hero-grunge{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  opacity:.34;
-  background:
-    repeating-linear-gradient(88deg,transparent 0 28px,rgba(30,0,3,.22) 29px,transparent 31px),
-    repeating-linear-gradient(178deg,transparent 0 57px,rgba(255,178,120,.08) 58px,transparent 60px),
-    radial-gradient(circle at 5% 8%,#0a0102 0 4px,transparent 5px),
-    radial-gradient(circle at 94% 17%,#0a0102 0 5px,transparent 6px),
-    radial-gradient(circle at 15% 89%,#0a0102 0 4px,transparent 5px),
-    radial-gradient(circle at 84% 79%,#0a0102 0 3px,transparent 4px);
-}
-.hero-grunge::before,.hero-grunge::after{
-  content:"";position:absolute;top:0;bottom:0;width:110px;
-  background:
-    radial-gradient(ellipse at center,#080203 0 34%,transparent 36%) 0 0/45px 72px repeat-y;
-  filter:blur(.2px);
-}
-.hero-grunge::before{left:-28px}
-.hero-grunge::after{right:-28px;transform:scaleX(-1)}
-
-.hero-center{position:relative;z-index:10!important;max-width:1120px!important}
-.eyebrow-line{
-  font-family:"Space Grotesk",sans-serif!important;
-  color:#ffd19c!important;font-weight:700;letter-spacing:.45em!important;text-shadow:none!important;
-}
-h1.title{
-  font-family:"MONSTER","Space Grotesk",sans-serif!important;
-  font-size:clamp(72px,10.5vw,150px)!important;
-  line-height:.76!important;
-  color:#fff7e8!important;
-  margin-top:30px!important;
-  text-shadow:0 9px 0 rgba(74,0,7,.36),0 17px 28px rgba(0,0,0,.35)!important;
-}
-h1.title::before,h1.title::after{display:none!important}
-.game-wordmark{
-  font-family:"Space Grotesk",sans-serif!important;
-  color:#ffd4c5!important;letter-spacing:.4em!important;font-weight:700;margin-top:38px!important;
-}
-.game-wordmark span{color:#fff0d5!important}
-
-/* CSS spiderweb */
-.poster-web{
-  position:absolute;z-index:6;top:30px;left:14px;width:250px;height:250px;
-  opacity:.92;overflow:hidden;pointer-events:none;
-}
-.poster-web .ring{
-  position:absolute;left:0;top:0;border:2px solid #090203;border-radius:50%;
-  transform:translate(-50%,-50%);
-}
-.poster-web .r1{width:90px;height:90px}
-.poster-web .r2{width:150px;height:150px}
-.poster-web .r3{width:215px;height:215px}
-.poster-web .r4{width:280px;height:280px}
-.poster-web::before{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(45deg,transparent 49.4%,#090203 49.7% 50.3%,transparent 50.6%),
-    linear-gradient(22deg,transparent 49.4%,#090203 49.7% 50.3%,transparent 50.6%),
-    linear-gradient(68deg,transparent 49.4%,#090203 49.7% 50.3%,transparent 50.6%),
-    linear-gradient(90deg,transparent 49.4%,#090203 49.7% 50.3%,transparent 50.6%);
-  transform-origin:0 0;
-}
-
-/* CSS bats */
-.poster-bat{
-  position:absolute;z-index:7;width:34px;height:15px;pointer-events:none;
-}
-.poster-bat::before,.poster-bat::after{
-  content:"";position:absolute;top:2px;width:20px;height:12px;background:#080203;
-}
-.poster-bat::before{left:0;clip-path:polygon(100% 45%,55% 0,0 18%,30% 55%,0 100%,60% 80%)}
-.poster-bat::after{right:0;clip-path:polygon(0 45%,45% 0,100% 18%,70% 55%,100% 100%,40% 80%)}
-.poster-bat i{
-  position:absolute;left:14px;top:4px;width:7px;height:8px;border-radius:50%;background:#080203;
-}
-.b1{top:112px;right:19%;transform:rotate(-8deg) scale(1.15)}
-.b2{top:165px;right:10%;transform:rotate(8deg) scale(.75)}
-.b3{top:92px;right:7%;transform:rotate(-12deg) scale(.55)}
-.b4{top:205px;left:20%;transform:rotate(10deg) scale(.6)}
-
-/* Grave markers layered over foreground */
-.poster-cross{
-  position:absolute;z-index:8;bottom:70px;width:12px;height:88px;background:#070203;
-  transform-origin:bottom;
-}
-.poster-cross::before{
-  content:"";position:absolute;left:50%;top:20px;width:48px;height:11px;
-  transform:translateX(-50%);background:#070203;
-}
-.c1{left:69%;transform:rotate(8deg)}
-.c2{left:75%;bottom:55px;transform:rotate(-7deg) scale(.72)}
-.c3{left:28%;bottom:50px;transform:rotate(6deg) scale(.72)}
-.poster-tomb{
-  position:absolute;z-index:8;bottom:42px;width:72px;height:98px;background:#070203;
-  border-radius:36px 36px 0 0;
-}
-.t1{left:61%;transform:rotate(-2deg)}
-.t2{left:84%;bottom:31px;transform:scale(.72) rotate(5deg)}
-
-/* CSS pumpkins */
-.poster-pumpkin{
-  position:absolute;z-index:9;bottom:27px;width:110px;height:82px;
-  border-radius:48% 52% 46% 46%;
-  background:
-    radial-gradient(ellipse at 50% 50%,transparent 0 31%,rgba(91,17,3,.15) 32% 34%,transparent 35%),
-    linear-gradient(90deg,#d94b09,#ff8d18 25%,#f86f0f 50%,#ff8d18 75%,#d94b09);
-  box-shadow:0 0 22px rgba(255,92,10,.24);
-}
-.poster-pumpkin::before{
-  content:"";position:absolute;left:48px;top:-15px;width:14px;height:23px;background:#160503;
-  transform:rotate(7deg);
-}
-.poster-pumpkin .eye{
-  position:absolute;top:27px;width:0;height:0;
-  border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:17px solid #170304;
-}
-.poster-pumpkin .eye.l{left:24px}.poster-pumpkin .eye.r{right:24px}
-.poster-pumpkin .mouth{
-  position:absolute;left:27px;top:54px;width:57px;height:15px;background:#170304;
-  clip-path:polygon(0 0,15% 45%,29% 0,43% 50%,57% 0,72% 45%,87% 0,100% 45%,100% 100%,0 100%);
-}
-.p1{left:8%;transform:rotate(-5deg)}
-.p2{left:17%;bottom:18px;transform:rotate(5deg) scale(.7)}
-.p3{right:9%;transform:rotate(6deg) scale(.86)}
-
-/* Existing content below hero */
-.wrap{max-width:1100px!important;padding:48px 24px 90px!important}
-.menu-info-row{max-width:900px!important;gap:14px!important}
-.countdown-panel,.discord-link-panel,.words-guesser-panel,
-.tab-menu,.games-tab-menu,.game-card,.tournament-option,.panel,.login-panel,
-.round-card,.placeholder-panel,.snap-card,.merch-featured,.fc26-podium-card,.prize-tier{
-  background:#150507!important;border:1px solid #641019!important;border-radius:12px!important;box-shadow:none!important;
-}
-.menu-wrap{max-width:900px!important}
-.menu-featured{
-  background:linear-gradient(145deg,#1d0608,#100304)!important;
-  border:1px solid #76141e!important;border-radius:14px!important;box-shadow:none!important;
-}
-.menu-featured::before,.menu-featured::after{display:none!important}
-.featured-title,.section-title{
-  font-family:"MONSTER","Space Grotesk",sans-serif!important;
-}
-.featured-badge,.game-card-badge,.merch-featured-cta{
-  background:#ff7417!important;color:#1d0405!important;border-radius:999px!important;
-}
-.tab-bar,.games-tab-bar{background:#0d0203!important}
-.tab-btn,.games-tab-btn{font-family:"Space Grotesk",sans-serif!important;border-radius:8px!important}
-.tab-btn.active,.games-tab-btn.active{background:#8c101c!important;color:#fff1dc!important;box-shadow:none!important}
-.tab-link,.featured-arrow,.games-coming-soon{color:#ff9b42!important;text-shadow:none!important}
-.game-card:hover,.tournament-option.unlocked:hover,.menu-info-row>*:hover{
-  border-color:#ff7417!important;box-shadow:0 14px 35px rgba(0,0,0,.28)!important;
-}
-.back-btn{background:#150507!important;border:1px solid #641019!important;border-radius:999px!important}
-footer{font-family:"Space Grotesk",sans-serif!important;color:#a76a63!important}
-
-@media(max-width:700px){
-  .hero{min-height:590px!important;padding:100px 0 160px!important}
-  h1.title{font-size:clamp(58px,19vw,95px)!important}
-  .poster-web{width:150px;height:150px}
-  .poster-pumpkin{transform:scale(.65)!important}
-  .p2{display:none}
-}
-</style>
-
-
-<style id="halloween-hero-redo-final">
-/* ===== COMPACT HALLOWEEN HERO REDO ===== */
-.hero{
-  min-height:0!important;
-  height:510px!important;
-  padding:0!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  position:relative!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  border-bottom:3px solid #3f080c!important;
-  background:
-    radial-gradient(ellipse at 50% 45%,rgba(255,92,36,.95) 0%,rgba(216,31,28,.92) 31%,rgba(143,11,20,.96) 66%,#4c0309 100%)!important;
-}
-
-/* remove old Halloween layers that caused the huge black middle band */
-.hero::before,
-.hero::after,
-.hero-center::after{
-  display:none!important;
-}
-.hero-scene{display:none!important}
-
-/* subtle dirty poster texture */
-.hero-grunge{
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:1!important;
-  pointer-events:none!important;
-  opacity:.42!important;
-  background:
-    radial-gradient(circle at 8% 23%,#1a0002 0 2px,transparent 3px),
-    radial-gradient(circle at 17% 76%,#1a0002 0 3px,transparent 4px),
-    radial-gradient(circle at 30% 14%,#270003 0 2px,transparent 3px),
-    radial-gradient(circle at 42% 83%,#1b0002 0 2px,transparent 3px),
-    radial-gradient(circle at 59% 20%,#220003 0 2px,transparent 3px),
-    radial-gradient(circle at 73% 70%,#1b0002 0 3px,transparent 4px),
-    radial-gradient(circle at 91% 29%,#240003 0 2px,transparent 3px),
-    repeating-linear-gradient(90deg,transparent 0 34px,rgba(36,0,4,.17) 35px,transparent 38px),
-    repeating-linear-gradient(177deg,transparent 0 62px,rgba(255,173,118,.05) 63px,transparent 65px)!important;
-}
-
-/* rough dark vignette on the sides instead of a black stripe */
-.hero-grunge::before,
-.hero-grunge::after{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  top:0!important;
-  bottom:0!important;
-  width:92px!important;
-  background:
-    radial-gradient(ellipse at center,#100002 0 35%,transparent 38%) 0 0/46px 78px repeat-y!important;
-  opacity:.78!important;
-}
-.hero-grunge::before{left:-30px!important}
-.hero-grunge::after{right:-30px!important;left:auto!important;transform:scaleX(-1)!important}
-
-/* title */
-.hero-center{
-  position:relative!important;
-  z-index:20!important;
-  width:100%!important;
-  max-width:1050px!important;
-  margin:0 auto!important;
-  padding:0 24px!important;
-transform: translateY(-5px) !important;
-}
-.eyebrow-line {
-  font-family: "LONEWARC", sans-serif !important;
-  color: #ffd9bd !important;
-
-  font-size: 16px !important;
-  letter-spacing: .32em !important;
-  line-height: 1 !important;
-
-  margin-bottom: 18px !important;
-
-  text-transform: uppercase;
-  text-shadow: 0 2px 5px rgba(0,0,0,.25) !important;
-  position: relative !important;
-  top: -15px !important;
-}
-h1.title{
-  font-family:"MONSTER","Space Grotesk",sans-serif!important;
-  font-weight:400!important;
-  font-size:clamp(62px,8vw,118px)!important;
-  line-height:.77!important;
-  letter-spacing:-.025em!important;
-  margin:22px 0 0!important;
-  color:#fff7e9!important;
-  text-shadow:0 7px 0 rgba(79,0,7,.30),0 13px 25px rgba(30,0,2,.28)!important;
-}
-h1.title::before,
-h1.title::after{display:none!important}
-.game-wordmark {
-  font-family: "LONEWARC", sans-serif !important;
-  color: #ffd9bd !important;
-
-  font-size: 17px !important;
-  letter-spacing: .28em !important;
-  line-height: 1 !important;
-
-  margin-top: 26px !important;
-
-  text-transform: uppercase;
-  text-shadow: 0 2px 5px rgba(0,0,0,.25) !important;
-  position: relative !important;
-  top: -15px !important;
-
-}
-
-.game-wordmark span {
-  color: inherit !important;
-}
-
-/* spiderweb stays tucked into corner */
-.poster-web{
-  top:-18px!important;
-  left:-18px!important;
-  width:185px!important;
-  height:185px!important;
-  opacity:.8!important;
-  z-index:8!important;
-}
-
-/* bats */
-.poster-bat{z-index:9!important}
-.b1{top:76px!important;right:20%!important;transform:rotate(-8deg) scale(.9)!important}
-.b2{top:122px!important;right:11%!important;transform:rotate(8deg) scale(.6)!important}
-.b3{top:57px!important;right:7%!important;transform:rotate(-12deg) scale(.45)!important}
-.b4{top:128px!important;left:20%!important;transform:rotate(10deg) scale(.48)!important}
-
-/* bottom graveyard silhouette — low enough to frame, never cross the title */
-.poster-cross,
-.poster-tomb,
-.poster-pumpkin{z-index:10!important}
-.poster-cross{bottom:19px!important}
-.c1{left:69%!important;transform:rotate(8deg) scale(.78)!important}
-.c2{left:75%!important;bottom:12px!important;transform:rotate(-7deg) scale(.58)!important}
-.c3{left:28%!important;bottom:10px!important;transform:rotate(6deg) scale(.58)!important}
-
-.poster-tomb{bottom:0!important}
-.t1{left:61%!important;transform:scale(.72) rotate(-2deg)!important;transform-origin:bottom!important}
-.t2{left:84%!important;bottom:-5px!important;transform:scale(.55) rotate(5deg)!important;transform-origin:bottom!important}
-
-.poster-pumpkin{bottom:12px!important}
-.p1{left:7%!important;transform:rotate(-5deg) scale(.72)!important;transform-origin:bottom!important}
-.p2{left:14%!important;bottom:7px!important;transform:rotate(5deg) scale(.50)!important;transform-origin:bottom!important}
-.p3{right:8%!important;bottom:8px!important;transform:rotate(6deg) scale(.61)!important;transform-origin:bottom!important}
-
-/* dark ground line */
-.hero .halloween-ground{
-  position:absolute;
-  z-index:7;
-  left:0;right:0;bottom:0;
-  height:48px;
-  background:#090102;
-  clip-path:polygon(0 58%,5% 40%,10% 52%,16% 34%,22% 50%,29% 39%,36% 55%,43% 38%,50% 52%,57% 35%,64% 50%,71% 38%,78% 53%,85% 34%,92% 48%,100% 37%,100% 100%,0 100%);
-}
-
-/* make content below start immediately like the original */
-.wrap{
-  padding-top:0!important;
-}
-.menu-header{
-  margin-top:0!important;
-  padding-top:12px!important;
-}
-
-@media(max-width:900px){
-  .hero{height:430px!important}
-  h1.title{font-size:clamp(54px,12vw,92px)!important}
-}
-@media(max-width:600px){
-  .hero{height:390px!important}
-  .poster-web{width:125px!important;height:125px!important}
-  .p2,.c3,.b4{display:none!important}
-  h1.title{font-size:clamp(48px,15vw,78px)!important}
-  .game-wordmark{font-size:10px!important;letter-spacing:.25em!important}
-}
-/* LONEWARC BODY FONT — KEEP AT BOTTOM */
-
-body,
-body * {
-  font-family: "LONEWARC", sans-serif !important;
-}
-
-/* Keep Halloween title as MONSTER */
-h1.title,
-h1.title *,
-.featured-title,
-.section-title {
-  font-family: "MONSTER", sans-serif !important;
-}
-</style>
-
-
-<style id="svg-pumpkin-replacement">
-/* ===== SVG PUMPKINS =====
-   Put your free SVG here: ./images/pumpkin.svg
-*/
-.poster-pumpkin{
-  background: url("./images/pumpkin.svg") center / contain no-repeat !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  width:130px !important;
-  height:110px !important;
-}
-.poster-pumpkin::before,
-.poster-pumpkin::after,
-.poster-pumpkin .eye,
-.poster-pumpkin .mouth{
-  display:none !important;
-}
-
-/* keep the three pumpkins in the same general spots, with slightly different sizes/angles */
-.p1{
-  left:6% !important;
-  bottom:4px !important;
-  transform:rotate(-7deg) scale(.78) !important;
-  transform-origin:bottom center !important;
-}
-.p2{
-  left:14% !important;
-  bottom:-1px !important;
-  transform:rotate(7deg) scale(.56) !important;
-  transform-origin:bottom center !important;
-}
-.p3{
-  right:7% !important;
-  bottom:2px !important;
-  transform:rotate(5deg) scale(.70) !important;
-  transform-origin:bottom center !important;
-}
-
-@media(max-width:600px){
-  .poster-pumpkin{width:115px !important;height:96px !important;}
-  .p2{display:none !important;}
-}
-
-</style>
-
-
-<style id="halloween-svg-pack-assets">
-/* ===== MATCHING HALLOWEEN SVG PACK ===== */
-
-/* Eye cursor */
-html,
-body,
-body * {
-  cursor: url("./images/Eye.svg") 16 16, auto !important;
-}
-input[type="text"],
-input[type="password"],
-textarea {
-  cursor: text !important;
-}
-
-/* Replace CSS bats with Bat.svg */
-.poster-bat{
-  width:92px !important;
-  height:58px !important;
-  background:url("./images/Bat.svg") center / contain no-repeat !important;
-}
-.poster-bat::before,
-.poster-bat::after,
-.poster-bat i{
-  display:none !important;
-}
-.b1{top:68px !important;right:19% !important;transform:rotate(-8deg) scale(.82) !important;}
-.b2{top:118px !important;right:10% !important;transform:rotate(8deg) scale(.58) !important;}
-.b3{top:48px !important;right:5% !important;transform:rotate(-12deg) scale(.46) !important;}
-.b4{top:124px !important;left:18% !important;transform:rotate(10deg) scale(.52) !important;}
-
-/* Replace CSS tombstones with Gravestone.svg */
-.poster-tomb{
-  width:105px !important;
-  height:125px !important;
-  background:url("./images/Gravestone.svg") center bottom / contain no-repeat !important;
-  border:0 !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-}
-.poster-tomb::before,
-.poster-tomb::after{
-  display:none !important;
-}
-.t1{left:61% !important;bottom:-7px !important;transform:scale(.72) rotate(-3deg) !important;transform-origin:bottom center !important;}
-.t2 {
-  left: 78% !important;
-  right: auto !important;
-  bottom: -10px !important;
-  transform: scale(.58) rotate(5deg) !important;
-  transform-origin: bottom center !important;
-}
-/* Matching skull decorations */
-.poster-skull{
-  position:absolute;
-  z-index:11;
-  width:72px;
-  height:72px;
-  bottom:5px;
-  pointer-events:none;
-  background:url("./images/Skull.svg") center / contain no-repeat;
-}
-.poster-skull.s1{
-  left:24%;
-  transform:rotate(-10deg) scale(.68);
-  transform-origin:bottom center;
-}
-.poster-skull.s2{
-  right:25%;
-  bottom:0;
-  transform:rotate(9deg) scale(.52);
-  transform-origin:bottom center;
-}
-
-/* Use exact filename from your images folder */
-.poster-pumpkin{
-  background-image:url("./images/Pumpkin.svg") !important;
-}
-
-@media(max-width:600px){
-  .b4,
-  .poster-skull.s2{
-    display:none !important;
-  }
-  .poster-skull.s1{
-    left:26% !important;
-    transform:rotate(-10deg) scale(.52) !important;
-  }
-}
-/* ===== BIGGER SITE TEXT ===== */
-
-/* Logged in line */
-.menu-header p {
-  font-size: 15px !important;
-}
-
-/* Three top boxes */
-.countdown-label {
-  font-size: 14px !important;
-}
-
-.countdown-stream-name {
-  font-size: 17px !important;
-}
-
-.countdown-value {
-  font-size: 18px !important;
-}
-
-.words-guesser-panel .countdown-label {
-  font-size: 15px !important;
-}
-
-.words-guesser-panel .countdown-stream-name {
-  font-size: 18px !important;
-}
-
-/* Main GAMES card */
-.featured-badge {
-  font-size: 15px !important;
-}
-
-.featured-title {
-  font-size: 32px !important;
-}
-
-.featured-sub {
-  font-size: 18px !important;
-  line-height: 1.6 !important;
-}
-
-.featured-arrow {
-  font-size: 17px !important;
-}
-
-/* Other cards / general text */
-.game-card-title {
-  font-size: 18px !important;
-}
-
-.game-card-desc {
-  font-size: 16px !important;
-  line-height: 1.6 !important;
-}
-
-.game-card-badge {
-  font-size: 13px !important;
-
-}.discord-link-panel .countdown-stream-name {
-  font-size: 17px !important;
-  line-height: 1.4 !important;
-}
-.discord-link-panel {
-  font-size: 18px !important;
-}
-
-.discord-link-panel * {
-  font-size: inherit !important;
-}
-
-.discord-link-panel .countdown-label {
-  font-size: 16px !important;
-}
-
-.discord-link-panel .countdown-stream-name {
-  font-size: 18px !important;
-  line-height: 1.4 !important;
-}
-
-
-</style>
 
 <style>
 /* Scoped exclusively to Car0lyke's panel. */
@@ -1556,9 +685,401 @@ textarea {
   padding:22px 18px !important;
 }
 </style>
-<link rel="stylesheet" href="/shared/november-site.css?v=1">
+
+<style id="winter-home">
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&display=swap');
+:root{--bg:#247a50;--card:#fdedd9;--ink:#24231e;--ink-soft:#51483d;--border:#24231e;--border-soft:#24231e;--red:#c72b42;--blue:#247a50;--red-tint:#fbd2d7;--blue-tint:#c7e6d5;--radius:12px}
+body{font-family:'Space Grotesk',sans-serif;background-color:#247a50;background-image:radial-gradient(circle,#fdedd955 1.5px,transparent 2px),repeating-linear-gradient(45deg,transparent 0 35px,#ffffff09 35px 38px);background-size:24px 24px,auto;color:var(--ink)}
+.scanlines,.ambient-orbs,.ticker,.hero-scene{display:none!important}.nav{background:#fdedd9;border-bottom:3px solid #24231e}.nav .brand{color:#24231e;font-size:clamp(11px,1.5vw,16px)!important}.hero{min-height:440px;padding:90px 0 105px;background:#fdedd9;display:grid;place-items:center;border:3px solid #24231e;isolation:isolate}.winter-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero-center{max-width:900px;width:100%;z-index:1}.hero h1.title{font-family:'Fraunces',Georgia,serif!important;font-weight:900;font-size:clamp(38px,8vw,106px);line-height:.95;letter-spacing:-.045em;color:#c72b42;text-shadow:3px 3px 0 #24231e,6px 6px 0 #fbb924;max-width:850px;margin:20px auto}.hero h1.title:before,.hero h1.title:after{display:none}.eyebrow-line,.game-wordmark,.game-wordmark span{font-family:'Space Grotesk',sans-serif;color:#247a50;font-weight:700;letter-spacing:.16em}.eyebrow-line{text-transform:none;font-size:16px}.game-wordmark{font-size:14px;margin-top:26px}.menu-header{margin:25px 0}.menu-header p,.menu-header b,.logout-link,footer{color:#fdedd9;font-size:14px}.menu-info-row,.menu-wrap{max-width:920px}.menu-info-row>*{border:2px solid #24231e;border-radius:12px;box-shadow:4px 4px 0 #24231e;padding:22px 14px;min-height:110px}.discord-link-panel{background:#b892ef}.countdown-panel{background:#fbb924}.words-guesser-panel{background:#7ec8f2}.countdown-label,.words-guesser-panel .countdown-label{color:#24231e;font-size:13px}.discord-link-title,.countdown-value,.countdown-stream-name{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700}.menu-featured{background:#fdedd9;border:3px solid #24231e;border-radius:16px;box-shadow:6px 6px 0 #24231e;position:relative;overflow:hidden}.menu-featured:after{content:'✳';position:absolute;right:28px;top:24px;color:#c72b42;font-size:85px;pointer-events:none}.featured-title,.section-title{font-family:'Fraunces',Georgia,serif!important;font-size:42px;color:#c72b42}.featured-sub{color:#51483d;font-size:16px}.featured-badge,.game-card-badge,.merch-featured-cta{background:#247a50;color:#fff;border-radius:5px}.featured-arrow,.tab-link{color:#247a50}.tab-menu,.games-tab-menu,.login-panel,.game-card,.panel,.tournament-option{border-radius:12px;background:#fdedd9;box-shadow:4px 4px 0 #24231e}.tab-bar,.games-tab-bar{background:#b892ef}.tab-btn,.games-tab-btn{color:#24231e;font-family:'Space Grotesk',sans-serif!important}.tab-btn.active,.games-tab-btn.active{background:#247a50;color:#fff;border-color:#24231e}.tab-headline,.game-card-title{font-family:'Fraunces',Georgia,serif!important}.tab-tag,.tab-highlights span{background:#fbb924;color:#24231e}.back-btn{background:#fdedd9}.app-section>.section-title{color:#fdedd9}.menu-info-row>*:hover,.menu-featured:hover{transform:translateY(-3px);box-shadow:6px 7px 0 #24231e}.winter-snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.winter-snow i{position:absolute;top:-15px;background:#fff;border-radius:50%;opacity:.8;box-shadow:0 0 2px #526e7d;animation:winter-fall var(--duration) linear infinite;animation-delay:var(--delay)}@keyframes winter-fall{to{transform:translate(var(--drift),calc(100vh + 30px))}}@media(prefers-reduced-motion:reduce){.winter-snow{display:none}}@media(max-width:650px){.hero{min-height:330px;padding:70px 0 90px}.hero-center{padding:0 20px}.winter-art{opacity:.65}.menu-featured:after{font-size:45px;right:12px;top:12px}.featured-title{font-size:32px}.menu-info-row>*{flex-basis:100%}}
+</style>
+<style id="santa-hero">
+.winter-art,.hero .eyebrow-line,.hero h1.title,.hero .game-wordmark{display:none!important}
+.hero {
+  min-height: 0 !important;
+  padding: 35px 20px !important;
+}
+.hero-center{max-width:900px;padding:0!important}
+.christmas-santa {
+  display: block;
+  width: 680px;
+  max-width: 95%;
+  height: auto;
+  margin: 0 auto;
+}
+</style>
+<style id="winter-tree-mascots">
+.hero-center{max-width:1300px!important;width:100%}
+.christmas-hero-art{position:relative;width:100%;max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.christmas-santa{max-width: min(95%, 58vw)}
+.christmas-tree{position:absolute;width:clamp(85px,15vw,190px);height:auto;bottom:65px;z-index:2;transition:transform .3s ease}
+.tree-left{left:5%;transform:rotate(-10deg)}
+.tree-right{right:5%;transform:rotate(10deg)}
+.tree-left:hover{transform:translateY(-15px) rotate(5deg)}
+.tree-right:hover{transform:translateY(-15px) rotate(-5deg)}
+@media(max-width:768px){.christmas-tree{width:clamp(48px,13vw,85px);bottom:10px}.tree-left{left:0}.tree-right{right:0}.christmas-santa{max-width:74%}}
+@media(prefers-reduced-motion:reduce){.christmas-tree{transition:none}.tree-left:hover{transform:rotate(-10deg)}.tree-right:hover{transform:rotate(10deg)}}
+</style>
+<style id="winter-mascot-layout">
+.hero{padding:8px 16px!important;min-height:0!important}
+.christmas-hero-art{max-width:1050px;display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;align-items:end;gap:0}
+.christmas-santa{grid-column:2;width:560px;max-width:100%;margin:0 auto}
+.christmas-tree{position:static;width:100%;max-width:225px;align-self:end;margin:0 auto 45px}
+.tree-left{grid-column:1;grid-row:1}.tree-right{grid-column:3;grid-row:1}
+.menu-info-row>*{position:relative;padding:12px 10px!important;min-height:105px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px}
+.card-tree{width:65px;height:76px;object-fit:contain;flex-shrink:0;pointer-events:none}
+.card-tree-copy{min-width:0;text-align:center}
+.menu-featured{padding-right:145px!important}.menu-featured:after{display:none}.featured-tree{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:112px;height:120px;object-fit:contain;pointer-events:none}
+.winter-parade{display:flex;align-items:end;justify-content:center;gap:clamp(8px,3vw,35px);padding:20px 8px 5px;flex-wrap:wrap}.winter-parade img,.winter-gift img{width:70px;height:80px;object-fit:contain}.winter-gift{background:none;border:0;cursor:pointer;padding:0}.winter-gift-message{color:#fdedd9;text-align:center;font-weight:bold;margin:8px 0}.winter-gift-message[hidden]{display:none}
+@keyframes tree-dance{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-9px) rotate(7deg)}}
+@media(prefers-reduced-motion:no-preference){.christmas-tree:hover,.winter-parade img:hover,.menu-info-row>*:hover .card-tree{animation:tree-dance .55s ease-in-out infinite}}
+@media(max-width:650px){.christmas-hero-art{grid-template-columns:1fr minmax(0,3.4fr) 1fr}.christmas-tree{margin-bottom:12px}.hero{padding:8px 4px!important}.menu-featured{padding-right:95px!important}.featured-tree{width:75px;right:8px}.winter-parade img,.winter-gift img{width:50px;height:60px}}
+</style>
+<style id="winter-scattered-trees">
+#mainMenu{position:relative;isolation:isolate}
+.winter-scatter{position:absolute;inset:0;pointer-events:none;z-index:0}
+.scatter-tree,.scatter-present{position:absolute;width:clamp(65px,8vw,125px);height:auto;object-fit:contain}
+.scatter-06{left:0;top:9%;transform:rotate(-12deg)}
+.scatter-08{right:0;top:24%;transform:rotate(12deg)}
+.scatter-09{left:1%;top:48%;transform:rotate(8deg)}
+.scatter-10{right:0;top:69%;transform:rotate(-8deg)}
+.scatter-12{left:2%;bottom:0;transform:rotate(-9deg)}
+.scatter-present{right:1%;bottom:-5px;pointer-events:auto;text-align:center}
+.scatter-present .winter-gift img{width:100%;height:auto}
+.scatter-present .winter-gift-message{position:absolute;right:0;bottom:100%;width:180px;background:#fdedd9;color:#24231e;padding:10px;border:2px solid #24231e;border-radius:8px;z-index:5}
+@media(min-width:1000px){#mainMenu{padding-bottom:100px}.scatter-tree,.scatter-present{width:clamp(65px,calc((100vw - 860px)/4),125px)}}
+@media(max-width:999px){#mainMenu{padding-bottom:85px}.winter-scatter{inset:0}.scatter-tree,.scatter-present{width:48px;z-index:2}.scatter-06{top:0;left:0}.scatter-08{top:0;right:0}.scatter-09{top:34%;left:-16px}.scatter-10{top:65%;right:-16px}.scatter-12{bottom:0;left:12%}.scatter-present{bottom:0;right:12%}}
+</style>
+<link rel="stylesheet" href="./shared/christmas-hunt.css">
+<style>
+.hero {
+  background-color: #FDEDD9 !important;
+
+  background-image:
+    linear-gradient(
+      rgba(253, 237, 217, 0.75),
+      rgba(253, 237, 217, 0.75)
+    ),
+    url("./images/christmas/winter-wrap.svg") !important;
+
+  background-repeat: no-repeat, repeat !important;
+  background-size: cover, 280px 280px !important;
+  background-position: center !important;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Milonga&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body, button, input, textarea {
+  font-family: 'Quicksand', sans-serif !important;
+}
+
+.featured-title,
+.section-title,
+.game-card-title,
+.tab-headline,
+.games-tab-btn,
+.carolyke-coming,
+#gamesPanelCaroline .game-card-title,
+#gamesPanelKrispy .game-card-title,
+#gamesPanelCaroline .carolyke-coming {
+  font-family: 'Milonga', serif !important;
+}
+
+.nav .brand,
+.game-card-desc,
+.game-card-badge,
+.countdown-label,
+.countdown-value,
+.countdown-stream-name,
+.discord-link-title,
+.featured-sub,
+.featured-badge,
+.tab-btn {
+  font-family: 'Quicksand', sans-serif !important;
+}
+</style>
+
+<style id="winter-layout-final">
+/* Final winter layout: decorations never reserve vertical space. */
+body[data-theme="winter"] #mainMenu{padding-bottom:0!important}
+body[data-theme="winter"] .wrap{padding-bottom:32px!important}
+body[data-theme="winter"] footer{margin-top:28px!important;letter-spacing:.12em}
+body[data-theme="winter"] .app-section{position:relative;padding-top:18px}
+body[data-theme="winter"] .back-btn{margin:0 0 16px;border:2px solid #24231e;border-radius:8px;box-shadow:3px 3px #24231e;background:#fdedd9;color:#24231e}
+body[data-theme="winter"] .section-title{font-size:clamp(25px,4vw,38px);margin:0 0 18px;color:#fdedd9}
+body[data-theme="winter"]:has(.app-section[style*="display: block"]) .christmas-santa{width:260px!important}
+body[data-theme="winter"]:has(.app-section[style*="display: block"]) .christmas-tree{visibility:hidden!important}
+body[data-theme="winter"]:has(.app-section[style*="display: block"]) .hero{padding:4px 12px!important}
+body[data-theme="winter"] .games-tab-panel{position:relative;padding:26px;min-height:0}
+body[data-theme="winter"] .games-tab-bar .games-tab-btn{font-family:Milonga,serif!important;font-weight:400!important;-webkit-text-stroke:0!important;font-size:clamp(18px,2.5vw,25px)!important;padding:14px!important;border-radius:8px}
+body[data-theme="winter"] :is(#gamesPanelCaroline,#gamesPanelKrispy) .game-card-title{font-family:Milonga,serif!important;font-weight:400!important;font-size:clamp(18px,2.5vw,26px)!important}
+body[data-theme="winter"] :is(#gamesPanelCaroline,#gamesPanelKrispy) :is(.game-card-badge,.game-card-desc,.game-new-label){font-family:Quicksand,sans-serif!important;text-shadow:none!important}
+body[data-theme="winter"] :is(#gamesPanelCaroline,#gamesPanelKrispy) .game-card{border:2px solid #24231e!important;box-shadow:3px 3px #24231e!important;background:#fdedd9;min-height:150px}
+body[data-theme="winter"] :is(#gamesPanelCaroline,#gamesPanelKrispy) .game-card:hover{box-shadow:5px 5px #24231e!important}
+body[data-theme="winter"] :is(#gamesPanelCaroline,#gamesPanelKrispy) .game-card-badge{background:#247a50;color:white;font-size:14px!important;min-width:0;padding:9px 18px!important}
+body[data-theme="winter"] .game-new-label{color:#c72b42!important}
+body[data-theme="winter"] #gamesPanelCaroline .carolyke-coming{color:#c72b42;margin:24px 0 16px;font-weight:400}
+body[data-theme="winter"] :is(.social-btn,.snap-card,.merch-featured,.merch-gallery img,.stream-player,.stream-chat,.round-card,.prize-tier,.fc26-match,.fc26-podium-card){border:2px solid #24231e!important;border-radius:12px;box-shadow:4px 4px #24231e;background-color:#fdedd9}
+body[data-theme="winter"] .social-btn{font-family:Quicksand,sans-serif!important;padding:17px;color:#24231e}
+body[data-theme="winter"] .social-btn:nth-child(1){background:#b892ef}body[data-theme="winter"] .social-btn:nth-child(2){background:#fbb924}body[data-theme="winter"] .social-btn:nth-child(3){background:#7ec8f2}body[data-theme="winter"] .social-btn:nth-child(4){background:#f5b8c2}
+body[data-theme="winter"] .snap-name{border:2px solid #24231e;border-radius:8px;font-family:Quicksand,sans-serif}
+body[data-theme="winter"] .merch-featured-title,body[data-theme="winter"] .tournament-option-title{font-family:Milonga,serif!important}
+body[data-theme="winter"] .merch-featured-sub{color:#51483d}
+body[data-theme="winter"] .tournament-option{border-color:#24231e!important;box-shadow:4px 4px #24231e!important}
+body[data-theme="winter"] .hunt-section-tree{position:absolute!important;display:block;width:44px;height:52px;margin:0!important;top:10px;right:8px;left:auto;z-index:5;object-fit:contain}
+body[data-theme="winter"] .hunt-section-tree.left{left:8px;right:auto}
+body[data-theme="winter"] .hunt-section-tree.lower{top:auto;bottom:5px}
+body[data-theme="winter"] .games-tab-panel .hunt-section-tree{width:32px;height:38px;top:0;right:0}
+body[data-theme="winter"] .games-tab-panel .hunt-section-tree.lower{top:auto;bottom:0;left:0}
+@media(max-width:650px){body[data-theme="winter"] .games-tab-panel{padding:22px 14px}body[data-theme="winter"] .hunt-section-tree{width:34px;height:40px}body[data-theme="winter"] .wrap{padding-left:16px;padding-right:16px}body[data-theme="winter"] .menu-featured{padding-right:24px!important}}
+</style>
+<style id="winter-compact-layout">
+
+/* Smaller Santa banner on internal pages */
+body[data-theme="winter"]:has(.app-section[style*="display: block"]) .hero {
+  padding: 4px 12px !important;
+  min-height: 0 !important;
+}
+
+body[data-theme="winter"]:has(.app-section[style*="display: block"]) .christmas-santa {
+  width: 280px !important;
+  max-width: 100% !important;
+}
+
+/* Compact internal page layout */
+body[data-theme="winter"] .app-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 16px !important;
+}
+
+/* Back button and page title on the same row */
+body[data-theme="winter"] .app-section > .back-btn {
+  margin: 0 0 14px !important;
+  min-height: 36px;
+}
+
+body[data-theme="winter"] .app-section > .section-title {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  margin: 0 !important;
+  font-family: 'Milonga', serif !important;
+  font-size: 28px !important;
+  line-height: 36px;
+}
+
+/* Reduce spacing inside the games panel */
+body[data-theme="winter"] .games-tab-menu {
+  margin: 0 auto !important;
+}
+
+body[data-theme="winter"] .games-tab-panel {
+  padding: 18px !important;
+  min-height: 0 !important;
+}
+
+body[data-theme="winter"] .games-tab-bar {
+  padding: 8px !important;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  body[data-theme="winter"] .app-section > .section-title {
+    font-size: 18px !important;
+  }
+
+  body[data-theme="winter"] .games-tab-panel {
+    padding: 14px !important;
+  }
+
+  body[data-theme="winter"]:has(.app-section[style*="display: block"]) .christmas-santa {
+    width: 210px !important;
+  }
+
+}
+img[data-hunt-tree][src*="tree-09.svg"] {
+  top: 65px !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+/* Prevent trees from overlapping section titles */
+.app-section > img[data-hunt-tree] {
+  top: 65px !important;
+}
+
+/* Preserve trees positioned at the bottom */
+.app-section > img[data-hunt-tree][style*="bottom"] {
+  top: auto !important;
+}
+/* Prevent Santa artwork from fading */
+.christmas-hero-art,
+.christmas-santa {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;
+}
+
+/* Keep uncollected hero trees fully visible */
+.christmas-tree:not(.caught) {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+</style>
+<style id="winter-retro-nav">
+
+body[data-theme="winter"] .nav {
+  background: #FDEDD9 !important;
+  padding: 8px 24px !important;
+  min-height: 60px;
+  border-bottom: 3px solid #C72B42 !important;
+  gap: 12px;
+}
+
+/* Creator credit */
+body[data-theme="winter"] .nav .brand {
+  font-family: 'Quicksand', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px !important;
+  line-height: 1.4 !important;
+}
+
+
+
+/* Retro navigation buttons */
+body[data-theme="winter"] .nav .nav-icon-btn,
+body[data-theme="winter"] .nav button {
+  width: 32px !important;
+  height: 32px !important;
+  border: 1.5px solid #24231E !important;
+  border-radius: 7px !important;
+  box-shadow: 2px 2px 0 #24231E !important;
+  padding: 0 !important;
+  transition: transform .15s, box-shadow .15s;
+}
+
+/* Hamburger */
+body[data-theme="winter"] .nav > button {
+  background: #FBB924 !important;
+  color: #24231E !important;
+}
+
+/* Music, Discord and Twitch */
+body[data-theme="winter"] .nav-right > :nth-child(1) {
+  background: #247A50 !important;
+  color: white !important;
+}
+
+body[data-theme="winter"] .nav-right > :nth-child(2) {
+  background: #B892EF !important;
+  color: #24231E !important;
+}
+
+body[data-theme="winter"] .nav-right > :nth-child(3) {
+  background: #7EC8F2 !important;
+  color: #24231E !important;
+}
+
+body[data-theme="winter"] .nav-right {
+  gap: 8px !important;
+}
+
+/* Button hover */
+body[data-theme="winter"] .nav .nav-icon-btn:hover,
+body[data-theme="winter"] .nav button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #24231E !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body[data-theme="winter"] .nav {
+    padding: 8px 10px !important;
+    gap: 8px;
+  }
+
+  body[data-theme="winter"] .nav .brand::before {
+    font-size: 14px;
+  }
+
+  body[data-theme="winter"] .nav .brand {
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+  }
+
+  body[data-theme="winter"] .nav-right {
+    gap: 5px !important;
+  }
+
+  body[data-theme="winter"] .nav .nav-icon-btn,
+  body[data-theme="winter"] .nav button {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+</style>
+<style id="winter-alignment-fix">
+
+/* Perfectly centre the creator credit */
+body[data-theme="winter"] .nav {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center !important;
+}
+
+body[data-theme="winter"] .nav .brand {
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+body[data-theme="winter"] .nav-right {
+  justify-self: end;
+}
+
+/* Equal homepage cards */
+.menu-info-row {
+  align-items: stretch !important;
+}
+
+.menu-info-row > * {
+  flex: 1 1 0 !important;
+  min-height: 110px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: none;
+}
+
+/* Align both hero trees */
+.christmas-hero-art .christmas-tree {
+  align-self: end !important;
+  margin-bottom: 45px !important;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .menu-info-row > * {
+    flex-basis: 100% !important;
+  }
+
+  .christmas-hero-art .christmas-tree {
+    margin-bottom: 15px !important;
+  }
+
+  body[data-theme="winter"] .nav {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+</style>
 </head>
-<body data-theme="november">
+<body data-theme="winter">
 
 <div class="ambient-orbs" aria-hidden="true">
   <div class="ambient-orb ambient-orb-blue"></div>
@@ -1572,6 +1093,7 @@ textarea {
   <button class="nav-icon-btn" style="background:transparent; color:var(--ink); font-size:18px;" onclick="showMainMenu()" title="Menu">☰</button>
   <div class="brand">CREATED BY CAR0LYKE AND KRISPY</div>
   <div class="nav-right">
+    <button id="festiveSoundToggle" type="button" class="nav-icon-btn" aria-label="Enable festive sounds" aria-pressed="false" title="Enable festive sounds" style="background:#247a50;color:white;flex-shrink:0;cursor:pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="festiveSoundWaves" d="M16 9l5 6m0-6-5 6"/></svg></button>
     <a class="nav-icon-btn" style="background:#5865F2; color:#fff;" href="https://discord.com/invite/christinaandamber" target="_blank" rel="noopener" title="Discord">💬</a>
     <a class="nav-icon-btn" style="background:#9146FF; color:#fff;" href="https://www.twitch.tv/christinaandamber" target="_blank" rel="noopener" title="Twitch">📺</a>
   </div>
@@ -1579,8 +1101,8 @@ textarea {
 
 <div class="ticker">
   <div class="ticker-track">
-    <span>CHAMBER 🎃 TOURNAMENTS · STREAM · GAMES · MERCH · SOCIAL ☠ CHAMBER 🎃 TOURNAMENTS · STREAM · GAMES · MERCH · SOCIAL ☠</span>
-    <span>CHAMBER 🎃 TOURNAMENTS · STREAM · GAMES · MERCH · SOCIAL ☠ CHAMBER 🎃 TOURNAMENTS · STREAM · GAMES · MERCH · SOCIAL ☠</span>
+    <span>CHAMBER GAMES · STREAM · GAMES · MERCH · SOCIAL ✦ CHAMBER GAMES · STREAM · GAMES · MERCH · SOCIAL ✦</span>
+    <span>CHAMBER GAMES · STREAM · GAMES · MERCH · SOCIAL ✦ CHAMBER GAMES · STREAM · GAMES · MERCH · SOCIAL ✦</span>
   </div>
 </div>
 
@@ -1617,28 +1139,13 @@ textarea {
     </svg>
   </div>
   
-<div class="hero-grunge"></div>
-<div class="halloween-ground"></div>
-<div class="poster-web">
-  <span class="ring r1"></span><span class="ring r2"></span>
-  <span class="ring r3"></span><span class="ring r4"></span>
-</div>
-<div class="poster-bat b1"><i></i></div>
-<div class="poster-bat b2"><i></i></div>
-<div class="poster-bat b3"><i></i></div>
-<div class="poster-bat b4"><i></i></div>
-<div class="poster-cross c1"></div>
-<div class="poster-cross c2"></div>
-<div class="poster-cross c3"></div>
-<div class="poster-tomb t1"></div>
-<div class="poster-tomb t2"></div>
-<div class="poster-pumpkin p1"><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div>
-<div class="poster-pumpkin p2"><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div>
-<div class="poster-pumpkin p3"><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div>
-<div class="poster-skull s1"></div>
-<div class="poster-skull s2"></div>
-
+<svg class="winter-art" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><g id="winter-tree" stroke="#24231e" stroke-width="3" stroke-linejoin="round"><path fill="#247a50" d="M0 -170 L-46 -95 L-25 -95 L-72 -35 L-40 -35 L-90 25 H90 L40 -35 H72 L25 -95 H46Z"/><path fill="#fbb924" d="M0 -190l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/><path fill="none" stroke="#f9e9d3" stroke-width="7" d="M-33 -76 Q0 -48 38 -72 M-60 -12 Q0 18 60 -12"/><circle cx="-23" cy="-55" r="9" fill="#ef3549"/><circle cx="30" cy="-17" r="11" fill="#b892ef"/><circle cx="-48" cy="5" r="9" fill="#7ec8f2"/></g><g id="winter-bauble" stroke="#24231e" stroke-width="3"><path d="M0 -160V-12" fill="none"/><rect x="-8" y="-14" width="16" height="12" rx="2" fill="#fbb924"/><circle cy="25" r="29" fill="currentColor"/><ellipse cx="-10" cy="13" rx="8" ry="12" fill="#fdedd9" stroke="none" transform="rotate(30 -10 13)"/></g></defs><path d="M0 377Q120 350 240 390T480 400T720 390T960 380T1200 370V440H0Z" fill="#7ec8f2" stroke="#24231e" stroke-width="3"/><use href="#winter-tree" transform="translate(90 380) scale(1.1)"/><use href="#winter-tree" transform="translate(205 408) scale(.62)"/><use href="#winter-tree" transform="translate(1110 380) scale(1.1)"/><use href="#winter-tree" transform="translate(995 408) scale(.62)"/><use href="#winter-bauble" color="#ef3549" transform="translate(65 50)"/><use href="#winter-bauble" color="#b892ef" transform="translate(165 12) scale(.8)"/><use href="#winter-bauble" color="#7ec8f2" transform="translate(1135 50)"/><use href="#winter-bauble" color="#ef3549" transform="translate(1035 12) scale(.8)"/></svg>
 <div class="hero-center">
+<div class="christmas-hero-art">
+  <img class="christmas-tree tree-left" data-hunt-tree="1" src="./images/christmas/tree-01.svg" alt="" aria-hidden="true">
+  <img class="christmas-santa" src="./images/Christmas.svg" alt="Chamber Games — It’s not a phase">
+  <img class="christmas-tree tree-right" data-hunt-tree="2" src="./images/christmas/tree-02.svg" alt="" aria-hidden="true">
+</div>
     <div class="eyebrow-line">ChristinaAndAmber</div>
     <h1 class="title" data-text="CHAMBER GAMES">CHAMBER GAMES</h1>
     <div class="game-wordmark"><span>IT'S NOT</span> A PHASE</div>
@@ -1655,20 +1162,24 @@ textarea {
 <div class="wrap" id="wrap">
 
   <div id="mainMenu">
+
     <div class="menu-header"><p>Logged in as <b id="menuUserName"></b> · <a href="#" class="logout-link" onclick="event.preventDefault(); logout();">Log out</a></p></div>
 
     <div class="menu-info-row">
       <a class="discord-link-panel" href="https://discord.com/invite/christinaandamber" target="_blank" rel="noopener">
+<div class="card-tree-copy">
         <div class="countdown-label">Community</div>
-        <div class="discord-link-title">Join Chamber Discord</div>
+        <div class="discord-link-title">Join Chamber Discord</div></div>
       </a>
       <div class="countdown-panel" id="gameReleasePanel">
+<div class="card-tree-copy">
         <div class="countdown-label">NEXT GAME RELEASES IN</div>
-        <div class="countdown-value" id="gameReleaseCountdown" role="timer">Loading…</div>
+        <div class="countdown-value" id="gameReleaseCountdown" role="timer">Loading…</div></div>
       </div>
       <a class="words-guesser-panel" href="games/wordwlw/index.html">
+<div class="card-tree-copy">
         <div class="countdown-label">Word Guesser</div>
-        <div class="countdown-stream-name">New word every day</div>
+        <div class="countdown-stream-name">New word every day</div></div>
       </a>
     </div>
 
@@ -1700,8 +1211,9 @@ textarea {
     </div>
   </div>
 
-  <div class="app-section" id="section-stream">
+  <div class="app-section" id="section-stream"><img class="hunt-section-tree right" data-hunt-tree="7" src="./images/christmas/tree-07.svg" alt="">
     <button class="back-btn" onclick="showMainMenu()">← Back to menu</button>
+
     <div class="section-title">Stream</div>
     <div class="stream-layout">
       <iframe class="stream-player" src="https://player.twitch.tv/?channel=christinaandamber&parent=chambergames.app" allowfullscreen frameborder="0"></iframe>
@@ -1709,8 +1221,9 @@ textarea {
     </div>
   </div>
 
-  <div class="app-section" id="section-tournaments-menu">
+  <div class="app-section" id="section-tournaments-menu"><img class="hunt-section-tree right" data-hunt-tree="9" src="./images/christmas/tree-09.svg" alt=""><img class="hunt-section-tree left lower" data-hunt-tree="10" src="./images/christmas/tree-10.svg" alt="">
     <button class="back-btn" onclick="showMainMenu()">← Back to menu</button>
+
     <div class="section-title">Tournaments</div>
     <div class="tournament-select-grid">
       <div class="tournament-option locked" id="tournamentCardFortnite" onclick="if(tournamentData && tournamentData.fortniteOpen) showSection('fortnite-tournament');">
@@ -1878,16 +1391,17 @@ textarea {
 
   <div class="app-section" id="section-krispysgames">
     <button class="back-btn" onclick="showMainMenu()">← Back to menu</button>
+
     <div class="section-title">Games</div>
     <div class="games-tab-menu">
       <div class="games-tab-bar">
         <button class="games-tab-btn active" data-gtab="caroline" onclick="switchGamesTab('caroline')">Car0lyke's Games</button>
         <button class="games-tab-btn" data-gtab="krispy" onclick="switchGamesTab('krispy')">Krispy's Games</button>
       </div>
-      <div class="games-tab-panel" id="gamesPanelCaroline">
+      <div class="games-tab-panel" id="gamesPanelCaroline"><img class="hunt-section-tree right" data-hunt-tree="3" src="./images/christmas/tree-03.svg" alt=""><img class="hunt-section-tree left lower" data-hunt-tree="4" src="./images/christmas/tree-04.svg" alt="">
         <div class="games-list" id="carolineGamesList"></div>
       </div>
-      <div class="games-tab-panel" id="gamesPanelKrispy" style="display:none;">
+      <div class="games-tab-panel" id="gamesPanelKrispy" style="display:none;"><img class="hunt-section-tree right" data-hunt-tree="5" src="./images/christmas/tree-05.svg" alt=""><img class="hunt-section-tree left lower" data-hunt-tree="6" src="./images/christmas/tree-06.svg" alt="">
   <div class="games-list">
 
     <div class="game-card wide" onclick="window.location.href='games/vegemite/index.html'">
@@ -1930,8 +1444,9 @@ textarea {
     </div>
   </div>
 
-  <div class="app-section" id="section-merch">
+  <div class="app-section" id="section-merch"><img class="hunt-section-tree right" data-hunt-tree="8" src="./images/christmas/tree-08.svg" alt=""><img class="hunt-section-tree left lower" data-hunt-tree="12" src="./images/christmas/tree-12.svg" alt="">
     <button class="back-btn" onclick="showMainMenu()">← Back to menu</button>
+
     <div class="section-title">Merch</div>
     <div class="merch-gallery">
       <img src="shirts2.png" alt="Merch preview">
@@ -1952,8 +1467,9 @@ textarea {
     </div>
   </div>
 
-  <div class="app-section" id="section-social">
+  <div class="app-section" id="section-social"><img class="hunt-section-tree right" data-hunt-tree="11" src="./images/christmas/tree-11.svg" alt="">
     <button class="back-btn" onclick="showMainMenu()">← Back to menu</button>
+
     <div class="section-title">Social Media</div>
     <div class="social-grid">
       <a class="social-btn" style="border-color:#4D7FFF;" href="https://discord.com/invite/christinaandamber" target="_blank" rel="noopener">Join Chamber Discord</a>
@@ -2589,5 +2105,26 @@ function drawTrace(){
 
 init();
 </script>
+<div class="winter-snow" aria-hidden="true"><i style="left:0.00%;width:3px;height:3px;--duration:9s;--delay:-0.00s;--drift:-45px"></i><i style="left:37.17%;width:4px;height:4px;--duration:10s;--delay:-1.73s;--drift:-33px"></i><i style="left:74.34%;width:5px;height:5px;--duration:11s;--delay:-3.46s;--drift:-21px"></i><i style="left:11.51%;width:6px;height:6px;--duration:12s;--delay:-5.19s;--drift:-9px"></i><i style="left:48.68%;width:7px;height:7px;--duration:13s;--delay:-6.92s;--drift:3px"></i><i style="left:85.85%;width:3px;height:3px;--duration:14s;--delay:-8.65s;--drift:15px"></i><i style="left:23.02%;width:4px;height:4px;--duration:15s;--delay:-10.38s;--drift:27px"></i><i style="left:60.19%;width:5px;height:5px;--duration:16s;--delay:-12.11s;--drift:39px"></i><i style="left:97.36%;width:6px;height:6px;--duration:17s;--delay:-13.84s;--drift:51px"></i><i style="left:34.53%;width:7px;height:7px;--duration:18s;--delay:-15.57s;--drift:-45px"></i><i style="left:71.70%;width:3px;height:3px;--duration:9s;--delay:-17.30s;--drift:-33px"></i><i style="left:8.87%;width:4px;height:4px;--duration:10s;--delay:-1.03s;--drift:-21px"></i><i style="left:46.04%;width:5px;height:5px;--duration:11s;--delay:-2.76s;--drift:-9px"></i><i style="left:83.21%;width:6px;height:6px;--duration:12s;--delay:-4.49s;--drift:3px"></i><i style="left:20.38%;width:7px;height:7px;--duration:13s;--delay:-6.22s;--drift:15px"></i><i style="left:57.55%;width:3px;height:3px;--duration:14s;--delay:-7.95s;--drift:27px"></i><i style="left:94.72%;width:4px;height:4px;--duration:15s;--delay:-9.68s;--drift:39px"></i><i style="left:31.89%;width:5px;height:5px;--duration:16s;--delay:-11.41s;--drift:51px"></i><i style="left:69.06%;width:6px;height:6px;--duration:17s;--delay:-13.14s;--drift:-45px"></i><i style="left:6.23%;width:7px;height:7px;--duration:18s;--delay:-14.87s;--drift:-33px"></i><i style="left:43.40%;width:3px;height:3px;--duration:9s;--delay:-16.60s;--drift:-21px"></i><i style="left:80.57%;width:4px;height:4px;--duration:10s;--delay:-0.33s;--drift:-9px"></i><i style="left:17.74%;width:5px;height:5px;--duration:11s;--delay:-2.06s;--drift:3px"></i><i style="left:54.91%;width:6px;height:6px;--duration:12s;--delay:-3.79s;--drift:15px"></i><i style="left:92.08%;width:7px;height:7px;--duration:13s;--delay:-5.52s;--drift:27px"></i><i style="left:29.25%;width:3px;height:3px;--duration:14s;--delay:-7.25s;--drift:39px"></i><i style="left:66.42%;width:4px;height:4px;--duration:15s;--delay:-8.98s;--drift:51px"></i><i style="left:3.59%;width:5px;height:5px;--duration:16s;--delay:-10.71s;--drift:-45px"></i><i style="left:40.76%;width:6px;height:6px;--duration:17s;--delay:-12.44s;--drift:-33px"></i><i style="left:77.93%;width:7px;height:7px;--duration:18s;--delay:-14.17s;--drift:-21px"></i><i style="left:15.10%;width:3px;height:3px;--duration:9s;--delay:-15.90s;--drift:-9px"></i><i style="left:52.27%;width:4px;height:4px;--duration:10s;--delay:-17.63s;--drift:3px"></i><i style="left:89.44%;width:5px;height:5px;--duration:11s;--delay:-1.36s;--drift:15px"></i><i style="left:26.61%;width:6px;height:6px;--duration:12s;--delay:-3.09s;--drift:27px"></i><i style="left:63.78%;width:7px;height:7px;--duration:13s;--delay:-4.82s;--drift:39px"></i><i style="left:0.95%;width:3px;height:3px;--duration:14s;--delay:-6.55s;--drift:51px"></i><i style="left:38.12%;width:4px;height:4px;--duration:15s;--delay:-8.28s;--drift:-45px"></i><i style="left:75.29%;width:5px;height:5px;--duration:16s;--delay:-10.01s;--drift:-33px"></i><i style="left:12.46%;width:6px;height:6px;--duration:17s;--delay:-11.74s;--drift:-21px"></i><i style="left:49.63%;width:7px;height:7px;--duration:18s;--delay:-13.47s;--drift:-9px"></i><i style="left:86.80%;width:3px;height:3px;--duration:9s;--delay:-15.20s;--drift:3px"></i><i style="left:23.97%;width:4px;height:4px;--duration:10s;--delay:-16.93s;--drift:15px"></i></div>
+<script src="/shared/sound-settings.js"></script>
+<script id="festive-audio">
+(()=>{
+const settings=window.ChamberSound;if(!settings)return;
+const button=document.getElementById('festiveSoundToggle'),waves=document.getElementById('festiveSoundWaves');
+const music=new Audio('/sounds/christmas-music.mp3');music.loop=true;
+const sources={collect:new Audio('/sounds/tree-collect.mp3'),win:new Audio('/sounds/christmas-win.mp3'),clink:new Audio('/sounds/jar-clink.mp3')};
+const pending=new Map();let state=settings.get(),active=true;
+function resume(){if(active&&state.music&&state.musicVolume>0&&music.paused)music.play().catch(()=>{})}
+function stopEffects(){for(const a of pending.keys())a.pause();pending.clear()}
+function update(s){state=s;music.volume=s.musicVolume/100;if(!s.music||!s.musicVolume)music.pause();else resume();if(!s.effects||!s.effectsVolume)stopEffects();else for(const [a,gain] of pending)a.volume=s.effectsVolume/100*gain;waves.setAttribute('d',s.music||s.effects?'M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12':'M16 9l5 6m0-6-5 6');}
+settings.bind(button);settings.subscribe(update);
+for(const event of ['click','keydown'])document.addEventListener(event,resume,true);
+function effect(name,gain){if(!active||!state.effects||!state.effectsVolume)return;const a=sources[name].cloneNode();a.volume=state.effectsVolume/100*gain;pending.set(a,gain);const cleanup=()=>pending.delete(a);a.addEventListener('ended',cleanup,{once:true});a.addEventListener('error',cleanup,{once:true});a.play().catch(cleanup)}
+window.addEventListener('chamber:tree-landed',e=>{if(e.detail.complete)effect('win',1);else{effect('collect',.875);effect('clink',.625)}});
+window.addEventListener('pagehide',()=>{active=false;music.pause();stopEffects()});window.addEventListener('pageshow',()=>{active=true;resume()});
+})();
+</script>
+
+<script src="./shared/christmas-hunt.js"></script>
 </body>
 </html>

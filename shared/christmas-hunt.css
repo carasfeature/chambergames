@@ -1,0 +1,148 @@
+.scatter-tree,.scatter-present{width:65px!important}.christmas-tree{max-width:150px!important}.card-tree{width:40px!important}.featured-tree{width:65px!important}
+img[data-hunt-tree]{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}img[data-hunt-tree].caught{visibility:hidden!important;pointer-events:none!important}.winter-scatter{z-index:2}.winter-gift{width:100%}
+#huntJar{position:fixed;left:22px;right:auto;top:auto;bottom:24px;transform:rotate(-6deg);width:75px;z-index:9998;background:none;border:0;padding:0;cursor:pointer;color:#24231e;filter:drop-shadow(2px 3px 2px #0003)}
+#huntJar .jar-lid{height:14px;width:57px;margin:auto;background:repeating-linear-gradient(90deg,#ef3549 0 6px,#b92539 6px 8px);border:2px solid #24231e;border-radius:5px 5px 2px 2px;position:relative;z-index:2}
+#huntJar .jar-glass{height:94px;border:2px solid #526d70;border-radius:16px 16px 12px 12px;background:#e1f5f155;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);align-items:end;padding:4px 3px 22px;gap:0;box-sizing:border-box}
+#huntJar .jar-glass:after{content:'';position:absolute;left:5px;top:12px;width:3px;height:40px;border-radius:4px;background:#fff9;pointer-events:none}
+#huntJar .jar-glass img{width:100%;height:100%;min-height:0;object-fit:contain;transform:rotate(-8deg)}
+#huntCount{position:absolute;bottom:3px;left:7px;right:7px;background:#fdedd9;border:1px solid #24231e;border-radius:3px;font:bold 12px Georgia;padding:2px;text-align:center}
+#huntToast{position:fixed;left:108px;right:auto;top:auto;bottom:28px;max-width:200px;background:#fdedd9;color:#24231e;border:2px solid #24231e;border-radius:8px;padding:10px;z-index:9999;font-size:13px;box-shadow:3px 3px #24231e}#huntToast[hidden]{display:none}
+@media(max-width:768px){.scatter-tree,.scatter-present{width:35px!important}.christmas-tree{max-width:65px!important}#huntJar{width:56px;left:10px;right:auto;top:auto;bottom:14px;transform:rotate(-4deg)}#huntJar .jar-lid{width:43px}#huntJar .jar-glass{height:77px}#huntToast{left:76px;right:auto;top:auto;bottom:15px}}
+
+.hunt-section-tree{display:block;width:58px;height:68px;object-fit:contain;margin:8px 0 12px auto;position:relative;z-index:3}.hunt-section-tree.left{margin-left:0;margin-right:auto}@media(max-width:650px){.hunt-section-tree{width:42px;height:50px}}
+/* Christmas hunt welcome bubble */
+
+#huntIntro {
+  position: fixed;
+  left: 110px;
+  bottom: 35px;
+  width: 265px;
+  max-width: calc(100vw - 130px);
+  box-sizing: border-box;
+  background: #FDEDD9;
+  color: #24231E;
+  border: 2px solid #24231E;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #24231E;
+  padding: 18px;
+  z-index: 10002;
+  font-family: 'Quicksand', sans-serif;
+  animation: huntIntroPop .35s ease-out;
+}
+
+#huntIntro[hidden] {
+  display: none !important;
+}
+
+/* Speech bubble arrow pointing towards jar */
+
+#huntIntro::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  bottom: 25px;
+  width: 14px;
+  height: 14px;
+  background: #FDEDD9;
+  border-left: 2px solid #24231E;
+  border-bottom: 2px solid #24231E;
+  transform: rotate(45deg);
+}
+
+#huntIntro h3 {
+  font-family: 'Milonga', serif !important;
+  font-size: 19px;
+  font-weight: 400;
+  color: #C72B42;
+  margin: 0 15px 10px 0;
+}
+
+#huntIntro p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+#huntIntro .hunt-intro-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: #247A50;
+}
+
+#huntIntroClose {
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  border: none;
+  background: transparent;
+  color: #24231E;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#huntIntroStart {
+  width: 100%;
+  background: #247A50;
+  color: #FDEDD9;
+  border: 1.5px solid #24231E;
+  border-radius: 6px;
+  padding: 9px;
+  margin-top: 8px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #24231E;
+}
+
+#huntIntroStart:hover {
+  background: #C72B42;
+}
+
+@keyframes huntIntroPop {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Draw attention to the collection jar */
+
+#huntJar.hunt-attention {
+  animation: huntJarWiggle 2.5s ease-in-out infinite;
+}
+
+@keyframes huntJarWiggle {
+  0%, 70%, 100% { rotate: 0deg; }
+  76% { rotate: -8deg; }
+  82% { rotate: 8deg; }
+  88% { rotate: -5deg; }
+  94% { rotate: 5deg; }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #huntIntro {
+    left: 82px;
+    bottom: 25px;
+    width: 235px;
+    max-width: calc(100vw - 100px);
+    padding: 13px;
+  }
+
+  #huntIntro h3 {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #huntIntro,
+  #huntJar.hunt-attention {
+    animation: none !important;
+  }
+}
