@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  --base: #1d2329;
+  --tile: #2a333c;
+  --edge: #424d57;
+  --ink: #ebe8e1;
+  --muted: #bac3ca;
+  --accent: #8ba9bf;
+}
+:root.light {
+  color-scheme: light;
+  --base: #e6ebee;
+  --tile: #f5f7f8;
+  --edge: #c3ced4;
+  --ink: #25333d;
+  --muted: #50616d;
+  --accent: #50738a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--base); color: var(--ink); font: 16px system-ui; }
+main { width: min(100%, 980px); margin: auto; padding: 20px; }
+.toolbar, .appearance, form, .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toolbar { justify-content: space-between; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; background: var(--tile); border: 1px solid var(--edge); border-radius: 6px; padding: 8px 12px; }
+button, summary { cursor: pointer; }
+button:disabled { opacity: .6; }
+button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.counter-heading { text-align: center; margin: 22px 0 30px; }
+h1 { font-size: clamp(22px, 4vw, 36px); }
+h2 { font-size: 19px; margin: 0 0 14px; }
+#active-total { font: 700 clamp(46px, 8vw, 84px)/1 system-ui; font-variant-numeric: tabular-nums; }
+#active-status, .label, #drop-summary, .past-stream p, .connection-settings { color: var(--muted); font-size: 14px; }
+.counter-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.counter-columns > section, .manual-total, .connection-settings { background: var(--tile); border: 1px solid var(--edge); border-radius: 10px; padding: 18px; }
+#daily-drops { padding: 0; list-style: none; }
+#daily-drops li, .past-stream { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid var(--edge); }
+.past-stream p { margin: 0; }
+.past-stream p:last-child { flex-basis: 100%; }
+.connection-settings, .manual-total { margin-top: 14px; }
+#confirmed-total { width: 10ch; }
+#drop-feedback:empty { display: none; }
+@media (max-width: 640px) { .counter-columns { grid-template-columns: 1fr; } }

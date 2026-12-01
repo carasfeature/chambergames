@@ -62,9 +62,6 @@ refresh();setInterval(refresh,2000);
 setInterval(phase,5000);setInterval(flush,5000);
 setInterval(async()=>{if(!stopped&&token)try{await validate();}catch(error){$('error').textContent=error.message;stop();sessionStorage.removeItem(TOKEN);token='';}},3600000);
 
-const clocks=[['clock-la','America/Los_Angeles'],['clock-uae','Asia/Dubai'],['clock-pl','Europe/Warsaw']].map(([id,timeZone])=>({id,format:new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}));
-function updateClocks(){const date=new Date(now());for(const clock of clocks)$(clock.id).textContent=clock.format.formatToParts(date).filter(part=>part.type!=='literal'||part.value===':').map(part=>part.value).join('');}
-updateClocks();setInterval(updateClocks,1000);
 
 let pastSignature='';
 function renderPastStreams(streams){
@@ -104,8 +101,42 @@ refreshActiveSubs();setInterval(refreshActiveSubs,5000);
 let dropSignature='';
 const estDate=value=>new Intl.DateTimeFormat('en-US',{timeZone:'Etc/GMT+5',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(value));
 function renderDrops(drops){
- $('drops-panel').hidden=!drops;if(!drops)return;
+ const daily = $('daily-drops');
+ if (!drops) {
+  $('drop-summary').textContent = 'No drop schedule available.';
+  daily.replaceChildren();
+  return;
+ }
  $('drop-summary').textContent='Deducted since starting total: '+drops.applied.toLocaleString('en-US')+' · Remaining today: '+drops.remainingToday.toLocaleString('en-US')+' · '+(drops.next?'Next / ongoing: '+estDate(drops.next.start)+' EST ('+drops.next.amount.toLocaleString('en-US')+' subs)':'No automatic drops remaining.');
+ const today = new Date(now() - 5 * 3600000).toISOString().slice(0, 10);
+ const month = drops.rows.some(row => row.date.startsWith(today.slice(0, 7)))
+  ? today.slice(0, 7)
+  : drops.rows.map(row => row.date.slice(0, 7)).sort().at(-1);
+ const days = new Map();
+ for (const row of drops.rows) {
+  if (!row.date.startsWith(month)) continue;
+  const entry = days.get(row.date) || { amount: 0, deducted: 0 };
+  entry.amount += row.amount;
+  entry.deducted += row.deducted || 0;
+  days.set(row.date, entry);
+ }
+ const rows = [...days.entries()].sort(([first], [second]) => first.localeCompare(second));
+ const dailySignature = JSON.stringify(rows);
+ if (daily.dataset.signature !== dailySignature) {
+  daily.replaceChildren(...rows.map(([date, entry]) => {
+   const item = document.createElement('li');
+   const label = document.createElement('time');
+   label.dateTime = date;
+   label.textContent = estDate(date + 'T12:00:00-05:00').split(',')[0];
+   const amount = document.createElement('strong');
+   amount.textContent = entry.deducted > 0 && entry.deducted < entry.amount
+    ? entry.deducted.toLocaleString('en-US') + ' of ' + entry.amount.toLocaleString('en-US')
+    : entry.amount.toLocaleString('en-US') + (entry.deducted ? ' deducted' : ' scheduled');
+   item.append(label, amount);
+   return item;
+  }));
+  daily.dataset.signature = dailySignature;
+ }
  const d=drops.rows.find(d=>!d.start);
  const signature=JSON.stringify(d);if(signature===dropSignature)return;dropSignature=signature;
  $('manual-drop').replaceChildren();
@@ -113,3 +144,12 @@ function renderDrops(drops){
 }
 
 $('rebase-form').onsubmit=async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;try{await shared({action:'active-subs-baseline',total:Number($('confirmed-total').value),startedAt:now()});$('drop-feedback').textContent='Current total saved. Only future gains and drops will change it.';await refreshActiveSubs();}catch{$('drop-feedback').textContent='Could not save current total.';}finally{button.disabled=false;}};
+
+for (const button of document.querySelectorAll('[data-mode]')) {
+ button.addEventListener('click', () => {
+  document.documentElement.classList.toggle('light', button.dataset.mode === 'light');
+  for (const option of document.querySelectorAll('[data-mode]')) {
+   option.setAttribute('aria-pressed', String(option === button));
+  }
+ });
+}

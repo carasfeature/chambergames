@@ -1,1 +1,47 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Stream Subscriptions Counter · Admin</title><link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="style.css?v=drops-20261101"></head><body><main><a class="back" href="/admin/">← Admin</a><div class="eyebrow">CHRISTINA & AMBER / PRODUCTION</div><h1>Stream Subscriptions Counter</h1><section class="card"><p class="label">SUBS THIS STREAM</p><div id="total" aria-live="polite">—</div><section class="active-subs" aria-label="Total active channel subscriptions"><p class="label" id="active-total-label">ESTIMATED ACTIVE CHANNEL SUBS</p><div id="active-total" aria-live="polite">—</div><p id="active-status" role="status">Checking channel total…</p><button id="connect-active-subs" hidden>Connect channel total</button></section><div id="schedule" aria-label="Local times"><div class="clock"><span class="clock-location">LA</span><time id="clock-la">—</time></div><div class="clock"><span class="clock-location">UAE</span><time id="clock-uae">—</time></div><div class="clock"><span class="clock-location">POLAND</span><time id="clock-pl">—</time></div></div><section id="drops-panel" hidden><h2>NOVEMBER DROPS</h2><p>Fixed EST (UTC−5) · estimated evenly across each window.</p><p id="drop-summary"></p><div id="manual-drop"></div><form id="rebase-form"><label>Confirmed current total <input id="confirmed-total" type="number" min="0" max="100000000" required></label><button>Set current total</button></form><p id="drop-feedback" role="status"></p></section><section class="past-streams" aria-label="Past streams"><h2>PAST STREAMS</h2><div id="past-streams-list"><p>No past streams saved yet.</p></div></section><p id="shared-status" role="status">Checking admin access…</p><div class="actions"><a id="server-setup" class="setup-link" href="setup.html">Enable server counting</a><button id="connect" disabled>Connect Twitch</button><button id="disconnect" hidden>Disconnect this computer</button></div><p id="connection" role="status"></p><p id="error" role="alert"></p></section><p class="notice" id="listener-note">Keep one production computer connected until server counting is enabled.</p><p class="notice">Counts chat subscription announcements during each stream. Silent renewals are not included.</p></main><script type="module" src="counter.js?v=total-edit-only-20261101"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Stream Subscriptions Counter · Admin</title><link rel="stylesheet" href="current-subs.css">
+</head>
+<body>
+<main>
+  <nav class="toolbar" aria-label="Counter controls">
+    <a class="back" href="/admin/">← Admin</a>
+    <div class="appearance" aria-label="Appearance">
+      <button type="button" data-mode="dark" aria-label="Dark mode" aria-pressed="true">☾</button>
+      <button type="button" data-mode="light" aria-label="Light mode" aria-pressed="false">☀</button>
+    </div>
+  </nav>
+  <header class="counter-heading">
+    <h1>Stream Subscriptions Counter</h1>
+    <section class="active-subs" aria-label="Total active channel subscriptions"><p class="label" id="active-total-label">ESTIMATED ACTIVE CHANNEL SUBS</p><div id="active-total" aria-live="polite">—</div><p id="active-status" role="status">Checking channel total…</p><button id="connect-active-subs" hidden>Connect channel total</button></section>
+  </header>
+  <div class="counter-columns">
+    <section id="drops-panel">
+      <h2>Drops</h2>
+      <p id="drop-summary" role="status">Loading scheduled drops…</p>
+      <ul id="daily-drops"></ul>
+      <div id="manual-drop"></div>
+    </section>
+    <section class="past-streams" aria-label="Subscriptions from finished streams">
+      <h2>Subscriptions from streams</h2>
+      <div id="past-streams-list"><p>No past streams saved yet.</p></div>
+    </section>
+  </div>
+  <details class="connection-settings">
+    <summary>Counter connection</summary>
+    <p>Subs this stream <strong id="total">—</strong></p>
+    <p id="shared-status" role="status">Checking admin access…</p><div class="actions"><a id="server-setup" class="setup-link" href="setup.html">Enable server counting</a><button id="connect" disabled>Connect Twitch</button><button id="disconnect" hidden>Disconnect this computer</button></div><p id="connection" role="status"></p><p id="error" role="alert"></p>
+    <p id="listener-note">Keep one production computer connected until server counting is enabled.</p>
+    <p>Counts Twitch chat subscription announcements. Silent renewals aren’t included.</p>
+  </details>
+  <section class="manual-total">
+    <h2>SET CURRENT TOTAL</h2>
+    <form id="rebase-form">
+      <label for="confirmed-total">Confirmed current total</label>
+      <input id="confirmed-total" type="number" min="0" max="100000000" required>
+      <button type="submit">Set current total</button>
+    </form>
+    <p id="drop-feedback" role="status"></p>
+  </section>
+</main>
+<script type="module" src="counter.js?v=current-subs"></script>
+</body>
+</html>

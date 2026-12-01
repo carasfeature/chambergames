@@ -50,3 +50,26 @@ const saved=JSON.parse(localStorage.getItem('chamber-admin-local-db')||'{}').tou
 if(saved?.at){const d=new Date(saved.at);date.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
 tba.checked=!saved?.at;date.disabled=tba.checked;tba.onchange=()=>date.disabled=tba.checked;
 document.getElementById('settings-form').onsubmit=async e=>{e.preventDefault();const status=document.getElementById('settings-status');if(!tba.checked&&!date.value){status.textContent='Choose a date and time or select TBA.';return}try{await localFirebase.set('tournament/gameRelease',tba.checked?null:{at:new Date(date.value).getTime(),timeZone:zone});status.textContent='Saved locally. The live website is unchanged.'}catch{status.textContent='Unable to save. Check browser storage availability.'}};
+
+const currentSubs = document.querySelector('#current-subs');
+async function refreshCurrentSubs() {
+  const token = sessionStorage.getItem('chamber-admin-token');
+  if (!token || document.hidden) return;
+  try {
+    const response = await fetch('https://chamber-production-counter.swer538.chatgpt.site/api/counter', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'active-subs-total' }),
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) return;
+    const { total } = await response.json();
+    if (Number.isSafeInteger(total)) currentSubs.textContent = total.toLocaleString('en-US') + ' current subs';
+  } catch {
+    // Keep the link usable while the counter service reconnects.
+  }
+}
+refreshCurrentSubs();
+setInterval(refreshCurrentSubs, 30000);
+document.addEventListener('visibilitychange', refreshCurrentSubs);
