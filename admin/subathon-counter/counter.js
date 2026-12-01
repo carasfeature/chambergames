@@ -63,11 +63,22 @@ setInterval(phase,5000);setInterval(flush,5000);
 setInterval(async()=>{if(!stopped&&token)try{await validate();}catch(error){$('error').textContent=error.message;stop();sessionStorage.removeItem(TOKEN);token='';}},3600000);
 
 
+const streamMonth = new Intl.DateTimeFormat('en-CA', {
+ timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit'
+});
+function previousStreamMonth(at) {
+ const parts = streamMonth.formatToParts(new Date(at));
+ const year = Number(parts.find(part => part.type === 'year').value);
+ const month = Number(parts.find(part => part.type === 'month').value);
+ return streamMonth.format(new Date(Date.UTC(year, month - 2, 15)));
+}
 let pastSignature='';
 function renderPastStreams(streams){
+ const month = previousStreamMonth(now());
+ streams = streams.filter(stream => streamMonth.format(new Date(stream.startedAt)) === month);
  const signature=JSON.stringify(streams);if(signature===pastSignature)return;pastSignature=signature;
  const root=$('past-streams-list');root.replaceChildren();
- if(!streams.length){const p=document.createElement('p');p.textContent='No past streams saved yet.';root.append(p);return;}
+ if(!streams.length){const p=document.createElement('p');p.textContent='No finished streams from last month.';root.append(p);return;}
  for(const stream of streams){
   const row=document.createElement('article');row.className='past-stream';
   const date=document.createElement('p'),total=document.createElement('strong'),duration=document.createElement('p');
