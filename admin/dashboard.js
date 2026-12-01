@@ -7,7 +7,7 @@ const routes = {
   home: ['Production Team'], content: ['Content Team','home'], technical: ['Technical Production','home'],
   stream: ['For Stream','home'], controls: ['Controls Panel','home'], games: ['Games','controls'],
   tournaments: ['Tournaments','controls'], settings: ['Website Settings','controls'],
-  wheel: ['Autumn Luck','stream'], caption: ['Caption This v2','games']
+  wheel: ['Naughty or Naughtier','stream'], caption: ['Caption This v2','games']
 };
 function route() {
   const hash = location.hash.slice(1);
