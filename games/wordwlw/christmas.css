@@ -1,0 +1,113 @@
+:root {
+  --ink: #332e27;
+  --paper: #e3d8c2;
+  --empty: #e9dec9;
+  --edge: #b7a892;
+  --hit: #365444;
+  --near: #ab8b51;
+  --miss: #716b63;
+  --cranberry: #713d43;
+}
+body { background-color: #23332b; color: var(--paper); }
+.game {
+  border: 4px double #9f8d71;
+  border-radius: 6px;
+  padding-top: 25px;
+}
+.title-row .title, .card h2 { color: #273d30; }
+.season-copy {
+  color: var(--cranberry);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.status-bar b { color: #273d30; }
+.back { border-color: #788579; color: var(--paper); }
+.key { background: #d8cbb5; border-color: #baac94; }
+.btn { background: var(--cranberry); border-color: var(--cranberry); }
+.btn:hover { background: #5d3137; }
+.note, .site-copyright { color: #b6beb1; }
+.botanical-footer { margin-inline: 12px; opacity: .9; }
+.botanical-footer i {
+  position: relative;
+  width: 60px;
+  height: 25px;
+  background:
+    radial-gradient(circle at 46% 48%, #8b4549 0 2px, transparent 3px),
+    radial-gradient(circle at 55% 61%, #713d43 0 2px, transparent 3px),
+    linear-gradient(165deg, transparent 47%, #6d6650 48% 51%, transparent 52%);
+}
+.botanical-footer i:last-child { transform: scaleX(-1); }
+.botanical-footer i::before, .botanical-footer i::after {
+  content: "";
+  position: absolute;
+  width: 31px;
+  height: 14px;
+  background: linear-gradient(173deg, #576a4e 45%, #7b8262 49%, #415842 54%);
+  clip-path: polygon(0 53%, 19% 29%, 17% 4%, 42% 21%, 55% 0, 74% 17%, 100% 49%, 74% 61%, 68% 92%, 49% 79%, 28% 100%, 25% 72%);
+  left: 0;
+  top: 10px;
+  transform: rotate(-13deg);
+}
+.botanical-footer i::after { left: 30px; top: 2px; transform: rotate(159deg); }
+.veil { background-color: #e3d8c2f5; }
+.veil .card {
+  position: relative;
+  background: #ddd0b7;
+  border: 4px double #a49072;
+  border-radius: 5px;
+  padding: 36px 20px 24px;
+}
+.veil .card::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cranberry);
+}
+
+/* Fir strokes sit in the top corners of the printed card. */
+.game::before, .game::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -16px;
+  width: clamp(65px, 19vw, 110px);
+  height: 70px;
+  pointer-events: none;
+  opacity: .75;
+  transform: rotate(23deg);
+  background:
+    radial-gradient(circle at 53% 59%, #843f47 0 3px, transparent 3.5px),
+    radial-gradient(circle at 61% 57%, #70353e 0 2.5px, transparent 3px),
+    linear-gradient(3deg, transparent 47%, #66573d 48% 51%, transparent 52%) center / 93% 42% no-repeat,
+    repeating-linear-gradient(48deg, transparent 0 4px, #435942 5px 6px, transparent 7px 8px) top / 100% 50% no-repeat,
+    repeating-linear-gradient(-48deg, transparent 0 4px, #52644a 5px 6px, transparent 7px 8px) bottom / 100% 50% no-repeat;
+  clip-path: polygon(0 12%, 34% 24%, 73% 33%, 100% 50%, 72% 59%, 49% 72%, 0 85%);
+}
+.game::after {
+  left: auto;
+  right: -16px;
+  transform: scaleX(-1) rotate(23deg);
+}
+.season-copy {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 5px 18px;
+  background: var(--cranberry);
+  color: #f0e1cd;
+  clip-path: polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+}
+.botanical-footer span {
+  background: none;
+  border-block: 1px solid #9b6a62;
+  height: 4px;
+  width: 48px;
+}
+@media (max-width: 420px) {
+  .game::before, .game::after { top: -19px; opacity: .62; }
+}

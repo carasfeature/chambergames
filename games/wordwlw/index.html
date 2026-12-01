@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#381e26">
+<meta name="theme-color" content="#23332b">
 <title>Words Guesser</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,19 +14,20 @@
 
 
 <link rel="stylesheet" href="november.css?v=ink-texture">
+<link rel="stylesheet" href="christmas.css?v=garland">
 </head>
 <body>
 <nav class="topbar"><a class="back" href="../../index.html#section=krispysgames"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 L3 7 L9 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a></nav>
 
 <main class="game" id="game">
 
-  <div class="title-row"><h1 class="title">Words Guesser</h1><img class="title-botanical" src="assets/oak-acorn.svg" alt="" aria-hidden="true"></div>
-  <p class="season-copy">A new word every day</p>
+  <div class="title-row"><h1 class="title">Words Guesser</h1></div>
+  <p class="season-copy">Christmas Edition</p>
   <div class="status-bar"><span>Streak <b id="stStreak">0</b></span></div>
   <div class="board" id="board" aria-label="Six guesses of five letters"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="keys" id="keys" aria-label="Letter keyboard"></div>
-  <div class="botanical-footer" aria-hidden="true"><img src="assets/twig.svg" alt=""><span></span><img src="assets/twig.svg" alt=""></div>
+  <div class="botanical-footer" aria-hidden="true"><i></i><span></span><i></i></div>
 
   <div class="veil" id="veilEnd" role="dialog" aria-modal="true" aria-labelledby="endTitle">
     <div class="card">
@@ -49,9 +50,9 @@ const DAYS = CFG.dailyWords;
 const DATES = Object.keys(DAYS).sort();
 const FIRST = DATES[0], LAST = DATES[DATES.length - 1];
 const previewDate = ["localhost", "127.0.0.1"].includes(location.hostname) ? new URLSearchParams(location.search).get("previewDate") : null;
-const previewDay = /^2026-11-(0[1-9]|[12][0-9]|30)$/.test(previewDate || "") ? previewDate : null;
-const STATS_KEY = (previewDay ? "wordsGuesser:november-preview:stats" : "wordsGuesser:autumn2026:stats");
-const PROGRESS_KEY = day => `${previewDay ? "wordsGuesser:november-preview" : "wordsGuesser:autumn2026"}:${day}`;
+const previewDay = /^2026-12-(0[1-9]|[12][0-9]|3[01])$/.test(previewDate || "") ? previewDate : null;
+const STATS_KEY = (previewDay ? "wordsGuesser:christmas-preview:stats" : "wordsGuesser:autumn2026:stats");
+const PROGRESS_KEY = day => `${previewDay ? "wordsGuesser:christmas-preview" : "wordsGuesser:autumn2026"}:${day}`;
 const $ = id => document.getElementById(id);
 const board = $("board"), keysEl = $("keys"), toast = $("toast"), veilEnd = $("veilEnd");
 const layout = ["qwertyuiop", "asdfghjkl", "*zxcvbnm<"];
