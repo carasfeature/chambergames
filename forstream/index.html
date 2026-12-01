@@ -84,7 +84,20 @@ dialog{background:#FDEDD9;color:#24231e;border:3px solid #24231e;border-radius:1
 </style>
 <style>
 .wheel-audio-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;min-height:36px;background:#247A50;color:white;border:2px solid #24231e;border-radius:9px;box-shadow:3px 3px 0 #24231e;font:700 13px Quicksand,sans-serif;cursor:pointer;float:right;margin-bottom:10px}.wheel-audio-toggle[aria-pressed="false"]{background:#FDEDD9;color:#24231e}.wheel-audio-toggle svg{width:18px;height:18px}.stream-menu header{clear:both}#wheel-page header{clear:both}
-</style></head>
+</style><style>
+.wheel-hub {
+ position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+ width:max(44px, 16%); aspect-ratio:1; padding:0; border:0; border-radius:50%;
+ background:transparent; color:inherit; cursor:pointer;
+}
+.wheel-hub:hover:not(:disabled), .wheel-hub:focus-visible {
+ outline:2px solid #247a50; outline-offset:3px;
+}
+.wheel-hub:disabled { cursor:wait; }
+#hint-description { font-size:17.5px; }
+#result-description { font-size:1.25rem; }
+</style>
+</head>
 <body data-theme="winter" data-game-shell="true"><div id="wheel-snow" aria-hidden="true"></div>
 <main id="stream-menu" class="stream-menu"><button class="wheel-audio-toggle" type="button" aria-pressed="true" aria-label="Mute festive sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="audio-waves" d="M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12"/></svg><span>Sound on</span></button><header><p class="eyebrow">CHRISTINA AND AMBER</p><h1>For Stream</h1></header><nav class="stream-links" aria-label="Stream activities"><button class="stream-link" id="open-wheel">Naughty or Naughtier Wheel</button><a class="stream-link" hidden href="subathon-wheel/">Subathon Wheel</a><a class="stream-link" hidden href="https://chambergames.app/games/gift-wheel/">Giveaway Wheel</a></nav></main>
 <main id="wheel-page" hidden><button class="wheel-audio-toggle" type="button" aria-pressed="true" aria-label="Mute festive sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="audio-waves" d="M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12"/></svg><span>Sound on</span></button><button class="menu-back" id="back-menu">← For Stream menu</button>
@@ -98,8 +111,8 @@ dialog{background:#FDEDD9;color:#24231e;border:3px solid #24231e;border-radius:1
 <circle cx="300" cy="300" r="50" fill="#FDEDD9" stroke="#24231e" stroke-width="2"/>
 <circle cx="300" cy="300" r="43" fill="none" stroke="#247A50"/>
 <g aria-hidden="true"><circle cx="300" cy="300" r="40" fill="#fff7e9" stroke="#24231e" stroke-width="2"/><path transform="rotate(0 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(60 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(120 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(180 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(240 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(300 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/></g>
-</svg></div>
-<div class="panel"><div class="mascot-row" aria-hidden="true"><img src="/images/christmas/mascot-gift.svg" alt=""><img src="/images/christmas/mascot-snowman-mug.svg" alt=""></div><h2>Spin for Your Fate.</h2><p id="wheel-status" role="status">Luck decides if you get a nice treat or a punishment.</p><p>Good Luck.</p><button class="spin" id="spin" type="button" aria-describedby="wheel-status">SPIN THE WHEEL</button>
+</svg><button id="spin" class="wheel-hub" type="button" aria-label="Spin the wheel" title="Spin the wheel"></button></div>
+<div class="panel"><div class="mascot-row" aria-hidden="true"><img src="/images/christmas/mascot-gift.svg" alt=""><img src="/images/christmas/mascot-snowman-mug.svg" alt=""></div><h2>Spin the Naughty Wheel.</h2><p id="wheel-status"><strong>Luck decides if you get a treat or a naughty punishment.</strong></p><p><strong>Marry Christmas!</strong></p>
 <div id="hint" aria-live="polite"><strong id="hint-title">Explore your fate</strong><p id="hint-description">Hover over a slice, or tap it, to read the challenge.</p></div>
 </div></section>
 </main>
@@ -182,7 +195,7 @@ const wheelAudio=(()=>{
 })();
 
 spin.addEventListener('click',async()=>{
- if(busy)return;busy=true;spin.disabled=true;spin.textContent='SPINNING…';rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
+ if(busy)return;busy=true;spin.disabled=true;spin.setAttribute('aria-label','Spinning…');rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
  const selected=randomIndex(challenges.length),target=(360-selected*step)%360;
  const delta=(target-rotation%360+360)%360,finish=rotation+360*6+delta;
  const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?150:5500;
@@ -191,7 +204,7 @@ spin.addEventListener('click',async()=>{
  wheelAudio.finish();
  rotation=finish%360;positionWheel(rotation);
  await new Promise(resolve=>setTimeout(resolve,2000));
- busy=false;rotor.classList.remove('spinning');wheelPage.classList.remove('is-spinning');spin.disabled=false;spin.textContent='SPIN THE WHEEL';
+ busy=false;rotor.classList.remove('spinning');wheelPage.classList.remove('is-spinning');spin.disabled=false;spin.setAttribute('aria-label','Spin the wheel');
  describe(selected);
  document.getElementById('result-title').textContent=challenges[selected].name;
  document.getElementById('result-description').textContent=challenges[selected].description;
