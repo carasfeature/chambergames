@@ -1,0 +1,43 @@
+:root {
+  --paper: #1d2329;
+  --ink: #ebe8e1;
+  --line: #424d57;
+}
+:root.light {
+  color-scheme: light;
+  --paper: #e6ebee;
+  --ink: #25333d;
+  --line: #c3ced4;
+}
+body { background: var(--paper); }
+body > header { position: static; background: var(--paper); border-color: var(--line); }
+body > header .brand, .intro, main > footer, #share, .owner-legend { display: none; }
+#syncStatus { color: var(--ink) !important; }
+.workspace { display: block; }
+.mobile-controls { display: flex; }
+.library { display: none !important; }
+body.library-open .library {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  z-index: 40;
+  height: 100dvh !important;
+  background: var(--paper);
+}
+body.library-open .mobile-library-heading { display: flex; }
+body[data-view=ideas] .library, body[data-view=tasks] .library {
+  display: block !important;
+  position: relative;
+  height: auto !important;
+  min-height: 0;
+}
+body:is([data-view=ideas],[data-view=tasks]) :is(.calendar,.mobile-controls,.mobile-library-heading) { display:none !important; }
+body:is([data-team=content],[data-view=ideas]) .panel-section:nth-of-type(2),
+body[data-view=tasks] .panel-section:not(:nth-of-type(2)) { display:none; }
+:root.light :is(.calendar,.day,.outside-day,.library,.category-drawer) {
+  background: #f5f7f8;
+  color: #25333d;
+  border-color: #c3ced4;
+}
+:root.light :is(.date,#range,.panel-section h2,.drawer-heading h3) { color: #25333d; }

@@ -1,4 +1,9 @@
 const routes = {
+  'content-calendar': ['Calendar', 'content'],
+  'content-ideas': ['Ideas', 'content'],
+  'technical-calendar': ['Calendar', 'technical'],
+  'technical-tasks': ['Tasks', 'technical'],
+
   home: ['Production Team'], content: ['Content Team','home'], technical: ['Technical Production','home'],
   stream: ['For Stream','home'], controls: ['Controls Panel','home'], games: ['Games','controls'],
   tournaments: ['Tournaments','controls'], settings: ['Website Settings','controls'],
