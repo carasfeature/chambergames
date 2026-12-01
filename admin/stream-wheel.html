@@ -193,13 +193,14 @@ const wheelAudio=(()=>{
  return {start:()=>play(spinning),finish:()=>stop(spinning),result:()=>play(reveal),stopAll};
 })();
 
-spin.addEventListener('click',async()=>{
+const wheelChannel = typeof BroadcastChannel === 'function'
+ ? new BroadcastChannel('chamber-stream-wheel')
+ : null;
+const spinDuration = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 5500;
+async function runSpin(selected, duration) {
  if(busy)return;busy=true;spin.disabled=true;spin.textContent='SPINNING…';rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
- const configured = challenges.findIndex(({ name }) => name === spinResult.value);
- const selected = configured < 0 ? randomIndex(challenges.length) : configured;
  const target = (360 - selected * step) % 360;
  const delta=(target-rotation%360+360)%360,finish=rotation+360*6+delta;
- const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?150:5500;
  if(duration>150)wheelAudio.start();
  await animateWheel(rotation,finish,duration);
  wheelAudio.finish();
@@ -212,6 +213,14 @@ spin.addEventListener('click',async()=>{
  document.getElementById('result-coin').hidden=challenges[selected].name!=='The Other Pays';
  result.showModal();
  wheelAudio.result();
+}
+spin.addEventListener('click', () => {
+ if (busy) return;
+ const configured = challenges.findIndex(({ name }) => name === spinResult.value);
+ const selected = configured < 0 ? randomIndex(challenges.length) : configured;
+ const duration = spinDuration();
+ wheelChannel?.postMessage({ challenge: challenges[selected].name, duration });
+ void runSpin(selected, duration);
 });
 document.querySelectorAll('.coin-game').forEach(widget=>{
  const coin=widget.querySelector('.coin'),button=widget.querySelector('.coin-button'),status=widget.querySelector('.coin-result');
