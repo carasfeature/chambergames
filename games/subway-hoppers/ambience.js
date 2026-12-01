@@ -2,11 +2,11 @@
 export function createAmbience(button,slider){
  let ctx,master,bus,musicBus,endingBus,noise,muted=false,wanted=false,ending=false;
  const live=new Set();
- let volume=70,lastVolume=70,screen="ready",unlocked=false;
- const tracks={menu:new Audio(new URL("./audio/menus.mp3",import.meta.url)),game:new Audio(new URL("./audio/game.mp3",import.meta.url))};
+ let volume=70,lastVolume=70,unlocked=false;
+ const music = new Audio('/sounds/christmas-music.mp3');
  const clickAudio=new Audio(new URL("./audio/buttons.mp3",import.meta.url));
- Object.values(tracks).forEach(a=>{a.loop=true;a.preload="none";a.setAttribute('playsinline','');});clickAudio.preload="auto";
- for(const a of [...Object.values(tracks),clickAudio]){a.hidden=true;document.body.append(a);}
+ music.loop = true; music.preload = "none"; music.setAttribute("playsinline", "");clickAudio.preload="auto";
+ for(const a of [music,clickAudio]){a.hidden=true;document.body.append(a);}
  const rooBeats=new WeakMap();
  let lastRooBeat=-1;
  const powerLoops={};
@@ -35,11 +35,8 @@ export function createAmbience(button,slider){
  muted=volume===0;if(volume>0)lastVolume=volume;
  function label(){slider.value=String(volume);document.querySelector('#volume-value').textContent=volume+'%';button.textContent=muted?'🔇':'🔊';button.setAttribute('aria-pressed',String(muted));button.setAttribute('aria-label',muted?'Unmute sound':'Mute sound');}
  function syncMusic(){
-  const selected=(screen==='running'||screen==='over')?'game':'menu';
-  for(const [name,a] of Object.entries(tracks)){
-   if(name!==selected||document.hidden||muted||!unlocked)a.pause();
-   else if(a.paused)a.play().catch(()=>{});
-  }
+  if (document.hidden || muted || !unlocked) music.pause();
+  else if (music.paused) music.play().catch(()=>{});
  }
  function setVolume(value){
   volume=Math.max(0,Math.min(100,Number(value)));muted=volume===0;if(volume>0)lastVolume=volume;
@@ -54,7 +51,7 @@ export function createAmbience(button,slider){
   const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-18;limiter.ratio.value=8;limiter.attack.value=.01;limiter.release.value=.2;master.connect(limiter);limiter.connect(ctx.destination);
   bus=ctx.createGain();bus.gain.value=0;bus.connect(master);
   musicBus=ctx.createGain();musicBus.connect(master);
-  for(const a of Object.values(tracks))ctx.createMediaElementSource(a).connect(musicBus);
+  ctx.createMediaElementSource(music).connect(musicBus);
   ctx.createMediaElementSource(clickAudio).connect(master);
   endingBus=ctx.createGain();endingBus.gain.value=0;endingBus.connect(master);
   noise=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -89,7 +86,6 @@ export function createAmbience(button,slider){
  },true);
  label();syncMusic();
  return {
-  setScreen(value){screen=value;syncMusic();},
   start(){wanted=true;ending=false;if(!muted)unlock();reconcile();},
   setRunning(value){wanted=value;reconcile();},
   difficulty(){

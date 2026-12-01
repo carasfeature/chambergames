@@ -1,6 +1,6 @@
 import {skinById} from './skins.mjs?v=free-skins-1';
 import * as T from './vendor/three.module.js';
-import {createAmbience} from './ambience.js?v=mobile-save-hotfix-20261027';
+import {createAmbience} from './ambience.js?v=christmas-music-1';
 import {bindSwipes} from './touch.mjs?v=mobile-save-hotfix-20261027';
 import {createMobilePlay} from './mobile-play.mjs?v=mobile-save-hotfix-20261027';
 const {currentPlayer,submitRun}=await import(['localhost','127.0.0.1','[::1]'].includes(location.hostname)?'./preview-scores.mjs':'./leaderboard.mjs?v=leaderboard-live-20261027');
@@ -180,7 +180,7 @@ const shadow=new T.Mesh(new T.CircleGeometry(.6,24),new T.MeshBasicMaterial({col
 
 const panel=document.querySelector('#play-panel'),title=document.querySelector('#play-title'),message=document.querySelector('#play-message'),start=document.querySelector('#start');
 let last=0,runPlayer=null,scoreSubmitted=false,flightVisualOffset=0;
-function showPanel(){ambience.setRunning(run.status==='running');ambience.setScreen(run.status);panel.hidden=run.status==='running';title.textContent=run.status==='over'?'End of the line':run.status==='paused'?'Paused':'Ready to run?';message.textContent=run.status==='over'?run.reason+' Distance: '+Math.floor(run.distance)+' m.':mobile?'Swipe left / right to change lanes. Swipe up to jump; down to descend faster.':'A / D or ← → change lanes · W / ↑ / Space jumps · S / ↓ fast descent. Jump early onto sand; dodge kangaroos.';if(previewStart&&run.status==='ready')message.textContent='Local test · starts at '+previewStart.toLocaleString()+'m · maximum running speed.';start.textContent=run.status==='paused'?'Resume run':run.status==='over'?'Try again':'Start';}
+function showPanel(){ambience.setRunning(run.status==='running');panel.hidden=run.status==='running';title.textContent=run.status==='over'?'End of the line':run.status==='paused'?'Paused':'Ready to run?';message.textContent=run.status==='over'?run.reason+' Distance: '+Math.floor(run.distance)+' m.':mobile?'Swipe left / right to change lanes. Swipe up to jump; down to descend faster.':'A / D or ← → change lanes · W / ↑ / Space jumps · S / ↓ fast descent. Jump early onto sand; dodge kangaroos.';if(previewStart&&run.status==='ready')message.textContent='Local test · starts at '+previewStart.toLocaleString()+'m · maximum running speed.';start.textContent=run.status==='paused'?'Resume run':run.status==='over'?'Try again':'Start';}
 function sync(){for(const g of obstacles)g.visible=false;for(const o of run.obstacles){const g=obstacles.find(g=>!g.visible&&g.userData.type===o.type);if(!g)throw new Error('Obstacle pool exhausted');g.visible=true;g.position.set(o.x,0,o.z);animateRoo(g,run.time);}}
 const previewStart=['localhost','127.0.0.1','[::1]'].includes(location.hostname)?Math.min(50000,Math.max(0,Number(new URLSearchParams(location.search).get('start'))||0)):0;
 let starting=false;
@@ -188,11 +188,10 @@ async function begin(){if(!character||starting)return;starting=true;start.disabl
 function togglePause(){if(run.status==='running'){run.status='paused';showPanel();}else if(run.status==='paused')begin();}
 start.onclick=()=>{if(mobile||run.status==='paused'||run.status==='over')begin();else openInstructions();};
 const instructions=document.querySelector('#instructions');
-function openInstructions(){if(run.status==='running'){run.status='paused';showPanel();}const go=document.querySelector('#instructions-start');go.textContent=run.status==='paused'?'RESUME':'START';go.disabled=loadingCharacter||!character;instructions.showModal();ambience.setScreen('instructions');}
+function openInstructions(){if(run.status==='running'){run.status='paused';showPanel();}const go=document.querySelector('#instructions-start');go.textContent=run.status==='paused'?'RESUME':'START';go.disabled=loadingCharacter||!character;instructions.showModal();}
 document.querySelector('#instructions-open').onclick=openInstructions;
 document.querySelector('#instructions-start').onclick=()=>{instructions.close();begin();};
 document.querySelector('#instructions-close').onclick=()=>instructions.close();
-instructions.addEventListener('close',()=>ambience.setScreen(run.status));
 document.addEventListener('keydown',e=>{if(instructions.open||store.dialog.open)return;if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement&&['Space','Enter'].includes(e.code))return;if(['ArrowLeft','ArrowRight','ArrowUp','Space','Escape','KeyA','KeyD','KeyW','ArrowDown','KeyS'].includes(e.code))e.preventDefault();if(e.repeat)return;if(e.code==='Escape'){togglePause();return;}if(['ArrowLeft','KeyA'].includes(e.code))run.move(-1);if(['ArrowRight','KeyD'].includes(e.code))run.move(1);if(['Space','ArrowUp','KeyW'].includes(e.code))run.jump();if(['ArrowDown','KeyS'].includes(e.code))run.fastDescend();});
 const resetSwipe=bindSwipes(canvas,action=>action==='jump'?run.jump():action==='down'?run.fastDescend():run.move(action==='left'?-1:1),()=>run.status==='running');
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(run.status==='running'){run.status='paused';showPanel();}document.querySelector('#error').hidden=false;document.querySelector('#error').textContent='Graphics interrupted. Reload the page to restart the game.';});
