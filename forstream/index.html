@@ -116,16 +116,16 @@ document.getElementById('open-wheel').onclick=()=>{location.hash='wheel';};
 document.getElementById('back-menu').onclick=()=>{location.hash='menu';};
 window.addEventListener('hashchange',()=>{route();(location.hash==='#wheel'?document.getElementById('back-menu'):document.getElementById('open-wheel')).focus();});route();
 const challenges = [
- {name:"Condiment Shot",lines:["Condiment","Shot"],description:"A shot made from condiments picked beforehand. One prepares it for the other, keeping the mixture a mystery."},
- {name:"The Other Pays",lines:["The Other","Pays"],description:"Shopping spree on stream! A coin flip decides who gets the treat, and the other pays."},
- {name:"Slide into DMs",lines:["Slide into","DMs"],description:"Pick a celebrity and DM them a funny line."},
- {name:"Social Sabotage",lines:["Social","Sabotage"],description:"Both post from each other's social media account without the other knowing what it is. One post each."},
- {name:"Hairdresser Extravaganza",lines:["Hairdresser","Extravaganza"],description:"Chatpicks colors combo that Christina And Amber have to dye their hair using 1-Day Coloring Hair Spray. Both have to do it for upcoming Stream/Just Chatting Stream."},
- {name:"Eyebrow Slit",lines:["Eyebrow","Slit"],description:"Christina has to get the eyebrow slit. Amber has to give her the eyebrow slit"},
- {name:"TikTok Challenge",lines:["TikTok","Challenge"],description:"You need to do a TikTok dance/trend done by our fav and your friend... link is pinned."},
- {name:"Tattoo or Piercing?",lines:["Tattoo or","Piercing?"],description:"Christina and Amber decide between themselves who gets a tattoo, piercing or tooth gem of their choice.Only one needs to do it."},
- {name:"Chat Picks Date Night",lines:["Chat Picks","Date Night"],description:"Chat gets a few options for a date night stream. Their pick!"},
- {name:"Ice Bucket Challenge",lines:["Ice Bucket","Challenge"],description:"Both have toget freezing water bucket with ice dumped on them. Can be done during the next 3 streams."}
+ {"name": "Spoon Of Vegemite", "lines": ["Spoon Of", "Vegemite"], "description": "Full big spoon of Vegemite. Both of you, unless someone from the fam wants to take one for the team."},
+ {"name": "The Other Pays", "lines": ["The Other", "Pays"], "description": "A coin flip decides who gets an on-stream shopping spree. The other pays."},
+ {"name": "Slide into DMs", "lines": ["Slide into", "DMs"], "description": "Pick a celebrity and DM them a funny line."},
+ {"name": "Social Sabotage", "lines": ["Social", "Sabotage"], "description": "Each posts once from the other’s account and keeps the post a surprise."},
+ {"name": "Hairdresser Extravaganza", "lines": ["Hairdresser", "Extravaganza"], "description": "Chat picks the color combo. Both use temporary hair-color spray for one of the upcoming streams."},
+ {"name": "Hair wax removal", "lines": ["Hair wax", "removal"], "description": "Whatever type of hair wax removal you have at hand."},
+ {"name": "TikTok Challenge", "lines": ["TikTok", "Challenge"], "description": "Do the dance or trend from TikTok."},
+ {"name": "Tattoo or Piercing?", "lines": ["Tattoo or", "Piercing?"], "description": "They decide who gets a tattoo, piercing, or tooth gem of their choice."},
+ {"name": "Chat Picks Date Night", "lines": ["Chat Picks", "Date Night"], "description": "Chat chooses the date-night stream from a few options."},
+ {"name": "Ice Bucket Challenge", "lines": ["Ice Bucket", "Challenge"], "description": "Both get a bucket of ice water dumped on them during one of the next three streams."}
 ];
 const rotor=document.getElementById('rotor'), spin=document.getElementById('spin'), result=document.getElementById('result');
 const svgNS='http://www.w3.org/2000/svg', step=360/challenges.length;
