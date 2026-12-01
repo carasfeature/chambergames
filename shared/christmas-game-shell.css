@@ -1,0 +1,52 @@
+body[data-christmas-shell][data-game-shell] {
+  background: #23332b repeating-linear-gradient(0deg, #ecd4c704 0 1px, transparent 1px 4px) !important;
+}
+body[data-christmas-shell][data-game-shell] > .head {
+  position: relative;
+  overflow: hidden;
+  padding: 18px clamp(36px, 9vw, 95px);
+  border: 4px double #9f8d71;
+  border-radius: 6px;
+  background: #e3d8c2 url('../games/wordwlw/assets/paper-grain.svg');
+}
+body[data-christmas-shell][data-game-shell] > .head h1 { color: #273d30 !important; }
+body[data-christmas-shell][data-game-shell] > .head p { color: #713d43 !important; }
+body[data-christmas-shell][data-game-shell] > .topbar .back,
+body[data-christmas-shell][data-game-shell] > .grid .badge {
+  background: #713d43 !important;
+  color: #f0e1cd !important;
+  border-color: #9c676c !important;
+}
+body[data-christmas-shell][data-game-shell] > :is(section.board, .boards, .grid) > .board,
+body[data-christmas-shell][data-game-shell] > section.board,
+body[data-christmas-shell][data-game-shell] > .grid > .tile {
+  background: #e3d8c2 url('../games/wordwlw/assets/paper-grain.svg') !important;
+  border: 4px double #9f8d71 !important;
+  box-shadow: none !important;
+}
+body[data-christmas-shell][data-game-shell] > :is(.note, .site-copyright) { color: #c3ccbd !important; }
+
+/* Fir strokes sit in the top corners of the printed card. */
+body[data-christmas-shell] > .head::before, body[data-christmas-shell] > .head::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -16px;
+  width: clamp(65px, 19vw, 110px);
+  height: 70px;
+  pointer-events: none;
+  opacity: .75;
+  transform: rotate(23deg);
+  background:
+    radial-gradient(circle at 53% 59%, #843f47 0 3px, transparent 3.5px),
+    radial-gradient(circle at 61% 57%, #70353e 0 2.5px, transparent 3px),
+    linear-gradient(3deg, transparent 47%, #66573d 48% 51%, transparent 52%) center / 93% 42% no-repeat,
+    repeating-linear-gradient(48deg, transparent 0 4px, #435942 5px 6px, transparent 7px 8px) top / 100% 50% no-repeat,
+    repeating-linear-gradient(-48deg, transparent 0 4px, #52644a 5px 6px, transparent 7px 8px) bottom / 100% 50% no-repeat;
+  clip-path: polygon(0 12%, 34% 24%, 73% 33%, 100% 50%, 72% 59%, 49% 72%, 0 85%);
+}
+body[data-christmas-shell] > .head::after {
+  left: auto;
+  right: -16px;
+  transform: scaleX(-1) rotate(23deg);
+}
