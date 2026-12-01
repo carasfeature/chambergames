@@ -65,7 +65,7 @@ async function refreshCurrentSubs() {
     });
     if (!response.ok) return;
     const { total } = await response.json();
-    if (Number.isSafeInteger(total)) currentSubs.textContent = total.toLocaleString('en-US') + ' current subs';
+    if (Number.isSafeInteger(total)) currentSubs.textContent = total.toLocaleString('en-US') + ' SUBS';
   } catch {
     // Keep the link usable while the counter service reconnects.
   }
