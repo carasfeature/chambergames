@@ -43,3 +43,18 @@ body:has(.content-workspace:not([hidden])) #backbar { max-width: 1440px; }
   .content-grid { grid-template-columns: minmax(0, 1fr); }
   .content-panel { min-height: 0; }
 }
+@media (min-width: 701px) {
+  .content-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(0, 2fr);
+    height: 66.667dvh;
+  }
+  .content-panel { min-height: 0; overflow: auto; }
+  .content-panel:has(iframe) { display: flex; flex-direction: column; overflow: hidden; }
+  .content-panel:has(iframe) h3 { flex: none; }
+  .content-panel iframe { flex: 1; height: auto; min-height: 0; }
+  .content-panel[aria-labelledby="team-calendar-title"] { grid-area: 1 / 1 / 4 / 2; }
+  .content-panel[aria-labelledby="team-todo-title"] { grid-area: 1 / 2; }
+  .content-panel[aria-labelledby="team-projects-title"] { grid-area: 2 / 2; }
+  .content-panel[aria-labelledby="team-ideas-title"] { grid-area: 3 / 2; }
+}
