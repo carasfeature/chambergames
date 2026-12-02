@@ -1,15 +1,171 @@
-.scatter-tree,.scatter-present{width:65px!important}.christmas-tree{max-width:150px!important}.card-tree{width:40px!important}.featured-tree{width:65px!important}
-img[data-hunt-tree]{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}img[data-hunt-tree].caught{visibility:hidden!important;pointer-events:none!important}.winter-scatter{z-index:2}.winter-gift{width:100%}
-#huntJar{position:fixed;left:22px;right:auto;top:auto;bottom:24px;transform:rotate(-6deg);width:75px;z-index:9998;background:none;border:0;padding:0;cursor:pointer;color:#24231e;filter:drop-shadow(2px 3px 2px #0003)}
-#huntJar .jar-lid{height:14px;width:57px;margin:auto;background:repeating-linear-gradient(90deg,#ef3549 0 6px,#b92539 6px 8px);border:2px solid #24231e;border-radius:5px 5px 2px 2px;position:relative;z-index:2}
-#huntJar .jar-glass{height:94px;border:2px solid #526d70;border-radius:16px 16px 12px 12px;background:#e1f5f155;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);align-items:end;padding:4px 3px 22px;gap:0;box-sizing:border-box}
-#huntJar .jar-glass:after{content:'';position:absolute;left:5px;top:12px;width:3px;height:40px;border-radius:4px;background:#fff9;pointer-events:none}
-#huntJar .jar-glass img{width:100%;height:100%;min-height:0;object-fit:contain;transform:rotate(-8deg)}
-#huntCount{position:absolute;bottom:3px;left:7px;right:7px;background:#fdedd9;border:1px solid #24231e;border-radius:3px;font:bold 12px Georgia;padding:2px;text-align:center}
-#huntToast{position:fixed;left:108px;right:auto;top:auto;bottom:28px;max-width:200px;background:#fdedd9;color:#24231e;border:2px solid #24231e;border-radius:8px;padding:10px;z-index:9999;font-size:13px;box-shadow:3px 3px #24231e}#huntToast[hidden]{display:none}
-@media(max-width:768px){.scatter-tree,.scatter-present{width:35px!important}.christmas-tree{max-width:65px!important}#huntJar{width:56px;left:10px;right:auto;top:auto;bottom:14px;transform:rotate(-4deg)}#huntJar .jar-lid{width:43px}#huntJar .jar-glass{height:77px}#huntToast{left:76px;right:auto;top:auto;bottom:15px}}
 
-.hunt-section-tree{display:block;width:58px;height:68px;object-fit:contain;margin:8px 0 12px auto;position:relative;z-index:3}.hunt-section-tree.left{margin-left:0;margin-right:auto}@media(max-width:650px){.hunt-section-tree{width:42px;height:50px}}
+/* Christmas tree sizes */
+
+.scatter-tree,
+.scatter-present {
+  width: 65px !important;
+}
+
+.christmas-tree {
+  max-width: 150px !important;
+}
+
+.card-tree {
+  width: 40px !important;
+}
+
+.featured-tree {
+  width: 65px !important;
+}
+
+/* Collectable trees */
+
+img[data-hunt-tree] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  touch-action: manipulation;
+  transition: none !important;
+  will-change: translate, rotate;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+img[data-hunt-tree].caught {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.winter-scatter {
+  z-index: 2;
+}
+
+.winter-gift {
+  width: 100%;
+}
+
+/* Collection jar */
+
+#huntJar {
+  position: fixed;
+  left: 22px;
+  right: auto;
+  top: auto;
+  bottom: 24px;
+  transform: rotate(-6deg);
+  width: 75px;
+  z-index: 9998;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #24231e;
+  filter: drop-shadow(2px 3px 2px #0003);
+}
+
+#huntJar .jar-lid {
+  height: 14px;
+  width: 57px;
+  margin: auto;
+  background: repeating-linear-gradient(
+    90deg,
+    #ef3549 0 6px,
+    #b92539 6px 8px
+  );
+  border: 2px solid #24231e;
+  border-radius: 5px 5px 2px 2px;
+  position: relative;
+  z-index: 2;
+}
+
+#huntJar .jar-glass {
+  height: 94px;
+  border: 2px solid #526d70;
+  border-radius: 16px 16px 12px 12px;
+  background: #e1f5f155;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  align-items: end;
+  padding: 4px 3px 22px;
+  gap: 0;
+  box-sizing: border-box;
+}
+
+#huntJar .jar-glass:after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  width: 3px;
+  height: 40px;
+  border-radius: 4px;
+  background: #fff9;
+  pointer-events: none;
+}
+
+#huntJar .jar-glass img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  transform: rotate(-8deg);
+}
+
+#huntCount {
+  position: absolute;
+  bottom: 3px;
+  left: 7px;
+  right: 7px;
+  background: #fdedd9;
+  border: 1px solid #24231e;
+  border-radius: 3px;
+  font: bold 12px Georgia;
+  padding: 2px;
+  text-align: center;
+}
+
+/* Collection notification */
+
+#huntToast {
+  position: fixed;
+  left: 108px;
+  right: auto;
+  top: auto;
+  bottom: 28px;
+  max-width: 200px;
+  background: #fdedd9;
+  color: #24231e;
+  border: 2px solid #24231e;
+  border-radius: 8px;
+  padding: 10px;
+  z-index: 9999;
+  font-size: 13px;
+  box-shadow: 3px 3px #24231e;
+}
+
+#huntToast[hidden] {
+  display: none;
+}
+
+/* Section trees */
+
+.hunt-section-tree {
+  display: block;
+  width: 58px;
+  height: 68px;
+  object-fit: contain;
+  margin: 8px 0 12px auto;
+  position: relative;
+  z-index: 1 !important;
+}
+
+.hunt-section-tree.left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
 /* Christmas hunt welcome bubble */
 
 #huntIntro {
@@ -34,7 +190,7 @@ img[data-hunt-tree]{pointer-events:auto!important;cursor:pointer;touch-action:ma
   display: none !important;
 }
 
-/* Speech bubble arrow pointing towards jar */
+/* Speech bubble arrow */
 
 #huntIntro::before {
   content: "";
@@ -104,13 +260,14 @@ img[data-hunt-tree]{pointer-events:auto!important;cursor:pointer;touch-action:ma
     opacity: 0;
     transform: translateX(-10px) scale(.95);
   }
+
   to {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
 }
 
-/* Draw attention to the collection jar */
+/* Collection jar wiggle */
 
 #huntJar.hunt-attention {
   animation: huntJarWiggle 2.5s ease-in-out infinite;
@@ -124,9 +281,90 @@ img[data-hunt-tree]{pointer-events:auto!important;cursor:pointer;touch-action:ma
   94% { rotate: 5deg; }
 }
 
-/* Mobile */
+/* ========================================
+   CONTINUOUS CHRISTMAS TREE MOVEMENT
+   ======================================== */
+
+/* Prevent movement from extending the page */
+
+.app-section,
+.games-tab-panel,
+.christmas-hero-art,
+.menu-wrap {
+  position: relative;
+  overflow: clip;
+}
+
+/* Allow trees to run behind cards and buttons */
+
+.games-tab-panel .game-card,
+.tournament-option,
+.merch-featured,
+.social-btn,
+.app-section .back-btn {
+  position: relative;
+  z-index: 2;
+}
+
+.christmas-santa {
+  position: relative;
+  z-index: 3;
+}
+
+/* Keyboard accessibility */
+
+img[data-hunt-tree]:focus-visible {
+  z-index: 5 !important;
+}
+
+/* Mobile styling */
+
+@media (max-width: 768px) {
+
+  .scatter-tree,
+  .scatter-present {
+    width: 35px !important;
+  }
+
+  .christmas-tree {
+    max-width: 65px !important;
+  }
+
+  #huntJar {
+    width: 56px;
+    left: 10px;
+    right: auto;
+    top: auto;
+    bottom: 14px;
+    transform: rotate(-4deg);
+  }
+
+  #huntJar .jar-lid {
+    width: 43px;
+  }
+
+  #huntJar .jar-glass {
+    height: 77px;
+  }
+
+  #huntToast {
+    left: 76px;
+    right: auto;
+    top: auto;
+    bottom: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .hunt-section-tree {
+    width: 42px;
+    height: 50px;
+  }
+}
 
 @media (max-width: 600px) {
+
   #huntIntro {
     left: 82px;
     bottom: 25px;
@@ -140,9 +378,36 @@ img[data-hunt-tree]{pointer-events:auto!important;cursor:pointer;touch-action:ma
   }
 }
 
+/* Reduced motion accessibility */
+
 @media (prefers-reduced-motion: reduce) {
+
   #huntIntro,
   #huntJar.hunt-attention {
     animation: none !important;
   }
+
+  img[data-hunt-tree] {
+    will-change: auto;
+    translate: none !important;
+    rotate: none !important;
+  }
+}
+img[data-hunt-tree].hunt-in-front {
+  z-index: 10 !important;
+}
+
+html,
+body,
+body *,
+button,
+a,
+[role="button"],
+img[data-hunt-tree] {
+  cursor: url('../images/christmas/cursor-snowflake.svg') 16 16, auto !important;
+}
+
+input,
+textarea {
+  cursor: text !important;
 }
