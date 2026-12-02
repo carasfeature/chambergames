@@ -1,0 +1,207 @@
+const workspace = document.querySelector('#content');
+const find = id => document.getElementById(id);
+const note = find('team-note');
+const noteStatus = find('team-note-status');
+const retryNote = find('team-note-retry');
+const status = find('team-sync-status');
+const checklist = find('team-checklist');
+const eventDialog = find('team-event');
+let entries = {};
+let noteBase = '';
+let noteTimer;
+let noteConflict = false;
+let month = new Date();
+let eventDate;
+let lastChecklist;
+let lastCalendar;
+let requests = Promise.resolve();
+
+async function api(action, fields = {}) {
+  const token = sessionStorage.getItem('chamber-admin-token');
+  if (!token) throw Error('Sign in to sync the workspace.');
+  const response = await fetch('https://chamber-production-counter.swer538.chatgpt.site/api/counter', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'team-workspace-' + action, ...fields }),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (response.status === 401) throw Error('Sign in again to sync the workspace.');
+  if (!response.ok) throw Error('Workspace unavailable. Please try again.');
+  return response.json();
+}
+
+function sequence(operation) {
+  requests = requests.then(operation).catch(error => { status.textContent = error.message; });
+  return requests;
+}
+
+function renderChecklist() {
+  const tasks = Object.entries(entries).filter(([key]) => key.startsWith('task:'));
+  const signature = JSON.stringify(tasks);
+  if (signature === lastChecklist) return;
+  lastChecklist = signature;
+  tasks.sort(([, a], [, b]) => a.createdAt - b.createdAt);
+  checklist.replaceChildren(...tasks.map(([key, task]) => {
+    const row = document.createElement('li');
+    const label = document.createElement('label');
+    const check = document.createElement('input');
+    const text = document.createElement('span');
+    check.type = 'checkbox';
+    check.checked = task.done;
+    text.textContent = task.text;
+    check.addEventListener('change', () => {
+      const done = check.checked;
+      check.disabled = true;
+      sequence(async () => {
+        try {
+          await api('check', { id: key.slice(5), done });
+          await refresh();
+        } catch (error) {
+          check.checked = task.done;
+          throw error;
+        } finally {
+          check.disabled = false;
+        }
+      });
+    });
+    label.append(check, text);
+    row.append(label);
+    return row;
+  }));
+}
+
+const formatMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
+const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+  .map(value => String(value).padStart(2, '0')).join('-');
+
+function renderCalendar() {
+  const events = Object.entries(entries).filter(([key]) => key.startsWith('event:'));
+  const today = dayKey(new Date());
+  const title = formatMonth.format(month);
+  const signature = JSON.stringify([title, today, events]);
+  if (signature === lastCalendar) return;
+  lastCalendar = signature;
+  find('team-month').textContent = title;
+  const year = month.getFullYear();
+  const index = month.getMonth();
+  const offset = (new Date(year, index, 1).getDay() + 6) % 7;
+  const count = new Date(year, index + 1, 0).getDate();
+  const cells = Array.from({ length: Math.ceil((offset + count) / 7) * 7 }, (_, indexInGrid) => {
+    const day = indexInGrid - offset + 1;
+    if (day < 1 || day > count) return document.createElement('span');
+    const date = new Date(year, index, day, 12);
+    const key = dayKey(date);
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    const dateLabel = formatDay.format(date);
+    cell.setAttribute('aria-label', dateLabel + ', add event');
+    if (key === today) cell.setAttribute('aria-current', 'date');
+    const number = document.createElement('span');
+    number.textContent = day;
+    cell.append(number);
+    for (const [, event] of events.filter(([, entry]) => entry.date === key)) {
+      const chip = document.createElement('span');
+      chip.className = 'team-event-chip';
+      chip.textContent = chip.title = event.text;
+      cell.append(chip);
+    }
+    cell.addEventListener('click', () => {
+      eventDate = key;
+      find('team-event-date').textContent = dateLabel;
+      find('team-event-form').reset();
+      eventDialog.showModal();
+      find('team-event-title').focus();
+    });
+    return cell;
+  });
+  find('team-days').replaceChildren(...cells);
+}
+
+async function refresh() {
+  ({ entries } = await api('read'));
+  if (note.disabled || note.value === noteBase) {
+    noteBase = entries.note ?? '';
+    if (note.value !== noteBase) note.value = noteBase;
+    note.disabled = false;
+    noteStatus.textContent = 'Shared with the team';
+  }
+  renderChecklist();
+  renderCalendar();
+  status.textContent = '';
+}
+
+function saveNote(overwrite = false) {
+  clearTimeout(noteTimer);
+  sequence(async () => {
+    if (note.value === noteBase || (noteConflict && !overwrite)) return;
+    const text = note.value;
+    noteStatus.textContent = 'Saving…';
+    try {
+      const previous = overwrite ? (await api('read')).entries.note ?? '' : noteBase;
+      const { saved } = await api('note', { text, previous });
+      noteConflict = !saved;
+      retryNote.hidden = saved;
+      if (saved) {
+        noteBase = text;
+        noteStatus.textContent = 'Saved for everyone';
+      } else {
+        noteStatus.textContent = 'Someone else edited this note. Your text is still here.';
+      }
+    } catch (error) {
+      noteStatus.textContent = 'Could not save. Your text is still here.';
+      retryNote.hidden = false;
+      throw error;
+    }
+  });
+}
+
+note.addEventListener('input', () => {
+  clearTimeout(noteTimer);
+  if (noteConflict) return;
+  noteStatus.textContent = 'Unsaved changes';
+  noteTimer = setTimeout(saveNote, 650);
+});
+note.addEventListener('blur', () => saveNote());
+retryNote.addEventListener('click', () => saveNote(noteConflict));
+
+function addEntry(formId, inputId, kind, extra = () => ({})) {
+  const form = find(formId);
+  const input = find(inputId);
+  const submit = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text || submit.disabled) return;
+    submit.disabled = true;
+    const fields = { id: crypto.randomUUID(), text, ...extra() };
+    sequence(async () => {
+      try {
+        await api(kind, fields);
+        input.value = '';
+        if (kind === 'event') eventDialog.close();
+        await refresh();
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  });
+}
+addEntry('team-task-form', 'team-task', 'task');
+addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: eventDate }));
+find('team-event-cancel').onclick = () => eventDialog.close();
+find('team-today').onclick = () => { month = new Date(); renderCalendar(); };
+for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
+  find(id).onclick = () => {
+    month = new Date(month.getFullYear(), month.getMonth() + delta, 1);
+    renderCalendar();
+  };
+}
+renderCalendar();
+function refreshVisible() {
+  if (!document.hidden && !workspace.hidden) sequence(refresh);
+}
+refreshVisible();
+window.addEventListener('hashchange', refreshVisible);
+document.addEventListener('visibilitychange', refreshVisible);
+setInterval(refreshVisible, 15000);
