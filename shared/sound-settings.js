@@ -13,4 +13,28 @@ function save(p){state={...state,...p};try{localStorage.setItem(key,JSON.stringi
 for(const k of ['music','effects']){dialog.querySelector('#cs-'+k).onclick=()=>save({[k]:!state[k]});const v=k+'Volume';dialog.querySelector('#cs-'+v).oninput=e=>save({[v]:Number(e.target.value)})}
 dialog.querySelector('.cs-close').onclick=()=>dialog.close();dialog.querySelector('.cs-reset').onclick=()=>save(defaults);window.addEventListener('storage',e=>{if(e.key===key||e.key===null){state=read();notify()}});window.addEventListener('pageshow',()=>{state=read();notify()});
 window.ChamberSound={get:()=>({...state}),subscribe(fn){listeners.add(fn);fn({...state});return()=>listeners.delete(fn)},bind(button){button.removeAttribute('aria-pressed');button.setAttribute('aria-haspopup','dialog');button.title='Sound settings';button.setAttribute('aria-label','Sound settings');button.addEventListener('click',()=>{if(!dialog.open)dialog.showModal()})}};render();
+
+const buttonClick = new Audio('/sounds/button-click.wav');
+buttonClick.preload = 'auto';
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest(
+        'button, a[href], [role="button"], .game-card'
+    );
+
+    if (!button) return;
+
+    if (
+        button.disabled ||
+        button.getAttribute('aria-disabled') === 'true'
+    ) return;
+
+    if (!state.effects || state.effectsVolume === 0) return;
+
+   
+    buttonClick.volume = (state.effectsVolume / 100) * 0.5;
+
+    buttonClick.currentTime = 0;
+    buttonClick.play().catch(() => {});
+}, true);
 })();
