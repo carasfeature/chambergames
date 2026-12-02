@@ -1,6 +1,4 @@
 const routes = {
-  'content-calendar': ['Calendar', 'content'],
-  'content-ideas': ['Ideas', 'content'],
   'technical-calendar': ['Calendar', 'technical'],
   'technical-tasks': ['Tasks', 'technical'],
 
@@ -11,14 +9,16 @@ const routes = {
 };
 function route() {
   const hash = location.hash.slice(1);
-  const key = Object.hasOwn(routes, hash) ? hash : 'home';
+  const requested = ['content-calendar', 'content-ideas'].includes(hash) ? 'content' : hash;
+  const key = Object.hasOwn(routes, requested) ? requested : 'home';
   for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== key;
   const [title,parent] = routes[key];
   document.querySelector('#heading').textContent = title;
   document.querySelector('#backbar').hidden = !parent;
   document.querySelector('#back').href = '#' + (parent || 'home');
-  const frame = document.getElementById(key).querySelector('iframe');
-  if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+  for (const frame of document.getElementById(key).querySelectorAll('iframe[data-src]')) {
+    if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+  }
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
