@@ -156,7 +156,7 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
 .team-time-picker { border: 0; padding: 0; margin: 0; min-width: 0; }
 .team-time-picker legend { padding: 0; margin-bottom: 6px; }
 .team-time-picker > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.team-time-picker select { min-width: 0; padding: 7px; border: 1px solid var(--edge); border-radius: 6px; background: var(--base); color: var(--ink); font: inherit; }
+.team-time-picker select, #team-event-length { min-width: 0; padding: 7px; border: 1px solid var(--edge); border-radius: 6px; background: var(--base); color: var(--ink); font: inherit; }
 .native-workspace { height: max(540px, calc(100dvh - 175px)); }
 .native-calendar { --week-gutter: 3.2rem; --week-hour: 50px; --week-heading: 40px; }
 .native-calendar:has(.weekly-days) .month-weekdays { padding-left: var(--week-gutter); }

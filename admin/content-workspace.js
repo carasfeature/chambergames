@@ -360,7 +360,14 @@ function eventTime24(hour, minute, period) {
   const hours = Number(hour) % 12 + (period === 'PM' ? 12 : 0);
   return String(hours).padStart(2, '0') + ':' + minute;
 }
-addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: find('team-event-day').value, time: eventTime24(hourInput.value, minuteInput.value, periodInput.value) }));
+const lengthInput = find('team-event-length');
+const lengthLabel = hours => hours + (hours === 1 ? ' hour' : ' hours');
+for (let hours = 1; hours <= 24; hours++) lengthInput.add(new Option(lengthLabel(hours), String(hours)));
+addEntry('team-event-form', 'team-event-title', 'event', () => ({
+  date: find('team-event-day').value,
+  time: eventTime24(hourInput.value, minuteInput.value, periodInput.value),
+  durationHours: Number(lengthInput.value)
+}));
 const details = find('team-event-details');
 const detailsClose = find('team-details-close');
 const deleteEvent = find('team-event-delete');
@@ -373,6 +380,9 @@ function openEventDetails(id, event, dateLabel, timeLabel) {
   selectedEvent = id;
   find('team-details-title').textContent = event.text;
   find('team-details-date').textContent = dateLabel + (timeLabel ? ' · ' + timeLabel.replace(/ · $/, ' · ' + zoneName(localZone)) : '');
+  const length = find('team-details-length');
+  length.hidden = !Number.isInteger(event.durationHours);
+  length.textContent = length.hidden ? '' : lengthLabel(event.durationHours);
   confirmation.textContent = 'Delete “' + event.text + '” for everyone?';
   confirmation.hidden = true;
   deleteStatus.textContent = '';
