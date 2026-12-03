@@ -34,8 +34,8 @@ document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
 });
 const clocks = [...document.querySelectorAll('[data-zone]')].map(clock => ({
     clock,
-    format: new Intl.DateTimeFormat('en-GB', {
-      timeZone: clock.dataset.zone, hour: '2-digit', minute: '2-digit'
+    format: new Intl.DateTimeFormat('en-US', {
+      timeZone: clock.dataset.zone, hour: 'numeric', minute: '2-digit', hour12: true
     })
   }));
   function updateTimes() {
