@@ -113,20 +113,28 @@ function renderCalendar() {
     if (day < 1 || day > count) return document.createElement('span');
     const date = new Date(year, index, day, 12);
     const key = dayKey(date);
-    const cell = document.createElement('button');
-    cell.type = 'button';
+    const cell = document.createElement('div');
+    cell.className = 'team-calendar-day';
     const dateLabel = formatDay.format(date);
-    cell.setAttribute('aria-label', dateLabel + ', add event');
+
     if (key === today) cell.setAttribute('aria-current', 'date');
-    const number = document.createElement('span');
+    const number = document.createElement('button');
+    number.type = 'button';
+    number.className = 'team-day-number';
+    number.setAttribute('aria-label', dateLabel + ', add event');
     number.textContent = day;
     cell.append(number);
-    for (const [, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '').localeCompare(b.time || ''))) {
-      const chip = document.createElement('span');
+    for (const [eventKey, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '').localeCompare(b.time || ''))) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
       chip.className = 'team-event-chip';
       const hour = event.time ? Number(event.time.slice(0, 2)) : null;
       const time = hour === null ? '' : (hour % 12 || 12) + event.time.slice(2) + (hour < 12 ? ' AM · ' : ' PM · ');
       chip.textContent = time + event.text;
+      chip.addEventListener('click', click => {
+        click.stopPropagation();
+        openEventDetails(eventKey.slice(6), event, dateLabel, time);
+      });
       cell.append(chip);
     }
     cell.addEventListener('click', () => {
@@ -216,6 +224,57 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
 }
 addEntry('team-task-form', 'team-task', 'task');
 addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: find('team-event-day').value, time: find('team-event-time').value }));
+const details = find('team-event-details');
+const detailsClose = find('team-details-close');
+const deleteEvent = find('team-event-delete');
+const confirmDelete = find('team-delete-confirm');
+const confirmation = find('team-delete-confirmation');
+const deleteStatus = find('team-delete-status');
+let selectedEvent;
+
+function openEventDetails(id, event, dateLabel, timeLabel) {
+  selectedEvent = id;
+  find('team-details-title').textContent = event.text;
+  find('team-details-date').textContent = dateLabel + (timeLabel ? ' · ' + timeLabel.replace(/ · $/, ' EST') : '');
+  confirmation.textContent = 'Delete “' + event.text + '” for everyone?';
+  confirmation.hidden = true;
+  deleteStatus.textContent = '';
+  confirmDelete.hidden = true;
+  deleteEvent.hidden = false;
+  detailsClose.textContent = 'Close';
+  details.showModal();
+}
+detailsClose.onclick = () => details.close();
+deleteEvent.onclick = () => {
+  confirmation.hidden = false;
+  deleteEvent.hidden = true;
+  confirmDelete.hidden = false;
+  detailsClose.textContent = 'Cancel';
+  detailsClose.focus();
+};
+confirmDelete.onclick = () => {
+  const id = selectedEvent;
+  confirmDelete.disabled = true;
+  detailsClose.disabled = true;
+  sequence(async () => {
+    try {
+      await api('delete-event', { id });
+      delete entries['event:' + id];
+      details.close();
+      renderCalendar();
+      await refresh();
+    } catch (error) {
+      deleteStatus.textContent = error.message;
+    } finally {
+      confirmDelete.disabled = false;
+      detailsClose.disabled = false;
+    }
+  });
+};
+details.addEventListener('cancel', event => {
+  if (confirmDelete.disabled) event.preventDefault();
+});
+
 find('team-event-cancel').onclick = () => eventDialog.close();
 find('team-today').onclick = () => { month = estToday(); renderCalendar(); };
 for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
