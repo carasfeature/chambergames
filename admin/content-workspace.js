@@ -11,7 +11,6 @@ let noteBase = '';
 let noteTimer;
 let noteConflict = false;
 let month = new Date();
-let eventDate;
 let lastChecklist;
 let lastCalendar;
 let requests = Promise.resolve();
@@ -65,19 +64,41 @@ function renderChecklist() {
       });
     });
     label.append(check, text);
-    row.append(label);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'team-task-delete';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Delete task: ' + task.text);
+    remove.addEventListener('click', () => {
+      remove.disabled = true;
+      sequence(async () => {
+        try {
+          await api('delete', { id: key.slice(5) });
+          await refresh();
+        } finally {
+          remove.disabled = false;
+        }
+      });
+    });
+    row.append(label, remove);
     return row;
   }));
 }
 
 const formatMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+// The workspace uses fixed EST (UTC−5) for scheduling.
+const estToday = () => {
+  const est = new Date(Date.now() - 5 * 3600000);
+  return new Date(est.getUTCFullYear(), est.getUTCMonth(), est.getUTCDate(), 12);
+};
+month = estToday();
 const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
 
 function renderCalendar() {
   const events = Object.entries(entries).filter(([key]) => key.startsWith('event:'));
-  const today = dayKey(new Date());
+  const today = dayKey(estToday());
   const title = formatMonth.format(month);
   const signature = JSON.stringify([title, today, events]);
   if (signature === lastCalendar) return;
@@ -100,16 +121,18 @@ function renderCalendar() {
     const number = document.createElement('span');
     number.textContent = day;
     cell.append(number);
-    for (const [, event] of events.filter(([, entry]) => entry.date === key)) {
+    for (const [, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '').localeCompare(b.time || ''))) {
       const chip = document.createElement('span');
       chip.className = 'team-event-chip';
-      chip.textContent = chip.title = event.text;
+      const hour = event.time ? Number(event.time.slice(0, 2)) : null;
+      const time = hour === null ? '' : (hour % 12 || 12) + event.time.slice(2) + (hour < 12 ? ' AM · ' : ' PM · ');
+      chip.textContent = time + event.text;
       cell.append(chip);
     }
     cell.addEventListener('click', () => {
-      eventDate = key;
       find('team-event-date').textContent = dateLabel;
       find('team-event-form').reset();
+      find('team-event-day').value = key;
       eventDialog.showModal();
       find('team-event-title').focus();
     });
@@ -179,7 +202,11 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
       try {
         await api(kind, fields);
         input.value = '';
-        if (kind === 'event') eventDialog.close();
+        if (kind === 'event') {
+          const [year, selectedMonth] = fields.date.split('-').map(Number);
+          month = new Date(year, selectedMonth - 1, 1);
+          eventDialog.close();
+        }
         await refresh();
       } finally {
         submit.disabled = false;
@@ -188,9 +215,9 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
   });
 }
 addEntry('team-task-form', 'team-task', 'task');
-addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: eventDate }));
+addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: find('team-event-day').value, time: find('team-event-time').value }));
 find('team-event-cancel').onclick = () => eventDialog.close();
-find('team-today').onclick = () => { month = new Date(); renderCalendar(); };
+find('team-today').onclick = () => { month = estToday(); renderCalendar(); };
 for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
   find(id).onclick = () => {
     month = new Date(month.getFullYear(), month.getMonth() + delta, 1);

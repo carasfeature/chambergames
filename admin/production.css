@@ -104,3 +104,22 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
   .native-workspace { height: auto; grid-template: 390px auto / minmax(0, 1fr); }
   .workspace-side { grid-template-rows: 200px 210px auto; }
 }
+
+#team-checklist li { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+#team-checklist label { min-width: 0; }
+.team-task-delete {
+  flex: none;
+  padding: 0 6px;
+  background: transparent;
+  border-color: transparent;
+  color: #ff8e8e;
+  font-size: 19px;
+  line-height: 1.15;
+}
+:root.light .team-task-delete { color: #a42636; }
+.team-task-delete:hover { border-color: currentColor; }
+.month-toolbar > div { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.team-timezone { font-size: 11px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.month-days { grid-auto-rows: minmax(min-content, 1fr); overflow-y: auto; }
+.month-days button { overflow: visible; align-content: start; }
+.team-event-chip { white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.3; margin-top: 3px; }
