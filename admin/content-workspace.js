@@ -96,7 +96,7 @@ for (const zone of new Set(['UTC', 'America/Los_Angeles', 'America/New_York', 'A
   if (zone !== localZone) zoneSelect.add(new Option(zone.replaceAll('_', ' '), zone));
 }
 
-const clockFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', timeZone: localZone });
+const clockFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short', timeZone: localZone });
 function updateLocalClock() {
   find('team-local-clock').textContent = zoneName(localZone) + ' · ' + clockFormat.format(new Date());
 }

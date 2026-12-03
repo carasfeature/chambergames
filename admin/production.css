@@ -16,7 +16,7 @@ footer{justify-content:flex-end}
 @media(max-width:700px) { .production-heading { grid-column:1/-1; grid-row:1; } }
 
 .content-workspace { max-width: 1440px; margin: 0 auto; }
-.content-tools { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.content-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .team-drive {
   padding: 9px 14px;
   background: var(--tile);
@@ -150,6 +150,6 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
 
 .team-month-heading { min-width: 0; padding: 8px 0 8px 12px; }
 .team-month-heading h3 { padding: 0; }
-#team-local-clock { color: var(--muted); font-size: 11px; display: block; }
+#team-local-clock { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 #team-event-zone { max-width: 100%; padding: 8px; border: 1px solid var(--edge); background: var(--base); color: var(--ink); font: inherit; }
 #team-event-error { margin: 0; color: var(--ink); font-size: 13px; }
