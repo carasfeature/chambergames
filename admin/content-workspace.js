@@ -11,6 +11,7 @@ let noteBase = '';
 let noteTimer;
 let noteConflict = false;
 let month = new Date();
+let weekView = false;
 let lastChecklist;
 let lastCalendar;
 let requests = Promise.resolve();
@@ -88,13 +89,7 @@ function renderChecklist() {
 const formatMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const zoneName = zone => zone.split('/').at(-1).replaceAll('_', ' ');
-const zoneSelect = find('team-event-zone');
 const eventError = find('team-event-error');
-const zones = Intl.supportedValuesOf?.('timeZone') || [];
-zoneSelect.add(new Option(zoneName(localZone) + ' (your time)', localZone));
-for (const zone of new Set(['UTC', 'America/Los_Angeles', 'America/New_York', 'Australia/Brisbane', 'Europe/Warsaw', 'Asia/Dubai', ...zones])) {
-  if (zone !== localZone) zoneSelect.add(new Option(zone.replaceAll('_', ' '), zone));
-}
 
 const clockFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short', timeZone: localZone });
 function updateLocalClock() {
@@ -133,6 +128,13 @@ function calendarEvent(event) {
   const instant = Date.parse(event.date + 'T' + event.time + ':00-05:00');
   return { ...event, ...wallTime(instant, localZone) };
 }
+const formatWeek = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function addDays(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
+}
+function startOfWeek(date) {
+  return addDays(date, -((date.getDay() + 6) % 7));
+}
 const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
@@ -142,8 +144,9 @@ function renderCalendar() {
     .filter(([key]) => key.startsWith('event:'))
     .map(([key, event]) => [key, calendarEvent(event)]);
   const today = dayKey(new Date());
-  const title = formatMonth.format(month);
-  const signature = JSON.stringify([title, today, events]);
+  const monday = startOfWeek(month);
+  const title = weekView ? formatWeek.formatRange(monday, addDays(monday, 6)) : formatMonth.format(month);
+  const signature = JSON.stringify([weekView, title, today, events]);
   if (signature === lastCalendar) return;
   lastCalendar = signature;
   find('team-month').textContent = title;
@@ -151,10 +154,10 @@ function renderCalendar() {
   const index = month.getMonth();
   const offset = (new Date(year, index, 1).getDay() + 6) % 7;
   const count = new Date(year, index + 1, 0).getDate();
-  const cells = Array.from({ length: Math.ceil((offset + count) / 7) * 7 }, (_, indexInGrid) => {
+  const cells = Array.from({ length: weekView ? 7 : Math.ceil((offset + count) / 7) * 7 }, (_, indexInGrid) => {
     const day = indexInGrid - offset + 1;
-    if (day < 1 || day > count) return document.createElement('span');
-    const date = new Date(year, index, day, 12);
+    if (!weekView && (day < 1 || day > count)) return document.createElement('span');
+    const date = weekView ? addDays(monday, indexInGrid) : new Date(year, index, day, 12);
     const key = dayKey(date);
     const cell = document.createElement('div');
     cell.className = 'team-calendar-day';
@@ -165,7 +168,7 @@ function renderCalendar() {
     number.type = 'button';
     number.className = 'team-day-number';
     number.setAttribute('aria-label', dateLabel + ', add event');
-    number.textContent = day;
+    number.textContent = date.getDate();
     cell.append(number);
     for (const [eventKey, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '').localeCompare(b.time || ''))) {
       const chip = document.createElement('button');
@@ -184,7 +187,6 @@ function renderCalendar() {
       find('team-event-date').textContent = dateLabel;
       find('team-event-form').reset();
       find('team-event-day').value = key;
-      zoneSelect.value = localZone;
       eventError.hidden = true;
       eventDialog.showModal();
       find('team-event-title').focus();
@@ -257,15 +259,15 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
         let localDate;
         if (kind === 'event') {
           eventError.hidden = true;
-          const instant = eventInstant(fields.date, fields.time, zoneSelect.value);
+          const instant = eventInstant(fields.date, fields.time, localZone);
           savedFields = { ...fields, ...wallTime(instant, 'Etc/GMT+5') };
           localDate = wallTime(instant, localZone).date;
         }
         await api(kind, savedFields);
         input.value = '';
         if (kind === 'event') {
-          const [year, selectedMonth] = localDate.split('-').map(Number);
-          month = new Date(year, selectedMonth - 1, 1);
+          const [year, selectedMonth, selectedDay] = localDate.split('-').map(Number);
+          month = new Date(year, selectedMonth - 1, selectedDay, 12);
           eventDialog.close();
         }
         await refresh();
@@ -342,10 +344,21 @@ details.addEventListener('cancel', event => {
 });
 
 find('team-event-cancel').onclick = () => eventDialog.close();
-find('team-today').onclick = () => { month = new Date(); renderCalendar(); };
+const viewButton = find('team-view');
+const monthArrows = [find('team-prev'), find('team-next')];
+viewButton.onclick = () => {
+  weekView = !weekView;
+  const today = new Date();
+  if (weekView && formatMonth.format(month) === formatMonth.format(today)) month = today;
+  viewButton.textContent = weekView ? 'Month' : 'Week';
+  viewButton.setAttribute('aria-pressed', String(weekView));
+  monthArrows[0].setAttribute('aria-label', weekView ? 'Previous week' : 'Previous month');
+  monthArrows[1].setAttribute('aria-label', weekView ? 'Next week' : 'Next month');
+  renderCalendar();
+};
 for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
   find(id).onclick = () => {
-    month = new Date(month.getFullYear(), month.getMonth() + delta, 1);
+    month = weekView ? addDays(month, delta * 7) : new Date(month.getFullYear(), month.getMonth() + delta, 1);
     renderCalendar();
   };
 }
