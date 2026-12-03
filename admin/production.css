@@ -120,7 +120,6 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
 .team-task-delete:hover { border-color: currentColor; }
 .month-toolbar > div { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .team-timezone { font-size: 11px; font-weight: 700; color: var(--muted); margin-right: 4px; }
-.month-days { grid-auto-rows: minmax(min-content, 1fr); overflow-y: auto; }
 .month-days button { overflow: visible; align-content: start; }
 .team-event-chip { white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.3; margin-top: 3px; }
 
@@ -153,3 +152,9 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
 #team-local-clock { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 #team-event-zone { max-width: 100%; padding: 8px; border: 1px solid var(--edge); background: var(--base); color: var(--ink); font: inherit; }
 #team-event-error { margin: 0; color: var(--ink); font-size: 13px; }
+.month-days .team-calendar-day { overflow-y: auto; scrollbar-width: thin; }
+.team-time-picker { border: 0; padding: 0; margin: 0; min-width: 0; }
+.team-time-picker legend { padding: 0; margin-bottom: 6px; }
+.team-time-picker > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.team-time-picker select { min-width: 0; padding: 7px; border: 1px solid var(--edge); border-radius: 6px; background: var(--base); color: var(--ink); font: inherit; }
+

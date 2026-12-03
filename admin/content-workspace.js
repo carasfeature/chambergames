@@ -280,7 +280,16 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
   });
 }
 addEntry('team-task-form', 'team-task', 'task');
-addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: find('team-event-day').value, time: find('team-event-time').value }));
+const hourInput = find('team-event-hour');
+const minuteInput = find('team-event-minute');
+const periodInput = find('team-event-period');
+for (let hour = 1; hour <= 12; hour++) hourInput.add(new Option(String(hour)));
+for (let minute = 0; minute < 60; minute++) minuteInput.add(new Option(String(minute).padStart(2, '0')));
+function eventTime24(hour, minute, period) {
+  const hours = Number(hour) % 12 + (period === 'PM' ? 12 : 0);
+  return String(hours).padStart(2, '0') + ':' + minute;
+}
+addEntry('team-event-form', 'team-event-title', 'event', () => ({ date: find('team-event-day').value, time: eventTime24(hourInput.value, minuteInput.value, periodInput.value) }));
 const details = find('team-event-details');
 const detailsClose = find('team-details-close');
 const deleteEvent = find('team-event-delete');
