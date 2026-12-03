@@ -147,3 +147,9 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
 #team-delete-status:empty { display: none; }
 .danger-button { color: #ff9696; }
 :root.light .danger-button { color: #a42636; }
+
+.team-month-heading { min-width: 0; padding: 8px 0 8px 12px; }
+.team-month-heading h3 { padding: 0; }
+#team-local-clock { color: var(--muted); font-size: 11px; display: block; }
+#team-event-zone { max-width: 100%; padding: 8px; border: 1px solid var(--edge); background: var(--base); color: var(--ink); font: inherit; }
+#team-event-error { margin: 0; color: var(--ink); font-size: 13px; }

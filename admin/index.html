@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="access.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Production Team</title><link rel="stylesheet" href="production.css?v=event-delete"></head><body><header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="access.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Production Team</title><link rel="stylesheet" href="production.css?v=local-time"></head><body><header>
 <div class="time-panel"><small>TIME RIGHT NOW</small><div class="clocks">
 <div><small>C&amp;A</small><strong data-zone="Australia/Brisbane">—</strong></div>
 <div><small>Car0lyke</small><strong data-zone="Europe/Warsaw">—</strong></div>
@@ -13,9 +13,8 @@
   <div class="content-grid native-workspace">
     <section class="content-panel native-calendar" aria-labelledby="team-month">
       <div class="month-toolbar">
-        <h3 id="team-month"></h3>
+        <div class="team-month-heading"><span id="team-local-clock"></span><h3 id="team-month"></h3></div>
         <div>
-          <span class="team-timezone">TIME IN PST</span>
           <button type="button" id="team-today">Today</button>
           <button type="button" id="team-prev" aria-label="Previous month">←</button>
           <button type="button" id="team-next" aria-label="Next month">→</button>
@@ -52,8 +51,11 @@
       <input id="team-event-title" maxlength="160" required>
       <label for="team-event-day">Date</label>
       <input id="team-event-day" type="date" required>
-      <label for="team-event-time">Time (PST)</label>
+      <label for="team-event-time">Time</label>
       <input id="team-event-time" type="time" required>
+      <label for="team-event-zone">Time zone</label>
+      <select id="team-event-zone"></select>
+      <p id="team-event-error" role="status" hidden></p>
       <div class="event-actions"><button id="team-event-cancel" type="button">Cancel</button><button type="submit">Add event</button></div>
     </form>
   </dialog>
@@ -69,4 +71,4 @@
     </div>
   </dialog>
 </section><section id="technical" hidden><div class="grid"><a class="tile" href="#technical-calendar"><strong>Calendar</strong><span class="arrow" aria-hidden="true">→</span></a><a class="tile" href="#technical-tasks"><strong>Tasks</strong><span class="arrow" aria-hidden="true">→</span></a></div></section><section id="stream" hidden><div class="grid"><a class="tile " href="#wheel"><span class="arrow" aria-hidden="true">→</span><div><strong>Naughty or Naughtier</strong></div></a></div></section><section id="controls" hidden><div class="grid"><a class="tile " href="#games"><span class="arrow" aria-hidden="true">→</span><div><strong>Games</strong></div></a><a class="tile " href="#tournaments"><span class="arrow" aria-hidden="true">→</span><div><strong>Tournaments</strong></div></a><a class="tile " href="#settings"><span class="arrow" aria-hidden="true">→</span><div><strong>Website Settings</strong></div></a></div></section><section id="games" hidden><div class="grid"><a class="tile " href="#caption"><span class="arrow" aria-hidden="true">→</span><div><strong>Caption This v2</strong></div></a></div></section><section id="wheel" hidden><iframe title="Naughty or Naughtier" data-src="stream-wheel.html"></iframe></section><section id="caption" hidden><iframe title="Caption This v2" data-src="caption.html"></iframe></section><section id="tournaments" hidden><iframe title="Tournaments" data-src="tournaments.html"></iframe></section><section id="settings" class="settings" hidden><form class="card" id="settings-form"><div class="eyebrow">HOMEPAGE COUNTDOWN</div><h2>Next games release</h2><p>Set the release date and time, or keep the countdown as TBA.</p><label for="release-date">Release date & time</label><input id="release-date" type="datetime-local"><label><input type="checkbox" id="release-tba"> Date to be announced</label><p id="timezone" class="notice"></p><button type="submit">Save settings locally</button><p id="settings-status" role="status" class="notice"></p></form></section>
-<section id="technical-calendar" hidden><iframe title="Calendar" data-src="calendar.html?view=calendar&amp;team=technical"></iframe></section><section id="technical-tasks" hidden><iframe title="Tasks" data-src="calendar.html?view=tasks&amp;team=technical"></iframe></section></main><footer><div data-session></div></footer><script src="local-db.js"></script><script src="dashboard.js?v=content-grid"></script><script type="module" src="content-workspace.js?v=pst"></script></body></html>
+<section id="technical-calendar" hidden><iframe title="Calendar" data-src="calendar.html?view=calendar&amp;team=technical"></iframe></section><section id="technical-tasks" hidden><iframe title="Tasks" data-src="calendar.html?view=tasks&amp;team=technical"></iframe></section></main><footer><div data-session></div></footer><script src="local-db.js"></script><script src="dashboard.js?v=content-grid"></script><script type="module" src="content-workspace.js?v=local-time"></script></body></html>

@@ -86,16 +86,53 @@ function renderChecklist() {
 }
 
 const formatMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
-// Timed events are stored in fixed EST and shown in fixed PST.
-function shiftEventTime(date, time, hours) {
-  const shifted = new Date(Date.parse(date + 'T' + time + ':00Z') + hours * 3600000).toISOString();
-  return { date: shifted.slice(0, 10), time: shifted.slice(11, 16) };
+const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const zoneName = zone => zone.split('/').at(-1).replaceAll('_', ' ');
+const zoneSelect = find('team-event-zone');
+const eventError = find('team-event-error');
+const zones = Intl.supportedValuesOf?.('timeZone') || [];
+zoneSelect.add(new Option(zoneName(localZone) + ' (your time)', localZone));
+for (const zone of new Set(['UTC', 'America/Los_Angeles', 'America/New_York', 'Australia/Brisbane', 'Europe/Warsaw', 'Asia/Dubai', ...zones])) {
+  if (zone !== localZone) zoneSelect.add(new Option(zone.replaceAll('_', ' '), zone));
 }
-const pstToday = () => {
-  const pst = new Date(Date.now() - 8 * 3600000);
-  return new Date(pst.getUTCFullYear(), pst.getUTCMonth(), pst.getUTCDate(), 12);
-};
-month = pstToday();
+
+const clockFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', timeZone: localZone });
+function updateLocalClock() {
+  find('team-local-clock').textContent = zoneName(localZone) + ' · ' + clockFormat.format(new Date());
+}
+updateLocalClock();
+setInterval(updateLocalClock, 1000);
+
+function wallTime(instant, zone) {
+  const format = new Intl.DateTimeFormat('en-GB', {
+    timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  const parts = Object.fromEntries(format.formatToParts(instant).map(({ type, value }) => [type, value]));
+  return { date: [parts.year, parts.month, parts.day].join('-'), time: parts.hour + ':' + parts.minute };
+}
+function eventInstant(date, time, zone) {
+  const wall = Date.parse(date + 'T' + time + ':00Z');
+  const offsets = new Set([-1, 0, 1].map(day => {
+    const sample = wall + day * 86400000;
+    const displayed = wallTime(sample, zone);
+    return Date.parse(displayed.date + 'T' + displayed.time + ':00Z') - sample;
+  }));
+  const matches = [...offsets].map(offset => wall - offset).filter(instant => {
+    const displayed = wallTime(instant, zone);
+    return displayed.date === date && displayed.time === time;
+  });
+  if (!matches.length) throw Error('That time does not exist in this time zone. Choose another time.');
+  if (matches.length > 1) throw Error('That time occurs twice when clocks change. Choose another time or use UTC.');
+  return matches[0];
+}
+
+// Existing records store timed events as fixed EST wall time.
+function calendarEvent(event) {
+  if (!event.time) return event;
+  const instant = Date.parse(event.date + 'T' + event.time + ':00-05:00');
+  return { ...event, ...wallTime(instant, localZone) };
+}
 const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
@@ -103,8 +140,8 @@ const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
 function renderCalendar() {
   const events = Object.entries(entries)
     .filter(([key]) => key.startsWith('event:'))
-    .map(([key, event]) => [key, event.time ? { ...event, ...shiftEventTime(event.date, event.time, -3) } : event]);
-  const today = dayKey(pstToday());
+    .map(([key, event]) => [key, calendarEvent(event)]);
+  const today = dayKey(new Date());
   const title = formatMonth.format(month);
   const signature = JSON.stringify([title, today, events]);
   if (signature === lastCalendar) return;
@@ -147,6 +184,8 @@ function renderCalendar() {
       find('team-event-date').textContent = dateLabel;
       find('team-event-form').reset();
       find('team-event-day').value = key;
+      zoneSelect.value = localZone;
+      eventError.hidden = true;
       eventDialog.showModal();
       find('team-event-title').focus();
     });
@@ -214,17 +253,26 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
     const fields = { id: crypto.randomUUID(), text, ...extra() };
     sequence(async () => {
       try {
-        const savedFields = kind === 'event'
-          ? { ...fields, ...shiftEventTime(fields.date, fields.time, 3) }
-          : fields;
+        let savedFields = fields;
+        let localDate;
+        if (kind === 'event') {
+          eventError.hidden = true;
+          const instant = eventInstant(fields.date, fields.time, zoneSelect.value);
+          savedFields = { ...fields, ...wallTime(instant, 'Etc/GMT+5') };
+          localDate = wallTime(instant, localZone).date;
+        }
         await api(kind, savedFields);
         input.value = '';
         if (kind === 'event') {
-          const [year, selectedMonth] = fields.date.split('-').map(Number);
+          const [year, selectedMonth] = localDate.split('-').map(Number);
           month = new Date(year, selectedMonth - 1, 1);
           eventDialog.close();
         }
         await refresh();
+      } catch (error) {
+        if (kind !== 'event' || !eventDialog.open) throw error;
+        eventError.textContent = error.message;
+        eventError.hidden = false;
       } finally {
         submit.disabled = false;
       }
@@ -244,7 +292,7 @@ let selectedEvent;
 function openEventDetails(id, event, dateLabel, timeLabel) {
   selectedEvent = id;
   find('team-details-title').textContent = event.text;
-  find('team-details-date').textContent = dateLabel + (timeLabel ? ' · ' + timeLabel.replace(/ · $/, ' PST') : '');
+  find('team-details-date').textContent = dateLabel + (timeLabel ? ' · ' + timeLabel.replace(/ · $/, ' · ' + zoneName(localZone)) : '');
   confirmation.textContent = 'Delete “' + event.text + '” for everyone?';
   confirmation.hidden = true;
   deleteStatus.textContent = '';
@@ -285,7 +333,7 @@ details.addEventListener('cancel', event => {
 });
 
 find('team-event-cancel').onclick = () => eventDialog.close();
-find('team-today').onclick = () => { month = pstToday(); renderCalendar(); };
+find('team-today').onclick = () => { month = new Date(); renderCalendar(); };
 for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
   find(id).onclick = () => {
     month = new Date(month.getFullYear(), month.getMonth() + delta, 1);
