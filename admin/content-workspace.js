@@ -139,6 +139,35 @@ const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
 
+function hourLabel(hour) {
+  return (hour % 12 || 12) + (hour < 12 ? ' AM' : ' PM');
+}
+function minuteOfDay(time) {
+  const [hour, minute] = time.split(':').map(Number);
+  return hour * 60 + minute;
+}
+function placeWeekEvents(events) {
+  let group = [];
+  let laneEnds = [];
+  function finishGroup() {
+    for (const { chip, minute, lane } of group) {
+      chip.style.setProperty('--start-hour', minute / 60);
+      chip.style.setProperty('--lane', lane);
+      chip.style.setProperty('--lane-count', laneEnds.length);
+    }
+    group = [];
+    laneEnds = [];
+  }
+  for (const { chip, minute } of events) {
+    if (laneEnds.length && laneEnds.every(end => end <= minute)) finishGroup();
+    const available = laneEnds.findIndex(end => end <= minute);
+    const lane = available < 0 ? laneEnds.length : available;
+    laneEnds[lane] = minute + 60;
+    group.push({ chip, minute, lane });
+  }
+  finishGroup();
+}
+
 function renderCalendar() {
   const events = Object.entries(entries)
     .filter(([key]) => key.startsWith('event:'))
@@ -149,6 +178,10 @@ function renderCalendar() {
   const signature = JSON.stringify([weekView, title, today, events]);
   if (signature === lastCalendar) return;
   lastCalendar = signature;
+  const grid = find('team-days');
+  const enteringWeek = weekView && !grid.classList.contains('weekly-days');
+  const previousScroll = grid.scrollTop;
+  grid.classList.toggle('weekly-days', weekView);
   find('team-month').textContent = title;
   const year = month.getFullYear();
   const index = month.getMonth();
@@ -169,7 +202,12 @@ function renderCalendar() {
     number.className = 'team-day-number';
     number.setAttribute('aria-label', dateLabel + ', add event');
     number.textContent = date.getDate();
-    cell.append(number);
+    const dayHead = document.createElement('div');
+    dayHead.className = 'week-day-head';
+    (weekView ? dayHead : cell).append(number);
+    const timeline = document.createElement('div');
+    timeline.className = 'week-timeline';
+    const timedChips = [];
     for (const [eventKey, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '').localeCompare(b.time || ''))) {
       const chip = document.createElement('button');
       chip.type = 'button';
@@ -181,7 +219,17 @@ function renderCalendar() {
         click.stopPropagation();
         openEventDetails(eventKey.slice(6), event, dateLabel, time);
       });
-      cell.append(chip);
+      if (weekView && event.time) {
+        chip.classList.add('week-event');
+        timeline.append(chip);
+        timedChips.push({ chip, minute: minuteOfDay(event.time) });
+      } else {
+        (weekView ? dayHead : cell).append(chip);
+      }
+    }
+    if (weekView) {
+      placeWeekEvents(timedChips);
+      cell.append(dayHead, timeline);
     }
     cell.addEventListener('click', () => {
       find('team-event-date').textContent = dateLabel;
@@ -193,7 +241,28 @@ function renderCalendar() {
     });
     return cell;
   });
-  find('team-days').replaceChildren(...cells);
+  if (weekView) {
+    const hours = document.createElement('div');
+    hours.className = 'week-hours';
+    hours.setAttribute('aria-hidden', 'true');
+    for (let hour = 0; hour < 24; hour++) {
+      const label = document.createElement('span');
+      label.textContent = hourLabel(hour);
+      hours.append(label);
+    }
+    grid.replaceChildren(hours, ...cells);
+    if (enteringWeek) {
+      const earliest = events
+        .filter(([, event]) => event.time && event.date >= dayKey(monday) && event.date <= dayKey(addDays(monday, 6)))
+        .reduce((first, [, event]) => Math.min(first, minuteOfDay(event.time)), 8 * 60);
+      grid.scrollTop = Math.floor(earliest / 60) * hours.firstElementChild.offsetHeight;
+    } else {
+      grid.scrollTop = previousScroll;
+    }
+  } else {
+    grid.replaceChildren(...cells);
+    grid.scrollTop = 0;
+  }
 }
 
 async function refresh() {
@@ -285,7 +354,7 @@ addEntry('team-task-form', 'team-task', 'task');
 const hourInput = find('team-event-hour');
 const minuteInput = find('team-event-minute');
 const periodInput = find('team-event-period');
-for (let hour = 1; hour <= 12; hour++) hourInput.add(new Option(String(hour)));
+for (let hour = 1; hour <= 12; hour++) hourInput.add(new Option(String(hour).padStart(2, '0')));
 for (let minute = 0; minute < 60; minute++) minuteInput.add(new Option(String(minute).padStart(2, '0')));
 function eventTime24(hour, minute, period) {
   const hours = Number(hour) % 12 + (period === 'PM' ? 12 : 0);
