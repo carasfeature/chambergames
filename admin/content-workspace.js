@@ -361,8 +361,14 @@ function eventTime24(hour, minute, period) {
   return String(hours).padStart(2, '0') + ':' + minute;
 }
 const lengthInput = find('team-event-length');
-const lengthLabel = hours => hours + (hours === 1 ? ' hour' : ' hours');
-for (let hours = 1; hours <= 24; hours++) lengthInput.add(new Option(lengthLabel(hours), String(hours)));
+function lengthLabel(hours) {
+  if (hours === 24) return '1 day';
+  if (hours === 48 || hours === 72) return hours / 24 + ' days';
+  return hours + (hours === 1 ? ' hour' : ' hours');
+}
+for (const hours of [1, 2, 3, 4, 5, 6, 24, 48, 72]) {
+  lengthInput.add(new Option(lengthLabel(hours), String(hours)));
+}
 addEntry('team-event-form', 'team-event-title', 'event', () => ({
   date: find('team-event-day').value,
   time: eventTime24(hourInput.value, minuteInput.value, periodInput.value),
