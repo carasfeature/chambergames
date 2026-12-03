@@ -86,19 +86,25 @@ function renderChecklist() {
 }
 
 const formatMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
-// The workspace uses fixed EST (UTC−5) for scheduling.
-const estToday = () => {
-  const est = new Date(Date.now() - 5 * 3600000);
-  return new Date(est.getUTCFullYear(), est.getUTCMonth(), est.getUTCDate(), 12);
+// Timed events are stored in fixed EST and shown in fixed PST.
+function shiftEventTime(date, time, hours) {
+  const shifted = new Date(Date.parse(date + 'T' + time + ':00Z') + hours * 3600000).toISOString();
+  return { date: shifted.slice(0, 10), time: shifted.slice(11, 16) };
+}
+const pstToday = () => {
+  const pst = new Date(Date.now() - 8 * 3600000);
+  return new Date(pst.getUTCFullYear(), pst.getUTCMonth(), pst.getUTCDate(), 12);
 };
-month = estToday();
+month = pstToday();
 const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
 
 function renderCalendar() {
-  const events = Object.entries(entries).filter(([key]) => key.startsWith('event:'));
-  const today = dayKey(estToday());
+  const events = Object.entries(entries)
+    .filter(([key]) => key.startsWith('event:'))
+    .map(([key, event]) => [key, event.time ? { ...event, ...shiftEventTime(event.date, event.time, -3) } : event]);
+  const today = dayKey(pstToday());
   const title = formatMonth.format(month);
   const signature = JSON.stringify([title, today, events]);
   if (signature === lastCalendar) return;
@@ -208,7 +214,10 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
     const fields = { id: crypto.randomUUID(), text, ...extra() };
     sequence(async () => {
       try {
-        await api(kind, fields);
+        const savedFields = kind === 'event'
+          ? { ...fields, ...shiftEventTime(fields.date, fields.time, 3) }
+          : fields;
+        await api(kind, savedFields);
         input.value = '';
         if (kind === 'event') {
           const [year, selectedMonth] = fields.date.split('-').map(Number);
@@ -235,7 +244,7 @@ let selectedEvent;
 function openEventDetails(id, event, dateLabel, timeLabel) {
   selectedEvent = id;
   find('team-details-title').textContent = event.text;
-  find('team-details-date').textContent = dateLabel + (timeLabel ? ' · ' + timeLabel.replace(/ · $/, ' EST') : '');
+  find('team-details-date').textContent = dateLabel + (timeLabel ? ' · ' + timeLabel.replace(/ · $/, ' PST') : '');
   confirmation.textContent = 'Delete “' + event.text + '” for everyone?';
   confirmation.hidden = true;
   deleteStatus.textContent = '';
@@ -276,7 +285,7 @@ details.addEventListener('cancel', event => {
 });
 
 find('team-event-cancel').onclick = () => eventDialog.close();
-find('team-today').onclick = () => { month = estToday(); renderCalendar(); };
+find('team-today').onclick = () => { month = pstToday(); renderCalendar(); };
 for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
   find(id).onclick = () => {
     month = new Date(month.getFullYear(), month.getMonth() + delta, 1);
