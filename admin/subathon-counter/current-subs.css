@@ -42,3 +42,6 @@ h2 { font-size: 19px; margin: 0 0 14px; }
 #confirmed-total { width: 10ch; }
 #drop-feedback:empty { display: none; }
 @media (max-width: 640px) { .counter-columns { grid-template-columns: 1fr; } }
+#live-stream-subs { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 10px 0 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #e76672; }
+

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Stream Subscriptions Counter · Admin</title><link rel="stylesheet" href="current-subs.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Stream Subscriptions Counter · Admin</title><link rel="stylesheet" href="current-subs.css?v=live-stream">
 </head>
 <body>
 <main>
@@ -11,7 +11,7 @@
   </nav>
   <header class="counter-heading">
     <h1>Stream Subscriptions Counter</h1>
-    <section class="active-subs" aria-label="Total active channel subscriptions"><p class="label" id="active-total-label">ESTIMATED ACTIVE CHANNEL SUBS</p><div id="active-total" aria-live="polite">—</div><p id="active-status" role="status">Checking channel total…</p><button id="connect-active-subs" hidden>Connect channel total</button></section>
+    <section class="active-subs" aria-label="Total active channel subscriptions"><p class="label" id="active-total-label">ESTIMATED ACTIVE CHANNEL SUBS</p><div id="active-total" aria-live="polite">—</div><p id="live-stream-subs" hidden><span class="live-dot" aria-hidden="true"></span><span id="live-stream-subs-text"></span></p><p id="active-status" role="status">Checking channel total…</p><button id="connect-active-subs" hidden>Connect channel total</button></section>
   </header>
   <div class="counter-columns">
     <section id="drops-panel">
@@ -41,6 +41,6 @@
     <p id="drop-feedback" role="status"></p>
   </section>
 </main>
-<script type="module" src="counter.js?v=last-30"></script>
+<script type="module" src="counter.js?v=live-stream"></script>
 </body>
 </html>
