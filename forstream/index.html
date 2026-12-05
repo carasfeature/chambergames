@@ -162,10 +162,11 @@ function positionWheel(angle){
  rotor.setAttribute('transform','rotate('+angle+' 300 300)');
  wheelLabels.forEach(label=>label.setAttribute('transform','rotate('+(-angle)+')'));
 }
-function animateWheel(from,to,duration){
+function animateWheel(from,to,duration,isCurrent){
  return new Promise(resolve=>{
   let start;
   function frame(now){
+   if (!isCurrent()) return resolve();
    if(start===undefined)start=now;
    const t=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-t,4);
    positionWheel(from+(to-from)*eased);
@@ -194,19 +195,37 @@ const wheelAudio=(()=>{
  return {start:()=>play(spinning),finish:()=>stop(spinning),result:()=>play(reveal),stopAll};
 })();
 
-const wheelChannel = typeof BroadcastChannel === 'function'
- ? new BroadcastChannel('chamber-stream-wheel')
- : null;
+const wheelEndpoint = 'https://chamber-production-counter.swer538.chatgpt.site/api/counter';
+const wheelRequest = async (action, fields = {}, token) => {
+ const response = await fetch(wheelEndpoint, {
+  method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(6000),
+  headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+  body: JSON.stringify({ action, ...fields })
+ });
+ const data = await response.json();
+ if (!response.ok) throw Error(data.error || 'Wheel connection failed.');
+ return data;
+};
 const spinDuration = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 5500;
-async function runSpin(selected, duration) {
- if(busy)return;busy=true;spin.disabled=true;spin.setAttribute('aria-label','Spinning…');rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
+let spinVersion = 0;
+async function runSpin(selected, duration, remote = false) {
+ if(busy && !remote)return;
+ const version = ++spinVersion;
+ const isCurrent = () => version === spinVersion;
+ if (remote) {
+  wheelAudio.stopAll();
+  if (result.open) result.close();
+ }
+ busy=true;spin.disabled=true;spin.setAttribute('aria-label','Spinning…');rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
  const target = (360 - selected * step) % 360;
  const delta=(target-rotation%360+360)%360,finish=rotation+360*6+delta;
  if(duration>150)wheelAudio.start();
- await animateWheel(rotation,finish,duration);
+ await animateWheel(rotation,finish,duration,isCurrent);
+ if (!isCurrent()) return;
  wheelAudio.finish();
  rotation=finish%360;positionWheel(rotation);
  await new Promise(resolve=>setTimeout(resolve,2000));
+ if (!isCurrent()) return;
  busy=false;rotor.classList.remove('spinning');wheelPage.classList.remove('is-spinning');spin.disabled=false;spin.setAttribute('aria-label','Spin the wheel');
  describe(selected);
  document.getElementById('result-title').textContent=challenges[selected].name;
@@ -215,14 +234,41 @@ async function runSpin(selected, duration) {
  result.showModal();
  wheelAudio.result();
 }
+let pendingRemote = null;
+let lastRemoteId;
+let pollingRemote = false;
 spin.addEventListener('click', () => {
- void runSpin(randomIndex(challenges.length), spinDuration());
+ if (!pendingRemote) void runSpin(randomIndex(challenges.length), spinDuration());
 });
-wheelChannel?.addEventListener('message', ({ data }) => {
- if (location.hash !== '#wheel' || ![150, 5500].includes(data?.duration)) return;
- const selected = challenges.findIndex(({ name }) => name === data.challenge);
- if (selected >= 0) void runSpin(selected, Math.min(data.duration, spinDuration()));
-});
+async function followAdminWheel() {
+ if (pollingRemote || location.hash !== '#wheel') return;
+ pollingRemote = true;
+ try {
+  const started = performance.now();
+  const { spin: command, now } = await wheelRequest('wheel-current');
+  if (location.hash !== '#wheel' || !command || command.id === lastRemoteId) return;
+  const selected = challenges.findIndex(({ name }) => name === command.challenge);
+  if (selected < 0) return;
+  lastRemoteId = command.id;
+  const elapsed = (performance.now() - started) / 2;
+  const delay = command.startsAt - now - elapsed;
+  pendingRemote = command.id;
+  setTimeout(() => {
+   if (pendingRemote !== command.id) return;
+   pendingRemote = null;
+   if (location.hash !== '#wheel') return;
+   const duration = Math.max(150, Math.min(spinDuration(), 5500 + Math.min(delay, 0)));
+   void runSpin(selected, duration, true);
+  }, Math.max(0, delay));
+ } catch {
+  // A transient connection failure is retried while the wheel is open.
+ } finally {
+  pollingRemote = false;
+ }
+}
+addEventListener('hashchange', followAdminWheel);
+setInterval(followAdminWheel, 1200);
+void followAdminWheel();
 document.querySelectorAll('.coin-game').forEach(widget=>{
  const coin=widget.querySelector('.coin'),button=widget.querySelector('.coin-button'),status=widget.querySelector('.coin-result');
  button.addEventListener('click',()=>{

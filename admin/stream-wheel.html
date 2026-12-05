@@ -193,9 +193,17 @@ const wheelAudio=(()=>{
  return {start:()=>play(spinning),finish:()=>stop(spinning),result:()=>play(reveal),stopAll};
 })();
 
-const wheelChannel = typeof BroadcastChannel === 'function'
- ? new BroadcastChannel('chamber-stream-wheel')
- : null;
+const wheelEndpoint = 'https://chamber-production-counter.swer538.chatgpt.site/api/counter';
+const wheelRequest = async (action, fields = {}, token) => {
+ const response = await fetch(wheelEndpoint, {
+  method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(6000),
+  headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+  body: JSON.stringify({ action, ...fields })
+ });
+ const data = await response.json();
+ if (!response.ok) throw Error(data.error || 'Wheel connection failed.');
+ return data;
+};
 const spinDuration = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 5500;
 async function runSpin(selected, duration) {
  if(busy)return;busy=true;spin.disabled=true;spin.textContent='SPINNING…';rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
@@ -214,13 +222,32 @@ async function runSpin(selected, duration) {
  result.showModal();
  wheelAudio.result();
 }
-spin.addEventListener('click', () => {
- if (busy) return;
+spin.addEventListener('click', async () => {
+ if (busy || spin.disabled) return;
  const configured = challenges.findIndex(({ name }) => name === spinResult.value);
  const selected = configured < 0 ? randomIndex(challenges.length) : configured;
- const duration = spinDuration();
- wheelChannel?.postMessage({ challenge: challenges[selected].name, duration });
- void runSpin(selected, duration);
+ const status = document.getElementById('wheel-status');
+ const token = sessionStorage.getItem('chamber-admin-token');
+ if (!token) {
+  status.textContent = 'Sign in again to sync the wheel.';
+  return;
+ }
+ spin.disabled = true;
+ spinResult.disabled = true;
+ status.textContent = 'Syncing the spin…';
+ try {
+  const started = performance.now();
+  const { spin: command, now } = await wheelRequest('wheel-spin', { challenge: challenges[selected].name }, token);
+  const elapsed = (performance.now() - started) / 2;
+  await new Promise(resolve => setTimeout(resolve, Math.max(0, command.startsAt - now - elapsed)));
+  status.textContent = 'Spin synced to For Stream.';
+  await runSpin(selected, spinDuration());
+ } catch (error) {
+  status.textContent = error.message;
+ } finally {
+  spin.disabled = false;
+  spinResult.disabled = false;
+ }
 });
 document.querySelectorAll('.coin-game').forEach(widget=>{
  const coin=widget.querySelector('.coin'),button=widget.querySelector('.coin-button'),status=widget.querySelector('.coin-result');
