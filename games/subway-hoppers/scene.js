@@ -1,13 +1,13 @@
-import {skinById} from './skins.mjs?v=free-skins-1';
+import {skinById} from './skins.mjs?v=christmas-skins-1';
 import * as T from './vendor/three.module.js';
 import {createAmbience} from './ambience.js?v=christmas-music-1';
 import {bindSwipes} from './touch.mjs?v=mobile-save-hotfix-20261027';
 import {createMobilePlay} from './mobile-play.mjs?v=mobile-save-hotfix-20261027';
 const {currentPlayer,submitRun}=await import(['localhost','127.0.0.1','[::1]'].includes(location.hostname)?'./preview-scores.mjs':'./leaderboard.mjs?v=leaderboard-live-20261027');
-import {createFreeStore} from './free-store.js?v=session-skins-1';
+import {createFreeStore} from './free-store.js?v=christmas-skins-1';
 import {createGraphics,mobileGraphicsMode,createGraphicsToggle} from './graphics.js?v=mobile-save-hotfix-20261027';
 import {batchStaticBoxes} from './scenery-batch.js';
-import {loadCharacter} from './character.js?v=mobile-save-hotfix-20261027';
+import {loadCharacter} from './character.js?v=christmas-skins-1';
 import {setupPowers} from './powers.js?v=mobile-save-hotfix-20261027';
 import {decorateTunnel,drawChristmasPoster} from './tunnel-christmas.js?v=christmas-snow-8';
 import {Run} from './physics.mjs?v=mobile-save-hotfix-20261027';

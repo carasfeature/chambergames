@@ -1,4 +1,4 @@
-import {SKINS,skinById} from './skins.mjs?v=free-skins-1';
+import {SKINS,skinById} from './skins.mjs?v=christmas-skins-1';
 import {createSkinPreview} from './skin-preview.js?v=mobile-save-hotfix-20261027';
 import {shopIcon} from './shop-icons.js?v=mobile-save-hotfix-20261027';
 export function createFreeStore(run,{resume,onEquip}){
@@ -6,13 +6,16 @@ export function createFreeStore(run,{resume,onEquip}){
  const preview=createSkinPreview();document.documentElement.classList.add('store-ui');
  const open=document.createElement('button');open.className='store-open';open.type='button';open.textContent='Skins Store';document.querySelector('.game-controls').before(open);
  const dialog=document.createElement('dialog');dialog.className='gem-store';dialog.setAttribute('aria-labelledby','shop-title');
- dialog.innerHTML='<p class="store-announcement"></p><div class="shop-sticky"><div class="shop-heading"><div><p class="eyebrow">Thanks to britt_banana for edits! &lt;3</p><h2 id="shop-title">Skins Store</h2></div><form method="dialog"><button class="store-close" aria-label="Close store">×</button></form></div></div><div class="shop-content"></div><p class="shop-notice" role="status"></p><div class="shop-bottom"><button type="button" class="shop-done">Back to game →</button></div>';
- dialog.querySelector('.store-announcement').textContent='THINGS HAPPEN, AND I CANNOT LONGER HAVE THE STORE UP. ALL THE SKINS ADDED FROM NOW ON WILL BE FREE FOR ALL.\nSORRY TO EVERYONE <3';
+ dialog.innerHTML='<p class="store-announcement">Thanks to britt_banana for edits! &lt;3</p><div class="shop-sticky"><div class="shop-heading"><div><h2 id="shop-title">Skins Store</h2></div><form method="dialog"><button class="store-close" aria-label="Close store">×</button></form></div></div><section><h3>New Christmas skins</h3><div class="shop-content christmas-skins"></div></section><section><h3>More skins</h3><div class="shop-content other-skins"></div></section><p class="shop-notice" role="status"></p><div class="shop-bottom"><button type="button" class="shop-done">Back to game →</button></div>';
  document.body.append(dialog);dialog.querySelector('.shop-done').onclick=()=>dialog.close();
- const content=dialog.querySelector('.shop-content'),notice=dialog.querySelector('.shop-notice');
+ const christmas=dialog.querySelector('.christmas-skins'),others=dialog.querySelector('.other-skins'),notice=dialog.querySelector('.shop-notice');
  async function equip(id){if(selecting||run.status==='running'||run.status==='paused'||!skinById(id))return false;selecting=true;try{await onEquip(id);equipped=id;render();return true;}finally{selecting=false;}}
  function render(){
-  content.replaceChildren();for(const item of SKINS){
+  christmas.replaceChildren();
+  others.replaceChildren();
+  const featured=['Ebby','SnowmanAmber','ElfChristina'];
+  for(const item of [...featured.map(skinById),...SKINS.filter(skin=>!featured.includes(skin.id))]){
+   const content=featured.includes(item.id)?christmas:others;
    const card=document.createElement('article');card.className='shop-card skin-card';
    const picture=document.createElement('button');picture.type='button';picture.className='skin-picture';picture.setAttribute('aria-label','Preview '+item.name+' avatar');
    const img=document.createElement('img');img.src='assets/'+(item.photo||item.file)+'.png';img.alt=item.name;img.loading='lazy';picture.append(img);picture.onclick=()=>preview(item);card.append(picture);

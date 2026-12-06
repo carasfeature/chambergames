@@ -1,4 +1,4 @@
-import {SKINS} from './skins.mjs?v=mobile-save-hotfix-20261027';
+import {SKINS} from './skins.mjs?v=christmas-skins-1';
 import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {attachBurgerShoes} from './powers.js?v=mobile-save-hotfix-20261027';
