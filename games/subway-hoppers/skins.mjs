@@ -3,6 +3,7 @@ export const SKINS=[
  {id:'amber',name:'Amber',file:'amber-main',price:0,starter:true},
  {id:'ChristinaNovember',name:'Turkey Christina',file:'christina-turkey',photo:'store/turkey',price:0},
  {id:'AmberNovember',name:'Pumpkin Amber',file:'amber-pumpkin',photo:'store/pumpkin',price:0},
+ {id:'Ebby',name:'Ebby',file:'ebby',photo:'store/ebby',price:0},
  {id:'Krispy',name:'Krispy',file:'krispy',photo:'store/krispy',price:0},
  {id:'Eloise',name:'Eloise',file:'eloise',photo:'store/eloise-illustrated',price:0},
  {id:'ChristinaOctober',name:'Halloween Christina',file:'christina-clown',price:0},
