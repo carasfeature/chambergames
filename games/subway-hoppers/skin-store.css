@@ -57,3 +57,23 @@
 }
 
 .store-announcement{margin:0 0 18px;padding:16px;border:1px solid #93434b;border-radius:10px;background:#392829;color:#f0ddc5;font:700 14px/1.6 Arial,sans-serif;white-space:pre-line;}
+
+.gem-store .christmas-heading {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: .55em;
+ margin: 16px 0 8px;
+ padding: .5em .35em;
+ border-block: 2px solid #cba260;
+ background: #204337;
+ color: #fff4dc;
+ font-size: clamp(18px, 4vw, 26px);
+ line-height: 1.15;
+ text-align: center;
+ text-shadow: 1px 2px #782e38;
+}
+.christmas-heading span {
+ color: #f3cb81;
+ font-size: .8em;
+}
