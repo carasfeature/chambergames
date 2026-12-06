@@ -85,15 +85,6 @@ dialog{background:#FDEDD9;color:#24231e;border:3px solid #24231e;border-radius:1
 <style>
 .wheel-audio-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;min-height:36px;background:#247A50;color:white;border:2px solid #24231e;border-radius:9px;box-shadow:3px 3px 0 #24231e;font:700 13px Quicksand,sans-serif;cursor:pointer;float:right;margin-bottom:10px}.wheel-audio-toggle[aria-pressed="false"]{background:#FDEDD9;color:#24231e}.wheel-audio-toggle svg{width:18px;height:18px}.stream-menu header{clear:both}#wheel-page header{clear:both}
 </style><style>
-.wheel-hub {
- position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
- width:max(44px, 16%); aspect-ratio:1; padding:0; border:0; border-radius:50%;
- background:transparent; color:inherit; cursor:pointer;
-}
-.wheel-hub:hover:not(:disabled), .wheel-hub:focus-visible {
- outline:2px solid #247a50; outline-offset:3px;
-}
-.wheel-hub:disabled { cursor:wait; }
 #hint-description { font-size:17.5px; }
 #result-description { font-size:1.25rem; }
 </style>
@@ -111,8 +102,9 @@ dialog{background:#FDEDD9;color:#24231e;border:3px solid #24231e;border-radius:1
 <circle cx="300" cy="300" r="50" fill="#FDEDD9" stroke="#24231e" stroke-width="2"/>
 <circle cx="300" cy="300" r="43" fill="none" stroke="#247A50"/>
 <g aria-hidden="true"><circle cx="300" cy="300" r="40" fill="#fff7e9" stroke="#24231e" stroke-width="2"/><path transform="rotate(0 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(60 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(120 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(180 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(240 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/><path transform="rotate(300 300 300)" d="M300 300 Q323 287 300 260 A40 40 0 0 1 334.64 280 Q325 306 300 300Z" fill="#C72B42"/></g>
-</svg><button id="spin" class="wheel-hub" type="button" aria-label="Spin the wheel" title="Spin the wheel"></button></div>
+</svg></div>
 <div class="panel"><div class="mascot-row" aria-hidden="true"><img src="/images/christmas/mascot-gift.svg" alt=""><img src="/images/christmas/mascot-snowman-mug.svg" alt=""></div><h2>Spin the Naughty Wheel.</h2><p id="wheel-status"><strong>Luck decides if you get a treat or a naughty punishment.</strong></p><p><strong>Marry Christmas!</strong></p>
+<p id="wheel-sync-status" role="status">Connecting to the stream wheel…</p>
 <div id="hint" aria-live="polite"><strong id="hint-title">Explore your fate</strong><p id="hint-description">Hover over a slice, or tap it, to read the challenge.</p></div>
 </div></section>
 </main>
@@ -140,7 +132,7 @@ const challenges = [
  {"name": "Chat Picks Date Night", "lines": ["Chat Picks", "Date Night"], "description": "Chat chooses the date-night stream from a few options."},
  {"name": "Ice Bucket Challenge", "lines": ["Ice Bucket", "Challenge"], "description": "Both get a bucket of ice water dumped on them during one of the next three streams."}
 ];
-const rotor=document.getElementById('rotor'), spin=document.getElementById('spin'), result=document.getElementById('result');
+const rotor=document.getElementById('rotor'), result=document.getElementById('result');
 const svgNS='http://www.w3.org/2000/svg', step=360/challenges.length;
 let rotation=0, busy=false;
 function point(angle,r=280){const t=angle*Math.PI/180;return [300+r*Math.cos(t),300+r*Math.sin(t)];}
@@ -207,66 +199,73 @@ const wheelRequest = async (action, fields = {}, token) => {
  return data;
 };
 const spinDuration = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 5500;
-let spinVersion = 0;
-async function runSpin(selected, duration, remote = false) {
- if(busy && !remote)return;
- const version = ++spinVersion;
- const isCurrent = () => version === spinVersion;
- if (remote) {
-  wheelAudio.stopAll();
-  if (result.open) result.close();
- }
- busy=true;spin.disabled=true;spin.setAttribute('aria-label','Spinning…');rotor.classList.add('spinning');wheelPage.classList.add('is-spinning');
- const target = (360 - selected * step) % 360;
- const delta=(target-rotation%360+360)%360,finish=rotation+360*6+delta;
- if(duration>150)wheelAudio.start();
- await animateWheel(rotation,finish,duration,isCurrent);
- if (!isCurrent()) return;
- wheelAudio.finish();
- rotation=finish%360;positionWheel(rotation);
- await new Promise(resolve=>setTimeout(resolve,2000));
- if (!isCurrent()) return;
- busy=false;rotor.classList.remove('spinning');wheelPage.classList.remove('is-spinning');spin.disabled=false;spin.setAttribute('aria-label','Spin the wheel');
- describe(selected);
- document.getElementById('result-title').textContent=challenges[selected].name;
- document.getElementById('result-description').textContent=challenges[selected].description;
- document.getElementById('result-coin').hidden=challenges[selected].name!=='The Other Pays';
- result.showModal();
- wheelAudio.result();
-}
-let pendingRemote = null;
+const syncStatus = document.getElementById('wheel-sync-status');
 let lastRemoteId;
 let pollingRemote = false;
-spin.addEventListener('click', () => {
- if (!pendingRemote) void runSpin(randomIndex(challenges.length), spinDuration());
-});
+function showSyncStatus(text) {
+ if (syncStatus.textContent !== text) syncStatus.textContent = text;
+}
+async function runSpin(selected, duration, revealDelay) {
+ wheelAudio.stopAll();
+ if (result.open) result.close();
+ rotor.classList.add('spinning');
+ wheelPage.classList.add('is-spinning');
+ const target = (360 - selected * step) % 360;
+ const finish = rotation + 360 * 6 + (target - rotation % 360 + 360) % 360;
+ if (duration > 150) wheelAudio.start();
+ if (duration > 0) await animateWheel(rotation, finish, duration, () => true);
+ wheelAudio.finish();
+ rotation = target;
+ positionWheel(rotation);
+ await new Promise(resolve => setTimeout(resolve, revealDelay));
+ rotor.classList.remove('spinning');
+ wheelPage.classList.remove('is-spinning');
+ describe(selected);
+ document.getElementById('result-title').textContent = challenges[selected].name;
+ document.getElementById('result-description').textContent = challenges[selected].description;
+ document.getElementById('result-coin').hidden = challenges[selected].name !== 'The Other Pays';
+ if (location.hash === '#wheel') {
+  result.showModal();
+  wheelAudio.result();
+ }
+}
 async function followAdminWheel() {
  if (pollingRemote || location.hash !== '#wheel') return;
  pollingRemote = true;
  try {
   const started = performance.now();
   const { spin: command, now } = await wheelRequest('wheel-current');
-  if (location.hash !== '#wheel' || !command || command.id === lastRemoteId) return;
+  if (location.hash !== '#wheel') return;
+  if (!command) {
+   showSyncStatus('Waiting for Admin to spin.');
+   return;
+  }
+  if (command.id === lastRemoteId) return;
   const selected = challenges.findIndex(({ name }) => name === command.challenge);
-  if (selected < 0) return;
+  if (selected < 0) {
+   showSyncStatus('Wheel entries have changed. Reload this page.');
+   return;
+  }
   lastRemoteId = command.id;
   const elapsed = (performance.now() - started) / 2;
   const delay = command.startsAt - now - elapsed;
-  pendingRemote = command.id;
+  showSyncStatus('Following the Admin spin…');
   setTimeout(() => {
-   if (pendingRemote !== command.id) return;
-   pendingRemote = null;
-   if (location.hash !== '#wheel') return;
-   const duration = Math.max(150, Math.min(spinDuration(), 5500 + Math.min(delay, 0)));
-   void runSpin(selected, duration, true);
+   if (location.hash !== '#wheel' || lastRemoteId !== command.id) return;
+   const remaining = Math.max(0, 5500 + Math.min(delay, 0));
+   const duration = Math.min(remaining, spinDuration());
+   const revealDelay = Math.max(0, remaining + 2000 + Math.min(0, 5500 + delay) - duration);
+   void runSpin(selected, duration, revealDelay);
   }, Math.max(0, delay));
  } catch {
-  // A transient connection failure is retried while the wheel is open.
+  showSyncStatus('Reconnecting to the stream wheel…');
  } finally {
   pollingRemote = false;
  }
 }
 addEventListener('hashchange', followAdminWheel);
+addEventListener('online', followAdminWheel);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) void followAdminWheel(); });
 setInterval(followAdminWheel, 1200);
 void followAdminWheel();
 document.querySelectorAll('.coin-game').forEach(widget=>{
@@ -280,7 +279,7 @@ document.querySelectorAll('.coin-game').forEach(widget=>{
   coin.classList.add('flipping');setTimeout(reveal,900);
  });
 });
-result.addEventListener('close',()=>{wheelAudio.stopAll();spin.focus();});
+result.addEventListener('close',()=>{wheelAudio.stopAll();});
 
 
 const snow=document.getElementById('wheel-snow');
