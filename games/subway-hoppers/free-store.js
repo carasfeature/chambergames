@@ -13,7 +13,7 @@ export function createFreeStore(run,{resume,onEquip}){
  function render(){
   christmas.replaceChildren();
   others.replaceChildren();
-  const featured=['Ebby','SnowmanAmber','ElfChristina'];
+  const featured=['Ebby','SnowmanAmber','ElfChristina','ChristmasLizard'];
   for(const item of [...featured.map(skinById),...SKINS.filter(skin=>!featured.includes(skin.id))]){
    const content=featured.includes(item.id)?christmas:others;
    const card=document.createElement('article');card.className='shop-card skin-card';

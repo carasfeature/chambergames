@@ -13,6 +13,7 @@ export async function loadCharacter(parent,name='christina'){
  for(const clip of gltf.animations){const action=mixer.clipAction(clip);actions[clip.name]=action;if(!['Run','Idle','Flight','ToastSlide'].includes(clip.name)){action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;}}
  let active='',wasGrounded=true,wasLane=0,dodge=0,landing=0,previousStatus='ready';
  function play(name){if(name===active)return;const next=actions[name];if(!next)return;next.reset().fadeIn(.12).play();if(actions[active])actions[active].fadeOut(.12);active=name;}
+ if(actions.DarcyExpression)actions.DarcyExpression.setLoop(T.LoopRepeat,Infinity).play();
  play('Idle');
  const footfalls=[];
  return {model,mixer,feet,footfalls,update(run,dt){

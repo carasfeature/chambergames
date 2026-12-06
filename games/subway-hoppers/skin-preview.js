@@ -12,6 +12,6 @@ export function createSkinPreview(){
  const width=Math.max(200,canvas.clientWidth),height=360;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();camera.position.set(0,1.3,4.8);camera.lookAt(0,1.15,0);
  const gltf=await new GLTFLoader().loadAsync('./assets/'+skin.file+(matchMedia('(pointer:coarse), (max-width:700px)').matches?'.mobile.glb':'.glb')+'?v=mobile-save-hotfix-20261027');
  if(token!==request||!dialog.open){gltf.scene.traverse(o=>{o.geometry?.dispose();if(o.material)[].concat(o.material).forEach(m=>m.dispose());});return;}
- model=gltf.scene;model.rotation.y=0;scene.add(model);mixer=new T.AnimationMixer(model);const idle=gltf.animations.find(a=>a.name==='Idle');if(idle)mixer.clipAction(idle).play();status.textContent='';spinTime=0;last=performance.now();renderer.render(scene,camera);frame=requestAnimationFrame(tick);
+ model=gltf.scene;model.rotation.y=0;scene.add(model);mixer=new T.AnimationMixer(model);const idle=gltf.animations.find(a=>a.name==='Idle');if(idle)mixer.clipAction(idle).play();const expression=gltf.animations.find(a=>a.name==='DarcyExpression');if(expression)mixer.clipAction(expression).play();status.textContent='';spinTime=0;last=performance.now();renderer.render(scene,camera);frame=requestAnimationFrame(tick);
  }catch(e){if(token===request)status.textContent='Avatar could not load. Close and try again.';console.error(e);}};
 }
