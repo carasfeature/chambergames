@@ -1,17 +1,11 @@
 const workspace = document.querySelector('#content');
 const find = id => document.getElementById(id);
-const note = find('team-note');
-const noteStatus = find('team-note-status');
-const retryNote = find('team-note-retry');
 const status = find('team-sync-status');
 const checklist = find('team-checklist');
 const eventDialog = find('team-event');
 let entries = {};
-let noteBase = '';
-let noteTimer;
-let noteConflict = false;
 let month = new Date();
-let weekView = false;
+let weekView = true;
 let lastChecklist;
 let lastCalendar;
 let requests = Promise.resolve();
@@ -81,7 +75,19 @@ function renderChecklist() {
         }
       });
     });
-    row.append(label, remove);
+    const topic = document.createElement('div');
+    topic.className = 'topic-item';
+    topic.append(label);
+    if (typeof task.link === 'string' && /^https?:\/\//i.test(task.link)) {
+      const link = document.createElement('a');
+      link.href = task.link;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Open link ↗';
+      link.setAttribute('aria-label', 'Open link for ' + task.text);
+      topic.append(link);
+    }
+    row.append(topic, remove);
     return row;
   }));
 }
@@ -139,35 +145,6 @@ const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
 
-function hourLabel(hour) {
-  return (hour % 12 || 12) + (hour < 12 ? ' AM' : ' PM');
-}
-function minuteOfDay(time) {
-  const [hour, minute] = time.split(':').map(Number);
-  return hour * 60 + minute;
-}
-function placeWeekEvents(events) {
-  let group = [];
-  let laneEnds = [];
-  function finishGroup() {
-    for (const { chip, minute, lane } of group) {
-      chip.style.setProperty('--start-hour', minute / 60);
-      chip.style.setProperty('--lane', lane);
-      chip.style.setProperty('--lane-count', laneEnds.length);
-    }
-    group = [];
-    laneEnds = [];
-  }
-  for (const { chip, minute } of events) {
-    if (laneEnds.length && laneEnds.every(end => end <= minute)) finishGroup();
-    const available = laneEnds.findIndex(end => end <= minute);
-    const lane = available < 0 ? laneEnds.length : available;
-    laneEnds[lane] = minute + 60;
-    group.push({ chip, minute, lane });
-  }
-  finishGroup();
-}
-
 function renderCalendar() {
   const events = Object.entries(entries)
     .filter(([key]) => key.startsWith('event:'))
@@ -179,9 +156,7 @@ function renderCalendar() {
   if (signature === lastCalendar) return;
   lastCalendar = signature;
   const grid = find('team-days');
-  const enteringWeek = weekView && !grid.classList.contains('weekly-days');
   const previousScroll = grid.scrollTop;
-  grid.classList.toggle('weekly-days', weekView);
   find('team-month').textContent = title;
   const year = month.getFullYear();
   const index = month.getMonth();
@@ -202,13 +177,8 @@ function renderCalendar() {
     number.className = 'team-day-number';
     number.setAttribute('aria-label', dateLabel + ', add event');
     number.textContent = date.getDate();
-    const dayHead = document.createElement('div');
-    dayHead.className = 'week-day-head';
-    (weekView ? dayHead : cell).append(number);
-    const timeline = document.createElement('div');
-    timeline.className = 'week-timeline';
-    const timedChips = [];
-    for (const [eventKey, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '').localeCompare(b.time || ''))) {
+    cell.append(number);
+    for (const [eventKey, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '24:00').localeCompare(b.time || '24:00'))) {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'team-event-chip';
@@ -219,17 +189,7 @@ function renderCalendar() {
         click.stopPropagation();
         openEventDetails(eventKey.slice(6), event, dateLabel, time);
       });
-      if (weekView && event.time) {
-        chip.classList.add('week-event');
-        timeline.append(chip);
-        timedChips.push({ chip, minute: minuteOfDay(event.time) });
-      } else {
-        (weekView ? dayHead : cell).append(chip);
-      }
-    }
-    if (weekView) {
-      placeWeekEvents(timedChips);
-      cell.append(dayHead, timeline);
+      cell.append(chip);
     }
     cell.addEventListener('click', () => {
       find('team-event-date').textContent = dateLabel;
@@ -241,76 +201,70 @@ function renderCalendar() {
     });
     return cell;
   });
-  if (weekView) {
-    const hours = document.createElement('div');
-    hours.className = 'week-hours';
-    hours.setAttribute('aria-hidden', 'true');
-    for (let hour = 0; hour < 24; hour++) {
-      const label = document.createElement('span');
-      label.textContent = hourLabel(hour);
-      hours.append(label);
-    }
-    grid.replaceChildren(hours, ...cells);
-    if (enteringWeek) {
-      const earliest = events
-        .filter(([, event]) => event.time && event.date >= dayKey(monday) && event.date <= dayKey(addDays(monday, 6)))
-        .reduce((first, [, event]) => Math.min(first, minuteOfDay(event.time)), 8 * 60);
-      grid.scrollTop = Math.floor(earliest / 60) * hours.firstElementChild.offsetHeight;
-    } else {
-      grid.scrollTop = previousScroll;
-    }
-  } else {
-    grid.replaceChildren(...cells);
-    grid.scrollTop = 0;
-  }
+  grid.replaceChildren(...cells);
+  grid.scrollTop = previousScroll;
 }
 
 async function refresh() {
   ({ entries } = await api('read'));
-  if (note.disabled || note.value === noteBase) {
-    noteBase = entries.note ?? '';
-    if (note.value !== noteBase) note.value = noteBase;
-    note.disabled = false;
-    noteStatus.textContent = 'Shared with the team';
-  }
+  for (const syncNote of ideaNotes) syncNote(entries);
   renderChecklist();
   renderCalendar();
   status.textContent = '';
 }
 
-function saveNote(overwrite = false) {
-  clearTimeout(noteTimer);
-  sequence(async () => {
-    if (note.value === noteBase || (noteConflict && !overwrite)) return;
-    const text = note.value;
-    noteStatus.textContent = 'Saving…';
-    try {
-      const previous = overwrite ? (await api('read')).entries.note ?? '' : noteBase;
-      const { saved } = await api('note', { text, previous });
-      noteConflict = !saved;
-      retryNote.hidden = saved;
-      if (saved) {
-        noteBase = text;
-        noteStatus.textContent = 'Saved for everyone';
-      } else {
-        noteStatus.textContent = 'Someone else edited this note. Your text is still here.';
+const ideaNotes = [...document.querySelectorAll('.idea-note')].map(panel => {
+  const note = panel.querySelector('textarea');
+  const noteStatus = panel.querySelector('[role=status]');
+  const retryNote = panel.querySelector('button');
+  const { channel } = note.dataset;
+  const key = channel === 'twitch' ? 'note' : 'note:youtube';
+  let noteBase = '';
+  let noteTimer;
+  let noteConflict = false;
+  function saveNote(overwrite = false) {
+    clearTimeout(noteTimer);
+    sequence(async () => {
+      if (note.value === noteBase || (noteConflict && !overwrite)) return;
+      const text = note.value;
+      noteStatus.textContent = 'Saving…';
+      try {
+        const previous = overwrite ? (await api('read')).entries[key] ?? '' : noteBase;
+        const { saved } = await api('note', { text, previous, channel });
+        noteConflict = !saved;
+        retryNote.hidden = saved;
+        if (saved) {
+          noteBase = text;
+          noteStatus.textContent = 'Saved for everyone';
+        } else {
+          noteStatus.textContent = 'Someone else edited this note. Your text is still here.';
+        }
+      } catch (error) {
+        noteStatus.textContent = 'Could not save. Your text is still here.';
+        retryNote.hidden = false;
+        throw error;
       }
-    } catch (error) {
-      noteStatus.textContent = 'Could not save. Your text is still here.';
-      retryNote.hidden = false;
-      throw error;
-    }
-  });
-}
+    });
+  }
 
-note.addEventListener('input', () => {
-  clearTimeout(noteTimer);
-  if (noteConflict) return;
-  noteStatus.textContent = 'Unsaved changes';
-  noteTimer = setTimeout(saveNote, 650);
+  note.addEventListener('input', () => {
+    clearTimeout(noteTimer);
+    if (noteConflict) return;
+    noteStatus.textContent = 'Unsaved changes';
+    noteTimer = setTimeout(saveNote, 650);
+  });
+  note.addEventListener('blur', () => saveNote());
+  retryNote.addEventListener('click', () => saveNote(noteConflict));
+
+
+  return records => {
+    if (!note.disabled && note.value !== noteBase) return;
+    noteBase = records[key] ?? '';
+    if (note.value !== noteBase) note.value = noteBase;
+    note.disabled = false;
+    noteStatus.textContent = 'Shared with the team';
+  };
 });
-note.addEventListener('blur', () => saveNote());
-retryNote.addEventListener('click', () => saveNote(noteConflict));
 
 function addEntry(formId, inputId, kind, extra = () => ({})) {
   const form = find(formId);
@@ -333,7 +287,7 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
           localDate = wallTime(instant, localZone).date;
         }
         await api(kind, savedFields);
-        input.value = '';
+        form.reset();
         if (kind === 'event') {
           const [year, selectedMonth, selectedDay] = localDate.split('-').map(Number);
           month = new Date(year, selectedMonth - 1, selectedDay, 12);
@@ -350,7 +304,7 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
     });
   });
 }
-addEntry('team-task-form', 'team-task', 'task');
+addEntry('team-task-form', 'team-task', 'task', () => ({ link: find('team-topic-link').value.trim() }));
 const hourInput = find('team-event-hour');
 const minuteInput = find('team-event-minute');
 const periodInput = find('team-event-period');
