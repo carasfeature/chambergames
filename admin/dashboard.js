@@ -1,6 +1,6 @@
 const routes = {
   'content-ideas': ['Content Ideas', 'content'],
-  'technical-calendar': ['Calendar', 'technical'],
+  'technical-ideas': ['Content Ideas', 'technical'],
   'technical-tasks': ['Tasks', 'technical'],
 
   home: ['Production Team'], content: ['Content Team','home'], technical: ['Technical Production','home'],
@@ -14,16 +14,25 @@ const fullIdeas = document.getElementById('content-ideas');
 
 function route() {
   const hash = location.hash.slice(1);
-  const requested = hash === 'content-calendar' ? 'content' : hash;
+  const requested = hash === 'content-calendar' ? 'content'
+    : hash === 'technical-calendar' ? 'technical'
+    : hash;
   const key = Object.hasOwn(routes, requested) ? requested : 'home';
-  for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== key;
-  const ideasDestination = key === 'content-ideas' ? fullIdeas : ideasPanel;
+  const ideasPage = key === 'content-ideas' || key === 'technical-ideas';
+  const visibleSection = key === 'technical' ? 'content' : ideasPage ? 'content-ideas' : key;
+  for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== visibleSection;
+  const ideasDestination = ideasPage ? fullIdeas : ideasPanel;
+  if (visibleSection === 'content') {
+    const ideasHash = key === 'technical' ? '#technical-ideas' : '#content-ideas';
+    for (const link of ideasPanel.querySelectorAll('.ideas-panel-heading a')) link.href = ideasHash;
+    document.querySelector('.team-projects').href = key === 'technical' ? '#technical-tasks' : '#technical';
+  }
   if (ideasNotes.parentElement !== ideasDestination) ideasDestination.append(ideasNotes);
   const [title,parent] = routes[key];
   document.querySelector('#heading').textContent = title;
   document.querySelector('#backbar').hidden = !parent;
   document.querySelector('#back').href = '#' + (parent || 'home');
-  for (const frame of document.getElementById(key).querySelectorAll('iframe[data-src]')) {
+  for (const frame of document.getElementById(visibleSection).querySelectorAll('iframe[data-src]')) {
     if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
   }
   window.scrollTo(0,0);
