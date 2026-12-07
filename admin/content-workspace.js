@@ -402,10 +402,19 @@ for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
   };
 }
 renderCalendar();
+let refreshQueued = false;
 function refreshVisible() {
-  if (!document.hidden && (!workspace.hidden || !find('content-ideas').hidden)) sequence(refresh);
+  if (refreshQueued || document.hidden || (workspace.hidden && find('content-ideas').hidden)) return;
+  refreshQueued = true;
+  sequence(async () => {
+    try {
+      await refresh();
+    } finally {
+      refreshQueued = false;
+    }
+  });
 }
 refreshVisible();
 window.addEventListener('hashchange', refreshVisible);
 document.addEventListener('visibilitychange', refreshVisible);
-setInterval(refreshVisible, 15000);
+setInterval(refreshVisible, 1000);
