@@ -202,7 +202,7 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
   .full-ideas .idea-notes { grid-template: repeat(2, minmax(240px, 1fr)) / minmax(0, 1fr); }
 }
 .technical-workspace .workspace-side { grid-template-rows: minmax(0, 1fr) auto; }
-.technical-workspace .workspace-side > :is(.team-tasks,.team-ideas,.team-projects) { display: none; }
+.technical-workspace .workspace-side > :is(.team-ideas,.team-projects) { display: none; }
 .technical-projects { display: flex; flex-direction: column; min-width: 0; }
 .technical-projects iframe { height: auto; min-height: 0; flex: 1; }
 .technical-ideas-link { min-height: 44px; padding-block: 8px; }
@@ -212,5 +212,14 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
 }
 @media (max-width: 700px) {
   .technical-workspace .workspace-side { grid-template-rows: minmax(360px, 1fr) auto; }
+}
+@media (min-width: 701px) {
+  .technical-workspace .native-workspace { grid-template-rows: 50dvh minmax(0, 1fr); }
+  .technical-workspace .native-calendar { grid-area: 1 / 1; height: auto; align-self: stretch; }
+  .technical-workspace .team-tasks { grid-area: 2 / 1; }
+  .technical-workspace .workspace-side { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 700px) {
+  .technical-workspace .native-workspace { grid-template-rows: 520px 220px auto; }
 }
 
