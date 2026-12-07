@@ -141,6 +141,7 @@ function addDays(date, days) {
 function startOfWeek(date) {
   return addDays(date, -((date.getDay() + 6) % 7));
 }
+const formatWeekday = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
 const formatDay = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' });
 const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
   .map(value => String(value).padStart(2, '0')).join('-');
@@ -156,7 +157,8 @@ function renderCalendar() {
   if (signature === lastCalendar) return;
   lastCalendar = signature;
   const grid = find('team-days');
-  const previousScroll = grid.scrollTop;
+  const previousScroll = grid.classList.contains('week-list') === weekView ? grid.scrollTop : 0;
+  grid.classList.toggle('week-list', weekView);
   find('team-month').textContent = title;
   const year = month.getFullYear();
   const index = month.getMonth();
@@ -177,6 +179,7 @@ function renderCalendar() {
     number.className = 'team-day-number';
     number.setAttribute('aria-label', dateLabel + ', add event');
     number.textContent = date.getDate();
+    number.dataset.weekday = formatWeekday.format(date);
     cell.append(number);
     for (const [eventKey, event] of events.filter(([, entry]) => entry.date === key).sort(([, a], [, b]) => (a.time || '24:00').localeCompare(b.time || '24:00'))) {
       const chip = document.createElement('button');
