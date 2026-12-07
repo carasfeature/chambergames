@@ -22,10 +22,12 @@ function route() {
   const visibleSection = key === 'technical' ? 'content' : ideasPage ? 'content-ideas' : key;
   for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== visibleSection;
   const ideasDestination = ideasPage ? fullIdeas : ideasPanel;
+  const technical = key === 'technical';
+  document.getElementById('content').classList.toggle('technical-workspace', technical);
+  document.querySelectorAll('.technical-projects, .technical-ideas-link').forEach(panel => { panel.hidden = !technical; });
   if (visibleSection === 'content') {
     const ideasHash = key === 'technical' ? '#technical-ideas' : '#content-ideas';
     for (const link of ideasPanel.querySelectorAll('.ideas-panel-heading a')) link.href = ideasHash;
-    document.querySelector('.team-projects').href = key === 'technical' ? '#technical-tasks' : '#technical';
   }
   if (ideasNotes.parentElement !== ideasDestination) ideasDestination.append(ideasNotes);
   const [title,parent] = routes[key];
@@ -33,7 +35,7 @@ function route() {
   document.querySelector('#backbar').hidden = !parent;
   document.querySelector('#back').href = '#' + (parent || 'home');
   for (const frame of document.getElementById(visibleSection).querySelectorAll('iframe[data-src]')) {
-    if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+    if (!frame.closest('[hidden]') && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
   }
   window.scrollTo(0,0);
 }
