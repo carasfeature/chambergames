@@ -403,7 +403,7 @@ for (const [id, delta] of [['team-prev', -1], ['team-next', 1]]) {
 }
 renderCalendar();
 function refreshVisible() {
-  if (!document.hidden && !workspace.hidden) sequence(refresh);
+  if (!document.hidden && (!workspace.hidden || !find('content-ideas').hidden)) sequence(refresh);
 }
 refreshVisible();
 window.addEventListener('hashchange', refreshVisible);

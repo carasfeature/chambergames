@@ -188,3 +188,17 @@ body:has(.content-workspace:not([hidden])) #heading { margin: 0; }
 @media (max-width: 700px) {
   .workspace-side { grid-template-rows: 225px 310px auto; }
 }
+.ideas-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--edge); }
+.ideas-panel-heading h3 { padding: 0; border: 0; }
+.ideas-panel-heading h3 a { text-underline-offset: 3px; }
+.ideas-open { font-size: 12px; padding: 5px 8px; border: 1px solid var(--edge); border-radius: 6px; text-decoration: none; }
+.ideas-open:hover { border-color: var(--accent); }
+.full-ideas .idea-notes { grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); gap: 14px; min-height: max(400px, calc(100dvh - 242px)); }
+.full-ideas .idea-note { border: 1px solid var(--edge); border-radius: 10px; background: var(--tile); overflow: hidden; }
+.full-ideas .idea-note label { padding: 12px 14px; font-size: 16px; }
+.full-ideas .idea-note textarea { padding: 12px 14px; }
+body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
+@media (max-width: 700px) {
+  .full-ideas .idea-notes { grid-template: repeat(2, minmax(240px, 1fr)) / minmax(0, 1fr); }
+}
+

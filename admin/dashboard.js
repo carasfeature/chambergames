@@ -1,4 +1,5 @@
 const routes = {
+  'content-ideas': ['Content Ideas', 'content'],
   'technical-calendar': ['Calendar', 'technical'],
   'technical-tasks': ['Tasks', 'technical'],
 
@@ -7,11 +8,17 @@ const routes = {
   tournaments: ['Tournaments','controls'], settings: ['Website Settings','controls'],
   wheel: ['Naughty or Naughtier','stream'], caption: ['Caption This v2','games']
 };
+const ideasNotes = document.querySelector('.idea-notes');
+const ideasPanel = ideasNotes.parentElement;
+const fullIdeas = document.getElementById('content-ideas');
+
 function route() {
   const hash = location.hash.slice(1);
-  const requested = ['content-calendar', 'content-ideas'].includes(hash) ? 'content' : hash;
+  const requested = hash === 'content-calendar' ? 'content' : hash;
   const key = Object.hasOwn(routes, requested) ? requested : 'home';
   for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== key;
+  const ideasDestination = key === 'content-ideas' ? fullIdeas : ideasPanel;
+  if (ideasNotes.parentElement !== ideasDestination) ideasDestination.append(ideasNotes);
   const [title,parent] = routes[key];
   document.querySelector('#heading').textContent = title;
   document.querySelector('#backbar').hidden = !parent;
