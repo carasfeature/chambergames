@@ -91,6 +91,10 @@ button,.btn{min-height:44px}.remove,.close{min-width:44px;min-height:44px;font-s
 .tile[data-id]{touch-action:pan-y;cursor:pointer}.tile:hover{transform:none}dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 24px);border-radius:14px}.modalhero{height:130px}.modalbody{padding:20px 16px}.modalbody h2{font-size:24px}.ideaform input,.ideaform select,.ideaform textarea,.search{font-size:16px}.modal-actions{gap:7px;flex-wrap:wrap}.modal-actions .btn{flex:1;padding:10px 8px;white-space:nowrap}.owner-options{gap:6px}.owner-options span{font-size:12px}.toast{bottom:16px;width:max-content;max-width:92vw}footer{font-size:9px;flex-wrap:wrap}
 }
 </style><script src="access.js"></script><link rel="stylesheet" href="calendar-admin.css?v=soft-charcoal"><style>.embedded-projects .panel-section > h2 { display:none; }</style><style>
+.embedded-projects #inline-projects { display:grid; gap:12px; }
+.embedded-projects #inline-projects h3 { margin:0 0 5px; font-size:14px; }
+.embedded-projects #inline-projects .empty-category { margin:0; }
+.embedded-projects #addTech ~ .category-grid, .embedded-projects #categoryDrawer { display:none !important; }
 .project-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:start; }
 .project-quick-delete { color:#ff9696; align-self:stretch; min-width:36px; }
 :root.light .project-quick-delete { color:#a42636; }
@@ -112,7 +116,7 @@ window.addEventListener('storage', applyAdminTheme);
 <div class="mobile-controls"><button class="btn primary" id="openLibrary">+ Add</button><div><button class="btn" id="monthView" aria-pressed="false">Month</button><button class="btn" id="agendaView" aria-pressed="true">Agenda</button></div></div><div class="workspace"><section class="calendar mobile-agenda" aria-label="Stream calendar"><div class="owner-legend" aria-label="Stream added by"><span>Added by</span><b class="legend-car">● Car0lyke</b><b class="legend-krispy">● Krispy</b><b class="legend-ca">● C/A</b></div><div class="caltoolbar"><div><h2 id="range"></h2></div><div class="nav"><button id="today">Today</button><button id="prev" aria-label="Previous month">←</button><button id="next" aria-label="Next month">→</button></div></div><div class="placement" id="placement" hidden><span id="placementText"></span><button class="btn" id="cancelPlacement">Cancel</button></div><div class="cal-scroll"><div class="cal-inner"><div class="weekdays"><div>MONDAY</div><div>TUESDAY</div><div>WEDNESDAY</div><div>THURSDAY</div><div>FRIDAY</div><div>SATURDAY</div><div>SUNDAY</div></div><div id="weeks"></div></div></div></section>
 <aside class="library" aria-label="Planning library"><div class="mobile-library-heading"><strong>Ideas & plans</strong><button class="btn" id="closeLibrary">Done</button></div>
 <section class="panel-section"><h2>Streams</h2><div class="idea-buttons"><button class="btn addidea" id="addIdea">Stream idea</button><button class="btn tile no-stream-tool" data-id="no-stream" id="noStream">No Stream</button></div><div class="category-grid"><button data-category="jc">Just Chatting</button><button data-category="irl">IRL</button><button data-category="gaming">Gaming</button></div><button class="off-category" data-category="off">Off Stream</button></section>
-<section class="panel-section"><h2>Tech</h2><button class="btn section-add" id="addTech">Add idea/plan</button><div class="category-grid"><button data-category="obs">OBS</button><button data-category="website">Website</button><button data-category="games">Games</button></div></section>
+<section class="panel-section"><h2>Tech</h2><button class="btn section-add" id="addTech">Add idea/plan</button><div id="inline-projects" hidden></div><div class="category-grid"><button data-category="obs">OBS</button><button data-category="website">Website</button><button data-category="games">Games</button></div></section>
 <section class="panel-section"><h2>Events/Travel</h2><button class="btn section-add" id="addEvent">Add Event/Travel day</button><div class="category-grid two"><button data-category="event">Events</button><button data-category="travel">Travel</button></div></section>
 <div class="category-drawer" id="categoryDrawer" hidden><div class="drawer-heading"><h3 id="drawerTitle"></h3><button class="btn" id="closeDrawer" aria-label="Close category">×</button></div><input id="search" class="search" placeholder="Find an item…" aria-label="Search category"><div class="tiles" id="tiles"></div><p class="drawer-help">Drag onto a day. Click for details.</p></div>
 </aside></div><footer><span>CAR0LYKE AND KRISPY · PRODUCTION CALENDAR</span></footer></main>
@@ -169,8 +173,26 @@ let openCategory=null,categoryButton=null;
 function positionDrawer(){const library=$('.library'),calendar=$('.calendar');if(window.innerWidth>760){library.style.height=calendar.offsetHeight+'px'}else{library.style.height='';return}if(categoryButton&&!$('#categoryDrawer').hidden){const top=categoryButton.getBoundingClientRect().bottom-library.getBoundingClientRect().top+10;$('#categoryDrawer').style.top=top+'px'}}
 function closeDrawer(){openCategory=null;categoryButton=null;$('#categoryDrawer').hidden=true;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function showCategory(type,button){if(openCategory===type){closeDrawer();return}openCategory=type;categoryButton=button;$('#search').value='';$('#categoryDrawer').hidden=false;$('#tiles').scrollTop=0;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-expanded',String(b===button)));renderShelf();positionDrawer()}
-function renderShelf(){if(!openCategory)return;const q=$('#search').value.toLowerCase(),list=streams.filter(s=>s.type===openCategory&&(s.name+' '+s.desc).toLowerCase().includes(q));list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));$('#drawerTitle').textContent=categoryNames[openCategory];$('#tiles').innerHTML=list.map(s=>techTypes.has(s.type)
- ? '<div class="project-row">'+tile(s)+'<button type="button" class="btn project-quick-delete" data-project-delete="'+esc(s.id)+'" aria-label="Delete '+esc(s.name)+'">×</button></div>'
+function projectRow(project) {
+ return '<div class="project-row">'+tile(project)+'<button type="button" class="btn project-quick-delete" data-project-delete="'+esc(project.id)+'" aria-label="Delete '+esc(project.name)+'">×</button></div>';
+}
+let inlineProjectMarkup;
+function renderShelf(){
+ if (document.body.classList.contains('embedded-projects')) {
+  const panel = $('#inline-projects');
+  panel.hidden = false;
+  const markup = [...techTypes].map(type => {
+   const projects = streams.filter(project => project.type === type).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+   return '<section><h3>'+categoryNames[type]+'</h3>'+(projects.map(projectRow).join('') || '<p class="empty-category">No projects yet.</p>')+'</section>';
+  }).join('');
+  if (markup !== inlineProjectMarkup) {
+   panel.innerHTML = markup;
+   inlineProjectMarkup = markup;
+  }
+  return;
+ }
+ if(!openCategory)return;const q=$('#search').value.toLowerCase(),list=streams.filter(s=>s.type===openCategory&&(s.name+' '+s.desc).toLowerCase().includes(q));list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));$('#drawerTitle').textContent=categoryNames[openCategory];$('#tiles').innerHTML=list.map(s=>techTypes.has(s.type)
+ ? projectRow(s)
  : tile(s)).join('')||'<p class="empty-category">'+(q?'No matching items.':'Nothing here yet. Use the add button above to create an item.')+'</p>';positionDrawer()}
 function openDetail(id,date){active=streams.find(s=>s.id===id);if(!active)return;$('#hero').innerHTML=art(active,true)+'<button class="close" id="closeDetail" aria-label="Close details">×</button>';$('#category').textContent=categoryNames[active.type]+(streamTypes.includes(active.type)?' · Added by '+(ownerNames[active.owner]||'Unassigned'):'');$('#title').textContent=active.name;$('#description').textContent=active.desc;$('#description').hidden=!active.desc;$('#steps').closest('.steps').hidden=!active.steps.length;$('#steps').innerHTML=active.steps.map(t=>'<li>'+esc(t)+'</li>').join('');$('#note').textContent=active.note||'Drag onto a day, or select Add To Calendar and click a day.';detailDate=date||null;$('#detail').showModal();$('#closeDetail').onclick=()=>$('#detail').close()}
 document.addEventListener('click',e=>{const clearNo=e.target.closest('[data-clear-no]');if(clearNo){mutate(()=>noDays=noDays.filter(d=>d!==clearNo.dataset.clearNo));return}const no=e.target.closest('[data-no]');if(no){place('no-stream',no.dataset.no);return}if(e.target.closest('#noStream')){pendingId='no-stream';$('#placementText').textContent='Select a day for No stream';$('#placement').hidden=false;$('.calendar').classList.add('selecting');closeMobileLibrary();$('.calendar').scrollIntoView({behavior:'smooth',block:'start'});return}const day=e.target.closest('.day');if(pendingId&&day){place(pendingId,day.dataset.date);cancelPlacement();return}let remove=e.target.closest('[data-remove]');if(remove){mutate(()=>delete plan[remove.dataset.remove]);return}let t=e.target.closest('.tile');if(t){if($('#picker').open){$('#picker').close();openDetail(t.dataset.id,selectedDate)}else openDetail(t.dataset.id);return}let p=e.target.closest('[data-pick]');if(p){selectedDate=p.dataset.pick;$('#pickTitle').textContent=fmt(selectedDate,{weekday:'long',day:'numeric',month:'long'});$('#pickList').innerHTML=streams.map(s=>tile(s)).join('');$('#picker').showModal()}});
@@ -196,7 +218,7 @@ function removeItem(id) {
  cancelPlacement();
 }
 $('#deleteIdea').onclick=()=>{removeItem(active.id);$('#detail').close();};
-$('#tiles').addEventListener('click', event => {
+$('.library').addEventListener('click', event => {
  const button = event.target.closest('[data-project-delete]');
  if (!button) return;
  const project = streams.find(item => item.id === button.dataset.projectDelete && techTypes.has(item.type));
