@@ -1,7 +1,6 @@
 const routes = {
   'content-ideas': ['Content Ideas', 'content'],
   'technical-ideas': ['Content Ideas', 'technical'],
-  'technical-tasks': ['Tasks', 'technical'],
 
   home: ['Production Team'], content: ['Content Team','home'], technical: ['Technical Production','home'],
   stream: ['For Stream','home'], controls: ['Controls Panel','home'], games: ['Games','controls'],
@@ -15,7 +14,7 @@ const fullIdeas = document.getElementById('content-ideas');
 function route() {
   const hash = location.hash.slice(1);
   const requested = hash === 'content-calendar' ? 'content'
-    : hash === 'technical-calendar' ? 'technical'
+    : ['technical-calendar', 'technical-tasks'].includes(hash) ? 'technical'
     : hash;
   const key = Object.hasOwn(routes, requested) ? requested : 'home';
   const ideasPage = key === 'content-ideas' || key === 'technical-ideas';
