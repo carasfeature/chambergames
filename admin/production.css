@@ -231,3 +231,27 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
   .week-list .team-day-number::after { content: ' ' attr(data-weekday); }
   .week-list .team-event-chip { grid-column: 2; margin-top: 0; }
 }
+.content-workspace:not(.technical-workspace) .workspace-side {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.content-workspace:not(.technical-workspace) .team-ideas .idea-notes {
+  grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+}
+.content-workspace:not(.technical-workspace) .team-ideas .idea-note + .idea-note {
+  border-top: 0;
+  border-left: 1px solid var(--edge);
+}
+.technical-workspace .native-workspace > .team-ideas { display: none; }
+@media (min-width: 701px) {
+  .content-workspace:not(.technical-workspace) .native-workspace {
+    grid-template-rows: minmax(0, 7fr) minmax(0, 3fr);
+  }
+  .content-workspace:not(.technical-workspace) .native-calendar { grid-area: 1 / 1; }
+  .content-workspace:not(.technical-workspace) .team-ideas { grid-area: 2 / 1; }
+  .content-workspace:not(.technical-workspace) .workspace-side { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 700px) {
+  .content-workspace:not(.technical-workspace) .native-workspace { grid-template-rows: 364px minmax(190px, auto) auto; }
+  .content-workspace:not(.technical-workspace) .workspace-side { grid-template-rows: minmax(225px, auto) auto; }
+}
+

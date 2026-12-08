@@ -33,7 +33,8 @@ function route() {
   if (visibleSection === 'content') {
     const checklistDestination = technical ? workspaceGrid : workspaceSide;
     if (checklistPanel.parentElement !== checklistDestination) {
-      checklistDestination.insertBefore(checklistPanel, technical ? workspaceSide : ideasPanel);
+      if (technical) workspaceGrid.insertBefore(checklistPanel, workspaceSide);
+      else workspaceSide.prepend(checklistPanel);
     }
     checklistHeading.textContent = technical ? 'To Do' : 'Stream Topics';
     checklistInput.placeholder = technical ? 'Add a task' : 'Add a topic';
