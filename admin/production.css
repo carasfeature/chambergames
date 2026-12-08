@@ -275,4 +275,16 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
     min-height: 540px;
   }
 }
+@media (min-width: 701px) {
+  .content-workspace:not(.technical-workspace) .native-workspace {
+    --content-row-space: calc(max(540px, 100dvh - 175px) - 14px);
+    grid-template-rows: minmax(calc(var(--content-row-space) * .70), 7fr)
+                        minmax(calc(var(--content-row-space) * .45), 4.5fr);
+  }
+}
+@media (max-width: 700px) {
+  .content-workspace:not(.technical-workspace) .native-workspace {
+    grid-template-rows: 364px minmax(285px, auto) auto;
+  }
+}
 
