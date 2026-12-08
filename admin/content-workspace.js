@@ -232,207 +232,64 @@ function renderCalendar() {
 
 async function refresh() {
   ({ entries } = await api('read'));
-  renderIdeas();
+  for (const syncNote of ideaNotes) syncNote(entries);
   renderChecklist();
   renderCalendar();
   status.textContent = '';
 }
 
-const ideaPlatforms = { youtube: 'YouTube', twitch: 'Twitch', both: 'YouTube and Twitch' };
-const ideaList = find('content-idea-list');
-const ideaError = find('content-idea-error');
-const ideaForm = find('content-idea-form');
-const ideaDialog = find('content-idea-dialog');
-const ideaFollow = find('content-idea-follow');
-const laneTypes = ['twitch', 'youtube'];
-let ideas = [];
-let ideaSignature;
-let editingIdea;
-let ideaNodes = new Map();
-
-function openIdea(idea) {
-  editingIdea = idea;
-  ideaForm.reset();
-  ideaError.hidden = true;
-  find('content-idea-heading').textContent = idea ? 'Edit idea' : 'Add idea';
-  find('content-idea-text').value = idea?.text || '';
-  find('content-idea-subtitle').value = idea?.subtitle || '';
-  find('content-idea-platform').value = idea?.platform || '';
-  find('content-idea-posting').value = idea?.posting || '';
-  ideaFollow.replaceChildren(new Option('None', ''));
-  for (const candidate of ideas.filter(item => !item.legacy && item.id !== idea?.id)) {
-    // A descendant cannot become its own ancestor.
-    const visited = new Set([candidate.id]);
-    let cursor = candidate;
-    while (cursor.follow && !visited.has(cursor.follow)) {
-      visited.add(cursor.follow);
-      cursor = ideas.find(item => item.id === cursor.follow) || {};
-    }
-    if (!idea || !visited.has(idea.id)) ideaFollow.add(new Option(candidate.text.slice(0, 100), candidate.id));
+const ideaNotes = [...document.querySelectorAll('.idea-note')].map(panel => {
+  const note = panel.querySelector('textarea');
+  const noteStatus = panel.querySelector('[role=status]');
+  const retryNote = panel.querySelector('button');
+  const { channel } = note.dataset;
+  const key = channel === 'twitch' ? 'note' : 'note:youtube';
+  let noteBase = '';
+  let noteTimer;
+  let noteConflict = false;
+  function saveNote(overwrite = false) {
+    clearTimeout(noteTimer);
+    sequence(async () => {
+      if (note.value === noteBase || (noteConflict && !overwrite)) return;
+      const text = note.value;
+      noteStatus.textContent = 'Saving…';
+      try {
+        const previous = overwrite ? (await api('read')).entries[key] ?? '' : noteBase;
+        const { saved } = await api('note', { text, previous, channel });
+        noteConflict = !saved;
+        retryNote.hidden = saved;
+        if (saved) {
+          noteBase = text;
+          noteStatus.textContent = 'Saved for everyone';
+        } else {
+          noteStatus.textContent = 'Someone else edited this note. Your text is still here.';
+        }
+      } catch (error) {
+        noteStatus.textContent = 'Could not save. Your text is still here.';
+        retryNote.hidden = false;
+        throw error;
+      }
+    });
   }
-  ideaFollow.value = idea?.follow || '';
-  ideaDialog.showModal();
-  find('content-idea-text').focus();
-}
 
-find('content-idea-add').onclick = () => openIdea();
-find('content-idea-cancel').onclick = () => ideaDialog.close();
-ideaForm.onsubmit = event => {
-  event.preventDefault();
-  const text = find('content-idea-text').value.trim();
-  if (!text) return;
-  const submit = event.submitter;
-  submit.disabled = true;
-  ideaError.hidden = true;
-  const fields = {
-    id: editingIdea?.id || crypto.randomUUID(),
-    edit: Boolean(editingIdea),
-    text,
-    subtitle: find('content-idea-subtitle').value.trim(),
-    platform: find('content-idea-platform').value,
-    follow: ideaFollow.value,
-    posting: find('content-idea-posting').value.trim()
+  note.addEventListener('input', () => {
+    clearTimeout(noteTimer);
+    if (noteConflict) return;
+    noteStatus.textContent = 'Unsaved changes';
+    noteTimer = setTimeout(saveNote, 650);
+  });
+  note.addEventListener('blur', () => saveNote());
+  retryNote.addEventListener('click', () => saveNote(noteConflict));
+
+
+  return records => {
+    if (!note.disabled && note.value !== noteBase) return;
+    noteBase = records[key] ?? '';
+    if (note.value !== noteBase) note.value = noteBase;
+    note.disabled = false;
+    noteStatus.textContent = 'Shared with the team';
   };
-  sequence(async () => {
-    try {
-      await api('idea', fields);
-      ideaDialog.close();
-      await refresh();
-    } catch (error) {
-      ideaError.textContent = error.message;
-      ideaError.hidden = false;
-    } finally {
-      submit.disabled = false;
-    }
-  });
-};
-
-function placeIdeas(items) {
-  const byId = new Map(items.map(item => [item.id, item]));
-  const placed = new Map();
-  const visiting = new Set();
-  const occupied = { twitch: new Set(), youtube: new Set() };
-  function place(idea) {
-    if (placed.has(idea.id)) return placed.get(idea.id);
-    if (visiting.has(idea.id)) return 0;
-    visiting.add(idea.id);
-    const parent = byId.get(idea.follow);
-    const lanes = idea.platform === 'both' ? laneTypes : [idea.platform];
-    let column = parent ? place(parent) + 1 : 0;
-    while (lanes.some(lane => occupied[lane].has(column))) column++;
-    lanes.forEach(lane => occupied[lane].add(column));
-    placed.set(idea.id, column);
-    visiting.delete(idea.id);
-    return column;
-  }
-  items.forEach(place);
-  return placed;
-}
-
-function drawIdeaArrows() {
-  const svg = ideaList.querySelector('.idea-arrows');
-  const bounds = ideaList.getBoundingClientRect();
-  if (!svg || !bounds.width || !bounds.height) return;
-  svg.setAttribute('viewBox', '0 0 ' + bounds.width + ' ' + bounds.height);
-  svg.replaceChildren();
-  for (const idea of ideas) {
-    const sources = ideaNodes.get(idea.follow);
-    if (!sources) continue;
-    for (const target of ideaNodes.get(idea.id) || []) {
-      const source = sources.find(node => node.dataset.lane === target.dataset.lane) || sources[0];
-      const a = source.getBoundingClientRect();
-      const b = target.getBoundingClientRect();
-      const path = document.createElementNS(svg.namespaceURI, 'path');
-      let points;
-      if (source.dataset.lane === target.dataset.lane) {
-        const x = a.right - bounds.left, y = a.top + a.height / 2 - bounds.top;
-        const end = b.left - bounds.left - 4;
-        points = 'M ' + x + ' ' + y + ' H ' + end + ' m -8 -5 l 8 5 -8 5';
-      } else {
-        const down = b.top > a.top;
-        const x = a.left + a.width / 2 - bounds.left;
-        const y = (down ? a.bottom : a.top) - bounds.top;
-        const endX = b.left + b.width / 2 - bounds.left;
-        const endY = (down ? b.top - 4 : b.bottom + 4) - bounds.top;
-        const middle = (y + endY) / 2;
-        points = 'M ' + x + ' ' + y + ' V ' + middle + ' H ' + endX + ' V ' + endY
-          + (down ? ' m -5 -8 l 5 8 5 -8' : ' m -5 8 l 5 -8 5 8');
-      }
-      path.setAttribute('d', points);
-      path.setAttribute('fill', 'none');
-      path.setAttribute('stroke', '#909090');
-      path.setAttribute('stroke-width', '2');
-      path.setAttribute('stroke-linejoin', 'round');
-      svg.append(path);
-    }
-  }
-}
-
-function renderIdeas() {
-  const next = Object.entries(entries)
-    .filter(([key, idea]) => key.startsWith('idea:') && idea && Object.hasOwn(ideaPlatforms, idea.platform))
-    .map(([key, idea]) => ({ ...idea, id: key.slice(5) }))
-    .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
-  for (const [key, platform] of [['note', 'twitch'], ['note:youtube', 'youtube']]) {
-    const text = entries[key];
-    if (typeof text === 'string' && text.trim()) next.unshift({ id: key, text, platform, legacy: true });
-  }
-  const signature = JSON.stringify(next);
-  if (signature === ideaSignature) return;
-  ideaSignature = signature;
-  ideas = next;
-  ideaNodes = new Map();
-  const columns = placeIdeas(ideas);
-  const columnCount = Math.max(3, ...[...columns.values()].map(column => column + 1));
-  ideaList.style.setProperty('--columns', columnCount);
-  const lanes = laneTypes.map(type => {
-    const lane = document.createElement('section');
-    lane.className = 'idea-lane';
-    const heading = document.createElement('h3');
-    heading.textContent = ideaPlatforms[type];
-    lane.append(heading);
-    for (const idea of ideas.filter(item => item.platform === type || item.platform === 'both')) {
-      const node = document.createElement(idea.legacy ? 'div' : 'button');
-      if (!idea.legacy) {
-        node.type = 'button';
-        node.onclick = () => openIdea(idea);
-      }
-      node.className = 'idea-node';
-      node.dataset.lane = type;
-      node.style.setProperty('--column', columns.get(idea.id) + 2);
-      const title = document.createElement('strong');
-      title.textContent = idea.text;
-      node.append(title);
-      if (idea.subtitle) {
-        const subtitle = document.createElement('small');
-        subtitle.textContent = idea.subtitle;
-        node.append(subtitle);
-      }
-      ideaNodes.set(idea.id, [...(ideaNodes.get(idea.id) || []), node]);
-      lane.append(node);
-    }
-    return lane;
-  });
-  const posting = document.createElement('section');
-  posting.className = 'idea-posting';
-  const heading = document.createElement('h3');
-  heading.textContent = 'Posting times';
-  posting.append(heading);
-  for (let column = 0; column < columnCount; column++) {
-    const labels = [...new Set(ideas.filter(idea => columns.get(idea.id) === column && idea.posting).map(idea => idea.posting))];
-    if (!labels.length) continue;
-    const label = document.createElement('span');
-    label.style.setProperty('--column', column + 2);
-    label.textContent = labels.join(' · ');
-    posting.append(label);
-  }
-  const arrows = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  arrows.classList.add('idea-arrows');
-  arrows.setAttribute('aria-hidden', 'true');
-  ideaList.replaceChildren(...lanes, posting, arrows);
-  drawIdeaArrows();
-}
-new ResizeObserver(drawIdeaArrows).observe(ideaList);
+});
 
 function addEntry(formId, inputId, kind, extra = () => ({})) {
   const form = find(formId);
