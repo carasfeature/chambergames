@@ -11,11 +11,6 @@ const routes = {
 const ideasNotes = document.querySelector('.idea-notes');
 const ideasPanel = ideasNotes.parentElement;
 const fullIdeas = document.getElementById('content-ideas');
-const checklistPanel = document.querySelector('.team-tasks');
-const workspaceSide = checklistPanel.parentElement;
-const workspaceGrid = workspaceSide.parentElement;
-const checklistHeading = document.getElementById('team-todo-title');
-const checklistInput = document.getElementById('team-task');
 
 function route() {
   const hash = location.hash.slice(1);
@@ -31,14 +26,6 @@ function route() {
   document.getElementById('content').classList.toggle('technical-workspace', technical);
   document.querySelectorAll('.technical-projects, .technical-ideas-link').forEach(panel => { panel.hidden = !technical; });
   if (visibleSection === 'content') {
-    const checklistDestination = technical ? workspaceGrid : workspaceSide;
-    if (checklistPanel.parentElement !== checklistDestination) {
-      if (technical) workspaceGrid.insertBefore(checklistPanel, workspaceSide);
-      else workspaceSide.prepend(checklistPanel);
-    }
-    checklistHeading.textContent = technical ? 'To Do' : 'Stream Topics';
-    checklistInput.placeholder = technical ? 'Add a task' : 'Add a topic';
-    checklistInput.setAttribute('aria-label', technical ? 'New task' : 'New topic');
     const ideasHash = key === 'technical' ? '#technical-ideas' : '#content-ideas';
     for (const link of ideasPanel.querySelectorAll('.ideas-panel-heading a')) link.href = ideasHash;
   }
