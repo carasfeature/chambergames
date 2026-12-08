@@ -254,21 +254,22 @@ function renderIdeas() {
   const signature = JSON.stringify(ideas);
   if (signature === ideaSignature) return;
   ideaSignature = signature;
-  const rows = ideas.map(idea => {
-    const row = document.createElement('li');
-    const text = document.createElement('p');
-    text.textContent = idea.text;
-    const platform = document.createElement('small');
-    platform.textContent = ideaPlatforms[idea.platform];
-    row.append(text, platform);
-    return row;
+  const branches = Object.entries(ideaPlatforms).map(([platform, label]) => {
+    const branch = document.createElement('li');
+    const heading = document.createElement('h4');
+    heading.textContent = label;
+    const leaves = document.createElement('ul');
+    leaves.setAttribute('role', 'list');
+    for (const idea of ideas.filter(idea => idea.platform === platform)) {
+      const leaf = document.createElement('li');
+      leaf.textContent = idea.text;
+      leaves.append(leaf);
+    }
+    branch.append(heading);
+    if (leaves.childElementCount) branch.append(leaves);
+    return branch;
   });
-  if (!rows.length) {
-    const empty = document.createElement('li');
-    empty.textContent = 'No ideas yet.';
-    rows.push(empty);
-  }
-  ideaList.replaceChildren(...rows);
+  ideaList.replaceChildren(...branches);
 }
 
 function addEntry(formId, inputId, kind, extra = () => ({})) {
