@@ -1,7 +1,7 @@
 :root {
-  --paper: #1d2329;
-  --ink: #ebe8e1;
-  --line: #424d57;
+  --paper: #262423;
+  --ink: #eae8e4;
+  --line: #54504d;
 }
 :root.light {
   color-scheme: light;
@@ -41,3 +41,13 @@ body[data-view=tasks] .panel-section:not(:nth-of-type(2)) { display:none; }
   border-color: #c3ced4;
 }
 :root.light :is(.date,#range,.panel-section h2,.drawer-heading h3) { color: #25333d; }
+
+:root:not(.light) :is(.calendar, .day, .day.weekend, .outside-day, .weekdays, .library, .category-drawer, dialog, .search) {
+  background: #373434;
+  border-color: #54504d;
+}
+:root:not(.light) :is(.date, .date small, #range, .panel-section h2, .drawer-heading h3) { color: #eae8e4; }
+:root:not(.light) :is(.btn:not(.primary), .nav button, .category-grid button, .off-category) {
+  background: #373434;
+  border-color: #54504d;
+}

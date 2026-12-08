@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --base: #1d2329;
-  --tile: #2a333c;
-  --edge: #424d57;
-  --ink: #ebe8e1;
-  --muted: #bac3ca;
-  --accent: #8ba9bf;
+  --base: #262423;
+  --tile: #373434;
+  --edge: #54504d;
+  --ink: #eae8e4;
+  --muted: #c2bdb8;
+  --accent: #b6aaa3;
 }
 :root.light {
   color-scheme: light;
@@ -44,4 +44,3 @@ h2 { font-size: 19px; margin: 0 0 14px; }
 @media (max-width: 640px) { .counter-columns { grid-template-columns: 1fr; } }
 #live-stream-subs { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 10px 0 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #e76672; }
-
