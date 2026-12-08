@@ -290,10 +290,12 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
 .month-days .team-event-chip {
   min-height: 69px;
   padding: 6px;
-  align-content: start;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
 }
 .team-event-time, .team-event-title { display: block; }
 .team-event-time { font-variant-numeric: tabular-nums; }
 .team-event-title { color: var(--ink); font-weight: 650; }
 .team-event-time + .team-event-title { margin-top: 3px; }
-
