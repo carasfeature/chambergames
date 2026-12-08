@@ -187,7 +187,16 @@ function renderCalendar() {
       chip.className = 'team-event-chip';
       const hour = event.time ? Number(event.time.slice(0, 2)) : null;
       const time = hour === null ? '' : (hour % 12 || 12) + event.time.slice(2) + (hour < 12 ? ' AM · ' : ' PM · ');
-      chip.textContent = time + event.text;
+      if (time) {
+        const timeLine = document.createElement('span');
+        timeLine.className = 'team-event-time';
+        timeLine.textContent = time.replace(/ · $/, '');
+        chip.append(timeLine);
+      }
+      const titleLine = document.createElement('span');
+      titleLine.className = 'team-event-title';
+      titleLine.textContent = event.text;
+      chip.append(titleLine);
       chip.addEventListener('click', click => {
         click.stopPropagation();
         openEventDetails(eventKey.slice(6), event, dateLabel, time);
