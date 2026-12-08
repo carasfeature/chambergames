@@ -299,3 +299,5 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
 .team-event-time { font-variant-numeric: tabular-nums; }
 .team-event-title { color: var(--ink); font-weight: 650; }
 .team-event-time + .team-event-title { margin-top: 3px; }
+.topic-item .topic-reference { display: block; margin: 0 0 5px 23px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+

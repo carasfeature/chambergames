@@ -78,14 +78,27 @@ function renderChecklist() {
     const topic = document.createElement('div');
     topic.className = 'topic-item';
     topic.append(label);
-    if (typeof task.link === 'string' && /^https?:\/\//i.test(task.link)) {
-      const link = document.createElement('a');
-      link.href = task.link;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Open link ↗';
-      link.setAttribute('aria-label', 'Open link for ' + task.text);
-      topic.append(link);
+    if (typeof task.link === 'string' && task.link) {
+      let url;
+      try {
+        url = new URL(task.link);
+      } catch {
+        // Plain text references are displayed as entered.
+      }
+      if (url && ['http:', 'https:'].includes(url.protocol)) {
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Open link ↗';
+        link.setAttribute('aria-label', 'Open link for ' + task.text);
+        topic.append(link);
+      } else {
+        const reference = document.createElement('span');
+        reference.className = 'topic-reference';
+        reference.textContent = task.link;
+        topic.append(reference);
+      }
     }
     row.append(topic, remove);
     return row;
