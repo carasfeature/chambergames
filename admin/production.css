@@ -254,4 +254,25 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
   .content-workspace:not(.technical-workspace) .native-workspace { grid-template-rows: 364px minmax(190px, auto) auto; }
   .content-workspace:not(.technical-workspace) .workspace-side { grid-template-rows: minmax(225px, auto) auto; }
 }
+#team-sync-status:empty { display: none; }
+@media (min-width: 701px) {
+  body:has(.content-workspace:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-bottom: 12px;
+  }
+  body:has(.content-workspace:not([hidden])) > main,
+  .content-workspace:not([hidden]) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .content-workspace:not([hidden]) { width: 100%; }
+  .content-workspace .native-workspace {
+    flex: 1;
+    height: auto;
+    min-height: 540px;
+  }
+}
 
