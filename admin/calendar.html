@@ -90,7 +90,11 @@ button,.btn{min-height:44px}.remove,.close{min-width:44px;min-height:44px;font-s
 .mobile-library-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel-section{margin-bottom:12px}.category-grid button{min-height:65px;font-size:14px}.off-category{font-size:12px}.category-drawer{position:fixed;top:76px!important;bottom:max(12px,env(safe-area-inset-bottom));left:10px;right:10px;z-index:6}.drawer-heading .btn{min-width:44px}.category-drawer .tile-title{font-size:14px}.category-drawer .tile-meta{font-size:11px}.drawer-help{font-size:0}.drawer-help::after{content:'Tap an item, then Add To Calendar.';font-size:12px}
 .tile[data-id]{touch-action:pan-y;cursor:pointer}.tile:hover{transform:none}dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 24px);border-radius:14px}.modalhero{height:130px}.modalbody{padding:20px 16px}.modalbody h2{font-size:24px}.ideaform input,.ideaform select,.ideaform textarea,.search{font-size:16px}.modal-actions{gap:7px;flex-wrap:wrap}.modal-actions .btn{flex:1;padding:10px 8px;white-space:nowrap}.owner-options{gap:6px}.owner-options span{font-size:12px}.toast{bottom:16px;width:max-content;max-width:92vw}footer{font-size:9px;flex-wrap:wrap}
 }
-</style><script src="access.js"></script><link rel="stylesheet" href="calendar-admin.css?v=soft-charcoal"><style>.embedded-projects .panel-section > h2 { display:none; }</style></head><body><script>
+</style><script src="access.js"></script><link rel="stylesheet" href="calendar-admin.css?v=soft-charcoal"><style>.embedded-projects .panel-section > h2 { display:none; }</style><style>
+.project-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:start; }
+.project-quick-delete { color:#ff9696; align-self:stretch; min-width:36px; }
+:root.light .project-quick-delete { color:#a42636; }
+</style></head><body><script>
 const params = new URLSearchParams(location.search);
 const calendarView = params.get('view');
 if (params.get('embed') === 'projects') document.body.classList.add('embedded-projects');
@@ -165,7 +169,9 @@ let openCategory=null,categoryButton=null;
 function positionDrawer(){const library=$('.library'),calendar=$('.calendar');if(window.innerWidth>760){library.style.height=calendar.offsetHeight+'px'}else{library.style.height='';return}if(categoryButton&&!$('#categoryDrawer').hidden){const top=categoryButton.getBoundingClientRect().bottom-library.getBoundingClientRect().top+10;$('#categoryDrawer').style.top=top+'px'}}
 function closeDrawer(){openCategory=null;categoryButton=null;$('#categoryDrawer').hidden=true;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function showCategory(type,button){if(openCategory===type){closeDrawer();return}openCategory=type;categoryButton=button;$('#search').value='';$('#categoryDrawer').hidden=false;$('#tiles').scrollTop=0;document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-expanded',String(b===button)));renderShelf();positionDrawer()}
-function renderShelf(){if(!openCategory)return;const q=$('#search').value.toLowerCase(),list=streams.filter(s=>s.type===openCategory&&(s.name+' '+s.desc).toLowerCase().includes(q));list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));$('#drawerTitle').textContent=categoryNames[openCategory];$('#tiles').innerHTML=list.map(s=>tile(s)).join('')||'<p class="empty-category">'+(q?'No matching items.':'Nothing here yet. Use the add button above to create an item.')+'</p>';positionDrawer()}
+function renderShelf(){if(!openCategory)return;const q=$('#search').value.toLowerCase(),list=streams.filter(s=>s.type===openCategory&&(s.name+' '+s.desc).toLowerCase().includes(q));list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));$('#drawerTitle').textContent=categoryNames[openCategory];$('#tiles').innerHTML=list.map(s=>techTypes.has(s.type)
+ ? '<div class="project-row">'+tile(s)+'<button type="button" class="btn project-quick-delete" data-project-delete="'+esc(s.id)+'" aria-label="Delete '+esc(s.name)+'">×</button></div>'
+ : tile(s)).join('')||'<p class="empty-category">'+(q?'No matching items.':'Nothing here yet. Use the add button above to create an item.')+'</p>';positionDrawer()}
 function openDetail(id,date){active=streams.find(s=>s.id===id);if(!active)return;$('#hero').innerHTML=art(active,true)+'<button class="close" id="closeDetail" aria-label="Close details">×</button>';$('#category').textContent=categoryNames[active.type]+(streamTypes.includes(active.type)?' · Added by '+(ownerNames[active.owner]||'Unassigned'):'');$('#title').textContent=active.name;$('#description').textContent=active.desc;$('#description').hidden=!active.desc;$('#steps').closest('.steps').hidden=!active.steps.length;$('#steps').innerHTML=active.steps.map(t=>'<li>'+esc(t)+'</li>').join('');$('#note').textContent=active.note||'Drag onto a day, or select Add To Calendar and click a day.';detailDate=date||null;$('#detail').showModal();$('#closeDetail').onclick=()=>$('#detail').close()}
 document.addEventListener('click',e=>{const clearNo=e.target.closest('[data-clear-no]');if(clearNo){mutate(()=>noDays=noDays.filter(d=>d!==clearNo.dataset.clearNo));return}const no=e.target.closest('[data-no]');if(no){place('no-stream',no.dataset.no);return}if(e.target.closest('#noStream')){pendingId='no-stream';$('#placementText').textContent='Select a day for No stream';$('#placement').hidden=false;$('.calendar').classList.add('selecting');closeMobileLibrary();$('.calendar').scrollIntoView({behavior:'smooth',block:'start'});return}const day=e.target.closest('.day');if(pendingId&&day){place(pendingId,day.dataset.date);cancelPlacement();return}let remove=e.target.closest('[data-remove]');if(remove){mutate(()=>delete plan[remove.dataset.remove]);return}let t=e.target.closest('.tile');if(t){if($('#picker').open){$('#picker').close();openDetail(t.dataset.id,selectedDate)}else openDetail(t.dataset.id);return}let p=e.target.closest('[data-pick]');if(p){selectedDate=p.dataset.pick;$('#pickTitle').textContent=fmt(selectedDate,{weekday:'long',day:'numeric',month:'long'});$('#pickList').innerHTML=streams.map(s=>tile(s)).join('');$('#picker').showModal()}});
 document.addEventListener('dragstart',e=>{let t=e.target.closest('.tile');if(!t)return;dragId=t.dataset.id;e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'});document.addEventListener('dragover',e=>{let d=e.target.closest('.day');if(d&&dragId){e.preventDefault();e.dataTransfer.dropEffect='move';document.querySelectorAll('.day.over').forEach(x=>x.classList.remove('over'));d.classList.add('over')}});document.addEventListener('drop',e=>{let d=e.target.closest('.day');if(d&&dragId){e.preventDefault();place(dragId,d.dataset.date)}dragId=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
@@ -178,7 +184,24 @@ document.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.sto
 function cancelPlacement(){pendingId=null;$('#placement').hidden=true;$('.calendar').classList.remove('selecting')}
 $('#cancelPlacement').onclick=cancelPlacement;document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelPlacement()});
 $('#addToCalendar').onclick=()=>{const id=active.id;$('#detail').close();if(detailDate){place(id,detailDate);detailDate=null;return}document.body.dataset.view='calendar';pendingId=id;$('#placementText').textContent='Select a day for '+active.name;$('#placement').hidden=false;$('.calendar').classList.add('selecting');closeMobileLibrary();$('.calendar').scrollIntoView({behavior:'smooth',block:'start'})};
-$('#deleteIdea').onclick=()=>{const id=active.id;mutate(()=>{if(builtInIds.has(id))deleted.push(id);streams.splice(streams.findIndex(s=>s.id===id),1);delete plan[id]});cancelPlacement();$('#detail').close();toast('Idea deleted.')};
+function removeItem(id) {
+ mutate(() => {
+  const index = streams.findIndex(item => item.id === id);
+  if (index >= 0) {
+   if (builtInIds.has(id)) deleted.push(id);
+   streams.splice(index, 1);
+  }
+  delete plan[id];
+ });
+ cancelPlacement();
+}
+$('#deleteIdea').onclick=()=>{removeItem(active.id);$('#detail').close();};
+$('#tiles').addEventListener('click', event => {
+ const button = event.target.closest('[data-project-delete]');
+ if (!button) return;
+ const project = streams.find(item => item.id === button.dataset.projectDelete && techTypes.has(item.type));
+ if (project && confirm('Delete “' + project.name + '” for everyone?')) removeItem(project.id);
+});
 $('#closePicker').onclick=()=>$('#picker').close();document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 $('#search').oninput=renderShelf;document.querySelectorAll('[data-category]').forEach(b=>{b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','categoryDrawer');b.onclick=()=>showCategory(b.dataset.category,b)});$('#closeDrawer').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 function goToday() {
