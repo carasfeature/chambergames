@@ -232,64 +232,44 @@ function renderCalendar() {
 
 async function refresh() {
   ({ entries } = await api('read'));
-  for (const syncNote of ideaNotes) syncNote(entries);
+  renderIdeas();
   renderChecklist();
   renderCalendar();
   status.textContent = '';
 }
 
-const ideaNotes = [...document.querySelectorAll('.idea-note')].map(panel => {
-  const note = panel.querySelector('textarea');
-  const noteStatus = panel.querySelector('[role=status]');
-  const retryNote = panel.querySelector('button');
-  const { channel } = note.dataset;
-  const key = channel === 'twitch' ? 'note' : 'note:youtube';
-  let noteBase = '';
-  let noteTimer;
-  let noteConflict = false;
-  function saveNote(overwrite = false) {
-    clearTimeout(noteTimer);
-    sequence(async () => {
-      if (note.value === noteBase || (noteConflict && !overwrite)) return;
-      const text = note.value;
-      noteStatus.textContent = 'Saving…';
-      try {
-        const previous = overwrite ? (await api('read')).entries[key] ?? '' : noteBase;
-        const { saved } = await api('note', { text, previous, channel });
-        noteConflict = !saved;
-        retryNote.hidden = saved;
-        if (saved) {
-          noteBase = text;
-          noteStatus.textContent = 'Saved for everyone';
-        } else {
-          noteStatus.textContent = 'Someone else edited this note. Your text is still here.';
-        }
-      } catch (error) {
-        noteStatus.textContent = 'Could not save. Your text is still here.';
-        retryNote.hidden = false;
-        throw error;
-      }
-    });
+const ideaPlatforms = { youtube: 'YouTube', twitch: 'Twitch', both: 'YouTube and Twitch' };
+const ideaList = find('content-idea-list');
+const ideaError = find('content-idea-error');
+let ideaSignature;
+function renderIdeas() {
+  const ideas = Object.entries(entries)
+    .filter(([key, idea]) => key.startsWith('idea:') && idea && Object.hasOwn(ideaPlatforms, idea.platform))
+    .map(([, idea]) => idea)
+    .sort((a, b) => b.createdAt - a.createdAt);
+  for (const [key, platform] of [['note', 'twitch'], ['note:youtube', 'youtube']]) {
+    const text = entries[key];
+    if (typeof text === 'string' && text.trim()) ideas.push({ text, platform });
   }
-
-  note.addEventListener('input', () => {
-    clearTimeout(noteTimer);
-    if (noteConflict) return;
-    noteStatus.textContent = 'Unsaved changes';
-    noteTimer = setTimeout(saveNote, 650);
+  const signature = JSON.stringify(ideas);
+  if (signature === ideaSignature) return;
+  ideaSignature = signature;
+  const rows = ideas.map(idea => {
+    const row = document.createElement('li');
+    const text = document.createElement('p');
+    text.textContent = idea.text;
+    const platform = document.createElement('small');
+    platform.textContent = ideaPlatforms[idea.platform];
+    row.append(text, platform);
+    return row;
   });
-  note.addEventListener('blur', () => saveNote());
-  retryNote.addEventListener('click', () => saveNote(noteConflict));
-
-
-  return records => {
-    if (!note.disabled && note.value !== noteBase) return;
-    noteBase = records[key] ?? '';
-    if (note.value !== noteBase) note.value = noteBase;
-    note.disabled = false;
-    noteStatus.textContent = 'Shared with the team';
-  };
-});
+  if (!rows.length) {
+    const empty = document.createElement('li');
+    empty.textContent = 'No ideas yet.';
+    rows.push(empty);
+  }
+  ideaList.replaceChildren(...rows);
+}
 
 function addEntry(formId, inputId, kind, extra = () => ({})) {
   const form = find(formId);
@@ -300,6 +280,7 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
     const text = input.value.trim();
     if (!text || submit.disabled) return;
     submit.disabled = true;
+    if (kind === 'idea') ideaError.hidden = true;
     const fields = { id: crypto.randomUUID(), text, ...extra() };
     sequence(async () => {
       try {
@@ -320,6 +301,11 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
         }
         await refresh();
       } catch (error) {
+        if (kind === 'idea') {
+          ideaError.textContent = error.message;
+          ideaError.hidden = false;
+          return;
+        }
         if (kind !== 'event' || !eventDialog.open) throw error;
         eventError.textContent = error.message;
         eventError.hidden = false;
@@ -329,6 +315,7 @@ function addEntry(formId, inputId, kind, extra = () => ({})) {
     });
   });
 }
+addEntry('content-idea-form', 'content-idea-text', 'idea', () => ({ platform: find('content-idea-platform').value }));
 addEntry('team-task-form', 'team-task', 'task', () => ({ link: find('team-topic-link').value.trim() }));
 const hourInput = find('team-event-hour');
 const minuteInput = find('team-event-minute');
