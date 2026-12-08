@@ -232,30 +232,60 @@ function renderCalendar() {
 
 async function refresh() {
   ({ entries } = await api('read'));
-  for (const syncNote of ideaNotes) syncNote(entries);
+  updateIdeaMonths(entries);
+  for (const editor of ideaNotes) editor.sync(entries);
   renderChecklist();
   renderCalendar();
   status.textContent = '';
 }
+
+const ideaMonthPicker = find('idea-month');
+const monthKey = date => dayKey(date).slice(0, 7);
+let ideaMonth = monthKey(new Date());
+let ideaMonthOptions;
+function updateIdeaMonths(records) {
+  const today = new Date();
+  const months = new Set([ideaMonth, monthKey(today)]);
+  for (let offset = -12; offset <= 12; offset++) {
+    months.add(monthKey(new Date(today.getFullYear(), today.getMonth() + offset, 1)));
+  }
+  for (const key of Object.keys(records)) {
+    const match = /^monthly-note:(\d{4}-\d{2}):(twitch|youtube)$/.exec(key);
+    if (match) months.add(match[1]);
+  }
+  const options = [...months].filter(Boolean).sort().reverse();
+  const signature = options.join(',');
+  if (signature === ideaMonthOptions) return;
+  ideaMonthOptions = signature;
+  ideaMonthPicker.replaceChildren(...options.map(month => {
+    const [year, value] = month.split('-').map(Number);
+    return new Option(formatMonth.format(new Date(year, value - 1, 1)), month);
+  }), new Option('Earlier notes', ''));
+  ideaMonthPicker.value = ideaMonth;
+}
+updateIdeaMonths(entries);
 
 const ideaNotes = [...document.querySelectorAll('.idea-note')].map(panel => {
   const note = panel.querySelector('textarea');
   const noteStatus = panel.querySelector('[role=status]');
   const retryNote = panel.querySelector('button');
   const { channel } = note.dataset;
-  const key = channel === 'twitch' ? 'note' : 'note:youtube';
+  const noteKey = month => month ? 'monthly-note:' + month + ':' + channel
+    : channel === 'twitch' ? 'note' : 'note:youtube';
   let noteBase = '';
   let noteTimer;
   let noteConflict = false;
   function saveNote(overwrite = false) {
     clearTimeout(noteTimer);
-    sequence(async () => {
-      if (note.value === noteBase || (noteConflict && !overwrite)) return;
+    return sequence(async () => {
+      if (note.disabled || note.value === noteBase || (noteConflict && !overwrite)) return;
       const text = note.value;
+      const month = ideaMonth;
+      const key = noteKey(month);
       noteStatus.textContent = 'Saving…';
       try {
         const previous = overwrite ? (await api('read')).entries[key] ?? '' : noteBase;
-        const { saved } = await api('note', { text, previous, channel });
+        const { saved } = await api('note', { text, previous, channel, month });
         noteConflict = !saved;
         retryNote.hidden = saved;
         if (saved) {
@@ -282,14 +312,44 @@ const ideaNotes = [...document.querySelectorAll('.idea-note')].map(panel => {
   retryNote.addEventListener('click', () => saveNote(noteConflict));
 
 
-  return records => {
-    if (!note.disabled && note.value !== noteBase) return;
-    noteBase = records[key] ?? '';
+  function sync(records, reset = false) {
+    if (!reset && !note.disabled && note.value !== noteBase) return;
+    if (reset) {
+      noteConflict = false;
+      retryNote.hidden = true;
+    }
+    noteBase = records[noteKey(ideaMonth)] ?? '';
     if (note.value !== noteBase) note.value = noteBase;
     note.disabled = false;
     noteStatus.textContent = 'Shared with the team';
-  };
+  }
+  return { note, saveNote, sync, dirty: () => !note.disabled && note.value !== noteBase };
 });
+
+ideaMonthPicker.onchange = async () => {
+  const next = ideaMonthPicker.value;
+  ideaMonthPicker.disabled = true;
+  for (const editor of ideaNotes) editor.note.readOnly = true;
+  try {
+    await Promise.all(ideaNotes.map(editor => editor.saveNote()));
+    if (ideaNotes.some(editor => editor.dirty())) {
+      ideaMonthPicker.value = ideaMonth;
+      return;
+    }
+    await sequence(async () => {
+      entries = (await api('read')).entries;
+      ideaMonth = next;
+      updateIdeaMonths(entries);
+      for (const editor of ideaNotes) editor.sync(entries, true);
+      renderChecklist();
+      renderCalendar();
+    });
+    ideaMonthPicker.value = ideaMonth;
+  } finally {
+    ideaMonthPicker.disabled = false;
+    for (const editor of ideaNotes) editor.note.readOnly = false;
+  }
+};
 
 function addEntry(formId, inputId, kind, extra = () => ({})) {
   const form = find(formId);
