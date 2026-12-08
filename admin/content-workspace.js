@@ -232,7 +232,7 @@ function renderCalendar() {
 
 async function refresh() {
   ({ entries } = await api('read'));
-  updateIdeaMonths(entries);
+
   for (const editor of ideaNotes) editor.sync(entries);
   renderChecklist();
   renderCalendar();
@@ -242,28 +242,12 @@ async function refresh() {
 const ideaMonthPicker = find('idea-month');
 const monthKey = date => dayKey(date).slice(0, 7);
 let ideaMonth = monthKey(new Date());
-let ideaMonthOptions;
-function updateIdeaMonths(records) {
+const pickerDates = Array.from({ length: 8 }, (_, index) => {
   const today = new Date();
-  const months = new Set([ideaMonth, monthKey(today)]);
-  for (let offset = -12; offset <= 12; offset++) {
-    months.add(monthKey(new Date(today.getFullYear(), today.getMonth() + offset, 1)));
-  }
-  for (const key of Object.keys(records)) {
-    const match = /^monthly-note:(\d{4}-\d{2}):(twitch|youtube)$/.exec(key);
-    if (match) months.add(match[1]);
-  }
-  const options = [...months].filter(Boolean).sort().reverse();
-  const signature = options.join(',');
-  if (signature === ideaMonthOptions) return;
-  ideaMonthOptions = signature;
-  ideaMonthPicker.replaceChildren(...options.map(month => {
-    const [year, value] = month.split('-').map(Number);
-    return new Option(formatMonth.format(new Date(year, value - 1, 1)), month);
-  }), new Option('Earlier notes', ''));
-  ideaMonthPicker.value = ideaMonth;
-}
-updateIdeaMonths(entries);
+  return new Date(today.getFullYear(), today.getMonth() + index - 1, 1);
+});
+ideaMonthPicker.replaceChildren(...pickerDates.map(date => new Option(formatMonth.format(date), monthKey(date))));
+ideaMonthPicker.value = ideaMonth;
 
 const ideaNotes = [...document.querySelectorAll('.idea-note')].map(panel => {
   const note = panel.querySelector('textarea');
@@ -339,7 +323,7 @@ ideaMonthPicker.onchange = async () => {
     await sequence(async () => {
       entries = (await api('read')).entries;
       ideaMonth = next;
-      updateIdeaMonths(entries);
+
       for (const editor of ideaNotes) editor.sync(entries, true);
       renderChecklist();
       renderCalendar();
