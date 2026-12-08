@@ -312,8 +312,8 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
 #project-form :is(input, select, textarea) { width: 100%; padding: 8px; background: var(--base); color: var(--ink); border: 1px solid var(--edge); border-radius: 6px; font: inherit; }
 #project-error { margin: 0; }
 
-.idea-month-toolbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 13px; }
-.idea-month-toolbar select { min-width: 0; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--base); border: 1px solid var(--edge); border-radius: 6px; }
+.idea-month-toolbar { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding: 5px 10px; font-size: 13px; }
+.idea-month-toolbar select { min-width: 0; max-width: 100%; padding: 8px 16px; font: inherit; font-size: 26px; color: var(--ink); background: var(--base); border: 1px solid var(--edge); border-radius: 6px; }
 .content-workspace:not(.technical-workspace) .team-ideas .idea-notes,
 .full-ideas .idea-notes { grid-template-rows: auto minmax(0, 1fr); }
 @media (max-width: 700px) {
