@@ -313,7 +313,7 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
 #project-error { margin: 0; }
 
 .idea-month-toolbar { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding: 5px 10px; font-size: 19.5px; }
-.idea-month-toolbar select { min-width: 0; max-width: 100%; padding: 4px 8px; font: inherit; font-size: 13px; color: var(--ink); background: var(--base); border: 1px solid var(--edge); border-radius: 6px; }
+.idea-month-toolbar select { min-width: 0; max-width: 100%; padding: 5px 10px; font: inherit; font-size: 16.25px; color: var(--ink); background: var(--base); border: 1px solid var(--edge); border-radius: 6px; }
 .content-workspace:not(.technical-workspace) .team-ideas .idea-notes,
 .full-ideas .idea-notes { grid-template-rows: auto minmax(0, 1fr); }
 @media (max-width: 700px) {
