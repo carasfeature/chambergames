@@ -334,23 +334,56 @@ body:has(.full-ideas:not([hidden])) #backbar { max-width: none; }
 .idea-form-actions button { margin-left: auto; }
 #content-idea-error { margin: 0; }
 #content-idea-list small { color: var(--muted); }
+.ideas-chart-toolbar { display: flex; justify-content: flex-end; }
+.team-ideas .ideas-chart-toolbar { display: none; }
+.ideas-chart-scroll { overflow: auto; min-height: 0; }
+.full-ideas .idea-notes { max-width: none; }
+.full-ideas .ideas-chart-scroll { background: #191919; color: #eee; border-radius: 12px; }
 #content-idea-list {
-  list-style: none;
-  margin: 0;
-  padding: 8px 12px 12px 24px;
+  --lane-label: 155px;
+  --lane-gap: 48px;
+  --lane-inset: 24px;
+  display: grid;
+  gap: 48px;
   position: relative;
+  padding: clamp(24px, 4vw, 52px);
+  width: max(100%, calc(var(--columns, 3) * 195px + 215px));
 }
-#content-idea-list > li { position: relative; padding: 8px 0 8px 12px; border-left: 1px solid var(--edge); min-width: 0; }
-#content-idea-list > li::before { content: ''; position: absolute; top: 18px; left: 0; width: 9px; border-top: 1px solid var(--accent); }
-#content-idea-list h4 { margin: 0; font-size: 15px; }
-#content-idea-list ul { list-style: none; margin: 4px 0 0; padding: 0; }
-#content-idea-list ul li { position: relative; padding: 5px 0 5px 14px; border-left: 1px solid var(--edge); white-space: pre-wrap; overflow-wrap: anywhere; }
-#content-idea-list ul li::before { content: ''; position: absolute; top: 14px; left: 0; width: 10px; border-top: 1px solid var(--edge); }
-@media (min-width: 701px) {
-  .full-ideas #content-idea-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 24px 12px 12px; }
-  .full-ideas #content-idea-list::before { content: ''; position: absolute; top: 8px; left: 17%; right: 17%; border-top: 1px solid var(--accent); }
-  .full-ideas #content-idea-list > li { border-left: 0; padding: 0 8px; }
-  .full-ideas #content-idea-list > li::before { top: -16px; left: 50%; width: 0; height: 12px; border-top: 0; border-left: 1px solid var(--accent); }
-  .full-ideas #content-idea-list h4 { text-align: center; }
+.idea-lane, .idea-posting {
+  display: grid;
+  grid-template-columns: var(--lane-label) repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: var(--lane-gap);
+  align-items: center;
+  padding: 18px var(--lane-inset);
 }
-
+.idea-lane { min-height: 135px; border: 1px dashed #464646; border-radius: 20px; }
+.idea-lane h3, .idea-posting h3 { margin: 0; font: 650 clamp(16px, 2vw, 25px)/1.2 system-ui; }
+.idea-node {
+  grid-column: var(--column);
+  grid-row: 1;
+  position: relative;
+  min-height: 96px;
+  padding: 12px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border-radius: 14px;
+}
+.idea-node strong { font-size: clamp(16px, 2vw, 24px); }
+.idea-node small { color: inherit; opacity: .8; font-size: clamp(14px, 1.65vw, 21px); }
+.idea-node[data-lane=twitch] { color: #d3ccff; background: #3b3386; border-color: #9c91d9; }
+.idea-node[data-lane=youtube] { color: #ffc9c6; background: #7d2020; border-color: #e48c86; }
+.idea-posting { padding-block: 0; }
+.idea-posting span { grid-column: var(--column); grid-row: 1; text-align: center; color: #c5c5c5; overflow-wrap: anywhere; }
+.idea-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.team-ideas #content-idea-list { padding: 8px; width: max(100%, calc(var(--columns, 3) * 100px + 90px)); --lane-label: 62px; --lane-gap: 12px; --lane-inset: 8px; gap: 14px; }
+.team-ideas .idea-lane, .team-ideas .idea-posting { padding-block: 7px; min-height: 0; }
+.team-ideas .idea-node { min-height: 44px; padding: 4px; }
+.team-ideas .idea-node strong, .team-ideas .idea-node small, .team-ideas .idea-lane h3, .team-ideas .idea-posting { font-size: 12px; }
+#content-idea-dialog { width: min(460px, 92vw); max-height: 88dvh; color: var(--ink); background: var(--tile); border: 1px solid var(--edge); border-radius: 12px; }
+#content-idea-dialog #content-idea-form { display: grid; padding: 0; border: 0; }
+#content-idea-form input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid var(--edge); border-radius: 6px; background: var(--base); color: var(--ink); font: inherit; }
+#content-idea-sync { margin: 0; color: var(--muted); font-size: 13px; }
