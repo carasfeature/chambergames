@@ -345,7 +345,7 @@ function lengthLabel(hours) {
   if (hours === 48 || hours === 72) return hours / 24 + ' days';
   return hours + (hours === 1 ? ' hour' : ' hours');
 }
-for (const hours of [1, 2, 3, 4, 5, 6, 24, 48, 72]) {
+for (const hours of [1, 2, 3, 4, 5, 6, 12, 24, 48, 72]) {
   lengthInput.add(new Option(lengthLabel(hours), String(hours)));
 }
 addEntry('team-event-form', 'team-event-title', 'event', () => ({
