@@ -1,4 +1,4 @@
-import {renderMilestones} from './milestones.mjs?v=camping-2';
+import {renderMilestones} from './milestones.mjs?v=camping-3';
 import {START,CHANNEL,normalize} from './core.mjs?v=server-feed-20261029';
 const CLIENT='ube5lbxw2yje55kku6hckuturx6s0g',REDIRECT='https://chambergames.app/admin/subathon-counter/';
 const ENDPOINT='https://chamber-production-counter.swer538.chatgpt.site/api/counter',TOKEN='subathon-twitch-token',PENDING='subathon-pending-20261029',STATE='subathon-oauth-state';

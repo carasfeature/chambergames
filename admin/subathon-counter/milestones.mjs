@@ -16,5 +16,5 @@ export function renderMilestones(total){
  document.getElementById('milestone-total').textContent=format(total)+' subs';
  document.getElementById('next-milestone').textContent=next?'Next: '+next.name+' — '+format(next.remaining)+' more '+(next.remaining===1?'sub':'subs')+' needed ('+format(next.target)+' total).':'All milestones unlocked!';
  const body=document.getElementById('milestone-rows');body.replaceChildren();
- for(const m of rows){const tr=document.createElement('tr');tr.className=m.unlocked?'milestone-unlocked':next?.target===m.target?'milestone-next':'';for(const text of [m.name,format(m.target),m.unlocked?'✓ Unlocked':next?.target===m.target?'Next · '+format(m.remaining)+' to go':'Locked']){const td=document.createElement('td');td.textContent=text;tr.append(td);}body.append(tr);}
+ for(const m of rows){const tr=document.createElement('tr');tr.className=m.unlocked?'milestone-unlocked':next?.target===m.target?'milestone-next':'';for(const text of [m.name,format(m.target),m.unlocked ? '✓ Unlocked' : format(m.remaining) + (m.remaining === 1 ? ' sub to go' : ' subs to go')]){const td=document.createElement('td');td.textContent=text;tr.append(td);}body.append(tr);}
 }
