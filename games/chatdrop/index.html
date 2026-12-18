@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ECE8F3" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>CHATDROP</title>
+    <meta name="claude:search" content="CHATDROP is a falling-and-merging physics puzzle game in the style of Suika (watermelon game). Players drop emote-style chat creatures, from Lurker to Headliner, into a chat-window container; matching creatures merge into the next role for points until the chat overflows. Hand-drawn notebook look: wobbly pen outlines, hatched shadows, highlighter marks and handwriting on lilac paper, with a live chat-log evolution guide, score and best score." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%237BE3B6' stroke='%231F1B2E' stroke-width='5'/%3E%3Ccircle cx='23' cy='27' r='4.5' fill='%231F1B2E'/%3E%3Ccircle cx='41' cy='27' r='4.5' fill='%231F1B2E'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DStaUlyY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/phaser-DHk36GKt.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-uuyoTyYk.css">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+    </svg>
+    <div id="app">
+      <header class="brand">
+        <img class="mark" id="brand-mark" alt="" />
+        <div>
+          <h1 data-sketch="scribble" data-color="var(--coral)">CHATDROP</h1>
+          <p class="tagline">Drop. Match. Grow.</p>
+        </div>
+      </header>
+
+      <section class="scoreboard" aria-label="Score">
+        <div class="score-tag" data-sketch="panel" data-fill="var(--yellow)" data-shadow="5" data-radius="14">
+          <span class="label">Score</span>
+          <span class="value" id="score">0</span>
+        </div>
+        <div class="best-tag" data-sketch="panel" data-fill="var(--paper)" data-shadow="4" data-radius="14">
+          <span class="label">Best</span>
+          <span class="value" id="best">0</span>
+        </div>
+        <div class="next-tag" data-sketch="bubble" data-fill="var(--paper)" data-shadow="4" data-radius="14">
+          <span class="label">Up next</span>
+          <img id="next-img" alt="Next creature" />
+        </div>
+      </section>
+
+      <nav class="controls" aria-label="Game controls">
+        <button class="btn" data-sketch="panel" data-fill="var(--paper)" data-fill-on="var(--lilac)" data-shadow="3" data-radius="12" id="btn-mute" type="button" aria-pressed="false" title="Mute (M)">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" class="fill"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" class="fill"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          <span class="sr">Mute</span>
+        </button>
+        <button class="btn" data-sketch="panel" data-fill="var(--paper)" data-fill-on="var(--lilac)" data-shadow="3" data-radius="12" id="btn-pause" type="button" aria-pressed="false" title="Pause (P)">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" class="fill"/><rect x="14" y="5" width="4" height="14" rx="1.5" class="fill"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" class="fill"/></svg>
+          <span class="sr">Pause</span>
+        </button>
+        <button class="btn" data-sketch="panel" data-fill="var(--paper)" data-fill-on="var(--lilac)" data-shadow="3" data-radius="12" id="btn-restart" type="button" title="Restart (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4v4.5h4.5"/></svg>
+          <span class="sr">Restart</span>
+        </button>
+        <button class="btn" data-sketch="panel" data-fill="var(--paper)" data-fill-on="var(--lilac)" data-shadow="3" data-radius="12" id="btn-motion" type="button" aria-pressed="false" title="Reduced motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg>
+          <span class="sr">Reduced motion</span>
+        </button>
+      </nav>
+
+      <main class="stage" id="stage">
+        <section class="frame" id="chat-window" data-sketch="frame" data-fill="var(--paper)" data-shadow="6" data-radius="24">
+          <header class="chat-head" data-sketch="underline">
+            <span class="live" data-sketch="panel" data-fill="var(--coral)" data-radius="7"><i></i>LIVE</span>
+            <span class="channel">#chatdrop</span>
+            <span class="spacer"></span>
+            <span class="top" id="highest">top: Lurker</span>
+          </header>
+          <div id="game-host">
+            <div class="overlay intro" id="intro">
+              <p class="big">Drop. Match. Grow.</p>
+              <p class="small">Aim, let go. Two of a kind level up.</p>
+            </div>
+            <div class="overlay modal" id="pause" hidden>
+              <div class="card" data-sketch="panel" data-fill="var(--paper)" data-shadow="6" data-radius="20">
+                <h2>Paused</h2>
+                <p id="pause-reason" class="muted"></p>
+                <button class="btn wide" data-sketch="panel" data-fill="var(--mint)" data-shadow="3" data-radius="14" id="btn-resume" type="button">Resume</button>
+              </div>
+            </div>
+            <div class="overlay modal" id="over" hidden>
+              <div class="card" data-sketch="panel" data-fill="var(--paper)" data-shadow="6" data-radius="20">
+                <h2>Chat's full!</h2>
+                <p class="new-best" id="new-best" hidden data-sketch="panel" data-fill="var(--yellow)" data-radius="6">New personal best</p>
+                <dl>
+                  <div><dt>Score</dt><dd id="final-score">0</dd></div>
+                  <div><dt>Best</dt><dd id="final-best">0</dd></div>
+                </dl>
+                <div class="reached"><img id="final-tier" alt="" /><span id="final-tier-name"></span></div>
+                <button class="btn wide" data-sketch="panel" data-fill="var(--mint)" data-shadow="3" data-radius="14" id="btn-again" type="button">Play again</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="log" aria-label="Evolution guide" data-sketch="panel" data-fill="var(--paper)" data-shadow="5" data-radius="18">
+        <header data-sketch="underline"><h2>Chat roles</h2><span>merge to promote</span></header>
+        <ol id="evo-list"></ol>
+      </aside>
+
+      <p class="help">Move to aim · click, tap or Space to drop · ← → or A / D to nudge</p>
+    </div>
+  </body>
+</html>
